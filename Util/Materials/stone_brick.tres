@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d10vob514vw1n"]
+
+[ext_resource type="Shader" uid="uid://duf3bscyc3lcw" path="res://Util/Common Shaders/pixel_triplanar.gdshader" id="1_vtmrf"]
+[ext_resource type="Texture2D" uid="uid://tba72sp8p14n" path="res://Assets/AssetPacks/kenney_retro-textures-fantasy/PNG/wall_brick_stone_center_depth.png" id="2_i0sg3"]
+[ext_resource type="Texture2D" uid="uid://blh3ki80upbrb" path="res://Assets/AssetPacks/kenney_retro-textures-fantasy/PNG/floor_ground_grass.png" id="3_w61bv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vtmrf")
+shader_parameter/side_texture = ExtResource("2_i0sg3")
+shader_parameter/top_texture = ExtResource("3_w61bv")
+shader_parameter/use_top_texture = false
+shader_parameter/pixels_per_metre = 16.0
+shader_parameter/texture_size = 32.0
+shader_parameter/object_space = false
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/stone_variation = false
+shader_parameter/brick_size_px = Vector2(16, 8)
+shader_parameter/row_offset_px = 8.0
+shader_parameter/stone_strength = 0.3
+shader_parameter/stain_strength = 0.0
+shader_parameter/stain_scale_m = 3.0

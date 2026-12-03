@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c12rq6v182nyr"
+path="res://.godot/imported/ladder.obj-fe4fddd43cda8756dc63736643a20641.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ladder.obj-fe4fddd43cda8756dc63736643a20641.mesh"]
+
+source_file="res://Assets/AssetPacks/kenney_foliage-sprites/PNG/Flat/kenney_modular-cave-kit_1.0/Models/OBJ format/ladder.obj"
+dest_files=["res://.godot/imported/ladder.obj-fe4fddd43cda8756dc63736643a20641.mesh", "res://.godot/imported/ladder.obj-fe4fddd43cda8756dc63736643a20641.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

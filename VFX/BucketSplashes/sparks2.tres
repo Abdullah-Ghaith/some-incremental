@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bxp6qa7fekcyf"]
+
+[ext_resource type="Texture2D" uid="uid://dimkw5ap7rbmc" path="res://Assets/VFX/Stash/star_07.png" id="1_pou1h"]
+
+[resource]
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_pou1h")

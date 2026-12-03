@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://bislqav3yq884"]
+
+[ext_resource type="Shader" uid="uid://d33uabphyy23m" path="res://VFX/HitImpact/s_hit_impact.tres" id="1_mkpiq"]
+[ext_resource type="Texture2D" uid="uid://y12ta64xrkin" path="res://Assets/VFX/Stash/magic_03.png" id="2_1c45y"]
+[ext_resource type="Shader" uid="uid://bsnl5ekeshjva" path="res://VFX/HitImpact/s_sparks.tres" id="3_8f4k5"]
+[ext_resource type="Texture2D" uid="uid://kc1532butdui" path="res://Assets/VFX/Stash/T_VFX_CircleFit1.png" id="4_x67aa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slww1"]
+render_priority = 0
+shader = ExtResource("1_mkpiq")
+shader_parameter/hit_texture = ExtResource("2_1c45y")
+
+[sub_resource type="Curve" id="Curve_x67aa"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5326797, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kseq8"]
+curve = SubResource("Curve_x67aa")
+
+[sub_resource type="Gradient" id="Gradient_ppw2g"]
+colors = PackedColorArray(1.3874217, 0.872702, 0.2936422, 1, 0.32802144, 0.13044313, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4a4o6"]
+gradient = SubResource("Gradient_ppw2g")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_fsbbc"]
+_data = [Vector2(0, 1), 0.0, -2.0202155, 0, 0, Vector2(0.56209147, 0.21180284), -1.0209029, -1.0209029, 0, 0, Vector2(1, 0), 0.0847782, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_mlauh"]
+curve = SubResource("Curve_fsbbc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mkpiq"]
+angle_min = -179.99998
+angle_max = 180.00002
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 4.5
+scale_curve = SubResource("CurveTexture_mlauh")
+color_ramp = SubResource("GradientTexture1D_4a4o6")
+alpha_curve = SubResource("CurveTexture_kseq8")
+
+[sub_resource type="QuadMesh" id="QuadMesh_slww1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rmpjd"]
+render_priority = 0
+shader = ExtResource("3_8f4k5")
+shader_parameter/hit_texture = ExtResource("4_x67aa")
+
+[sub_resource type="Curve" id="Curve_kseq8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ppw2g"]
+curve = SubResource("Curve_kseq8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8fyg2"]
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 8.0
+initial_velocity_max = 12.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.59999996
+color = Color(1.9754877, 0.6169233, 0.17916368, 1)
+alpha_curve = SubResource("CurveTexture_ppw2g")
+
+[sub_resource type="QuadMesh" id="QuadMesh_w0ycn"]
+size = Vector2(0.05, 0.3)
+
+[sub_resource type="Animation" id="Animation_8f4k5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sparks:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitParticle:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_x67aa"]
+resource_name = "play"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sparks:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitParticle:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kseq8"]
+_data = {
+&"RESET": SubResource("Animation_8f4k5"),
+&"play": SubResource("Animation_x67aa")
+}
+
+[node name="VFX_HitImpact" type="Node3D" unique_id=388357600]
+
+[node name="HitParticle" type="GPUParticles3D" parent="." unique_id=1869487110]
+material_override = SubResource("ShaderMaterial_slww1")
+emitting = false
+amount = 2
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_mkpiq")
+draw_pass_1 = SubResource("QuadMesh_slww1")
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1170552157]
+material_override = SubResource("ShaderMaterial_rmpjd")
+emitting = false
+amount = 32
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_8fyg2")
+draw_pass_1 = SubResource("QuadMesh_w0ycn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1405241366]
+libraries/ = SubResource("AnimationLibrary_kseq8")

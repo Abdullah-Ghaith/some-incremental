@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://capciml243v5d"]
+
+[ext_resource type="Texture2D" uid="uid://dlsqleik2t3eq" path="res://Assets/AssetPacks/kenney_desert-shooter-pack_1.0/PNG/Tiles/Tiles/tile_0055.png" id="1_bnbkm"]
+[ext_resource type="Image" uid="uid://csvg2muj5dnw1" path="res://Scenes/Terrain/StarterCave/Heightmap_0_0.res" id="2_ifgm2"]
+[ext_resource type="Image" uid="uid://bvmavlk8yafjp" path="res://Scenes/Terrain/StarterCave/Splatmap_0_0_0.res" id="3_s8ihu"]
+[ext_resource type="Image" uid="uid://cryrafqu632it" path="res://Scenes/Terrain/StarterCave/Water_0_0.res" id="4_s64rx"]
+[ext_resource type="MeshLibrary" uid="uid://dshoxwmv2swco" path="res://Util/MeshLibraries/CaveTiles/cave_tiles.meshlib" id="6_7800y"]
+[ext_resource type="PackedScene" uid="uid://bmj5dntcvtdyc" path="res://Objects/Player/player.tscn" id="9_bd6ch"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bnbkm"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ifgm2"]
+sky_material = SubResource("ProceduralSkyMaterial_bnbkm")
+
+[sub_resource type="Environment" id="Environment_s8ihu"]
+background_mode = 2
+sky = SubResource("Sky_ifgm2")
+glow_enabled = true
+
+[sub_resource type="TextureSetResource" id="TextureSetResource_bepe4"]
+albedoTexture = ExtResource("1_bnbkm")
+metallic = 0.346
+
+[sub_resource type="TextureSetsResource" id="TextureSetsResource_lrgvm"]
+textureSets = Array[TextureSetResource]([SubResource("TextureSetResource_bepe4")])
+
+[sub_resource type="Shader" id="Shader_bnbkm"]
+code = "shader_type spatial;
+render_mode cull_back,diffuse_burley,specular_schlick_ggx, blend_mix;
+
+#include \"res://addons/terrabrush/Resources/Shaders/water_clipmap_shader_include.gdshaderinc\"
+
+uniform sampler2D DEPTH_TEXTURE : hint_depth_texture, filter_linear_mipmap;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+
+// --- Pixel lava ---
+uniform bool lava_use_texture = false;
+uniform sampler2D lava_texture : source_color, repeat_enable, filter_nearest;
+uniform sampler2D lava_noise : repeat_enable, filter_nearest;
+
+uniform float lava_pixels_per_unit = 16.0;  // match your terrain's texel density
+uniform float lava_tile_size = 2.0;         // texture mode: world units per texture repeat
+uniform float lava_crust_scale = 0.15;      // noise mode: size of crust plates
+uniform float lava_flow_speed = 0.15;       // world units per second
+uniform float lava_anim_fps = 6.0;          // choppy, pixel-art style stepping
+
+uniform vec3 lava_c0 : source_color = vec3(0.12, 0.03, 0.02); // crust
+uniform vec3 lava_c1 : source_color = vec3(0.50, 0.08, 0.03); // dark red
+uniform vec3 lava_c2 : source_color = vec3(0.95, 0.35, 0.05); // orange
+uniform vec3 lava_c3 : source_color = vec3(1.00, 0.78, 0.25); // yellow
+uniform float lava_t1 = 0.45;
+uniform float lava_t2 = 0.55;
+uniform float lava_t3 = 0.65;
+uniform float lava_glow = 3.0;
+
+varying vec3 _worldVertex;
+
+vec2 lava_snap(vec2 p) {
+	return floor(p * lava_pixels_per_unit) / lava_pixels_per_unit;
+}
+
+void vertex() {
+	_worldVertex = vec3(0);
+	calculateWaterVertex(
+		MODEL_MATRIX, 
+		CUSTOM0,
+		COLOR, 
+		VERTEX, 
+		_worldVertex
+	);
+}
+
+void fragment() {
+	calculateWaterFragment(
+		DEPTH_TEXTURE,
+		SCREEN_TEXTURE,
+		SCREEN_UV,
+		PROJECTION_MATRIX,
+		COLOR,
+		VERTEX,
+		FRAGCOORD,
+		VIEW,
+		_worldVertex, 
+		NORMAL,
+		ALBEDO,
+		NORMAL_MAP,
+		METALLIC,
+		ROUGHNESS
+	);
+
+	// Fixed pixel grid + scroll offsets that move in whole-pixel steps
+	vec2 wp = lava_snap(_worldVertex.xz);
+	float t = floor(TIME * lava_anim_fps) / lava_anim_fps;
+	vec2 off1 = lava_snap(vec2(t * lava_flow_speed, 0.0));
+	vec2 off2 = lava_snap(vec2(0.0, -t * lava_flow_speed * 0.6));
+
+	vec3 col;
+	float heat;
+
+	if (lava_use_texture) {
+		col = texture(lava_texture, (wp + off1) / lava_tile_size).rgb;
+		float lum = dot(col, vec3(0.3, 0.6, 0.1));
+		heat = smoothstep(0.15, 0.6, lum);
+	} else {
+		float n1 = texture(lava_noise, (wp + off1) * lava_crust_scale).r;
+		float n2 = texture(lava_noise, (wp + off2) * lava_crust_scale * 1.7).r;
+		float n = (n1 + n2) * 0.5;
+
+		if (n < lava_t1)      { col = lava_c0; heat = 0.0; }
+		else if (n < lava_t2) { col = lava_c1; heat = 0.3; }
+		else if (n < lava_t3) { col = lava_c2; heat = 0.8; }
+		else                  { col = lava_c3; heat = 1.0; }
+	}
+
+	ALBEDO = col;
+	EMISSION = col * heat * lava_glow;
+	ROUGHNESS = 0.9;
+	METALLIC = 0.0;
+	NORMAL_MAP = vec3(0.5, 0.5, 1.0); // flat; smooth normals fight the pixel look
+}
+"
+
+[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_7800y"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ifgm2"]
+noise_type = 2
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ifgm2"]
+noise = SubResource("FastNoiseLite_ifgm2")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bnbkm"]
+render_priority = 0
+shader = SubResource("Shader_bnbkm")
+shader_parameter/InitialCellWidth = 1.0
+shader_parameter/OffsetPosition = Vector3(0, 0, 0)
+shader_parameter/ZonesSize = 0.0
+shader_parameter/Resolution = 0.0
+shader_parameter/NumberOfZones = 0.0
+shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_7800y")
+shader_parameter/WaterFactor = 0.0
+shader_parameter/WaterInnerOffset = 0.3
+shader_parameter/WaterColor = Color(0, 0, 0, 1)
+shader_parameter/FresnelColor = Color(0, 0, 0, 1)
+shader_parameter/Metallic = 0.0
+shader_parameter/Roughness = 0.0
+shader_parameter/TimeScale = 0.025
+shader_parameter/Strength = 0.4
+shader_parameter/NoiseScale = 10.0
+shader_parameter/HeightScale = 0.15
+shader_parameter/ColorDeep = Color(0, 0, 0, 1)
+shader_parameter/ColorShallow = Color(0, 0, 0, 1)
+shader_parameter/BeersLaw = 2.0
+shader_parameter/DepthOffset = -0.75
+shader_parameter/EdgeScale = 0.1
+shader_parameter/Near = 0.5
+shader_parameter/Far = 100.0
+shader_parameter/EdgeColor = Color(0, 0, 0, 1)
+shader_parameter/InvertedZ = true
+shader_parameter/lava_use_texture = false
+shader_parameter/lava_noise = SubResource("NoiseTexture2D_ifgm2")
+shader_parameter/lava_pixels_per_unit = 16.0
+shader_parameter/lava_tile_size = 2.0
+shader_parameter/lava_crust_scale = 0.1
+shader_parameter/lava_flow_speed = 0.4
+shader_parameter/lava_anim_fps = 6.0
+shader_parameter/lava_c0 = Color(0.12, 0.03, 0.02, 1)
+shader_parameter/lava_c1 = Color(0.5, 0.08, 0.03, 1)
+shader_parameter/lava_c2 = Color(0.95, 0.35, 0.05, 1)
+shader_parameter/lava_c3 = Color(1, 0.78, 0.25, 1)
+shader_parameter/lava_t1 = 0.45
+shader_parameter/lava_t2 = 0.55
+shader_parameter/lava_t3 = 0.65
+shader_parameter/lava_glow = 4.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_87w64"]
+noise_type = 2
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sth1w"]
+noise = SubResource("FastNoiseLite_87w64")
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5ighk"]
+noise_type = 2
+seed = 643
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ni14h"]
+noise = SubResource("FastNoiseLite_5ighk")
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qnmf8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sgoqr"]
+noise = SubResource("FastNoiseLite_qnmf8")
+
+[sub_resource type="WaterResource" id="WaterResource_uy8tw"]
+waterFactor = 6.0
+waterColor = Color(0.9137255, 0.12941177, 0.16078432, 1)
+waterFresnelColor = Color(1, 0.6901961, 0.1254902, 1)
+waterMetallic = 0.0
+waterRoughness = 0.7
+waterNormalMap = SubResource("NoiseTexture2D_sth1w")
+waterNormalMap2 = SubResource("NoiseTexture2D_ni14h")
+waterTimeScale = 0.02
+waterStrength = 4.0
+waterWave = SubResource("NoiseTexture2D_sgoqr")
+waterEdgeColor = Color(1, 0.6254193, 0.09542781, 1)
+customShader = SubResource("ShaderMaterial_bnbkm")
+
+[sub_resource type="ZoneResource" id="ZoneResource_hsm3c"]
+heightMapImage = ExtResource("2_ifgm2")
+splatmapsImage = Array[Image]([ExtResource("3_s8ihu")])
+waterImage = ExtResource("4_s64rx")
+
+[sub_resource type="ZonesResource" id="ZonesResource_6brfr"]
+zones = Array[ZoneResource]([SubResource("ZoneResource_hsm3c")])
+
+[node name="StarterCave" type="Node3D" unique_id=986515088]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=335388868]
+environment = SubResource("Environment_s8ihu")
+
+[node name="TerraBrush" type="TerraBrush" parent="." unique_id=1452563072]
+dataPath = "res://Scenes/Terrain/StarterCave"
+zonesSize = 64
+textureSets = SubResource("TextureSetsResource_lrgvm")
+nearestTextureFilter = true
+waterDefinition = SubResource("WaterResource_uy8tw")
+terrainZones = SubResource("ZonesResource_6brfr")
+physics_interpolation_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." unique_id=1626771980 instance=ExtResource("9_bd6ch")]
+transform = Transform3D(-0.9951356, 0, 0.0985144, 0, 1, 0, -0.0985144, 0, -0.9951356, 9.230811, 1.5257835, 0)
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1990672902]
+mesh_library = ExtResource("6_7800y")
+cell_size = Vector3(3, 3, 3)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(0, 65525, 655384, 65535, 65525, 655381, 65534, 65525, 655381, 65533, 65525, 655381, 65532, 65525, 655384, 65531, 65525, 655384, 65530, 65525, 655384, 65529, 65525, 655384, 65528, 65525, 655381, 65527, 65525, 655384, 65526, 65525, 655381, 65525, 65526, 1441816, 65525, 8, 1441813, 65525, 7, 1441813, 65525, 6, 1441813, 65525, 5, 1441813, 65525, 4, 1441816, 65525, 3, 1441816, 65525, 2, 1441813, 65525, 1, 1441813, 65525, 0, 1441816, 65525, 65535, 1441816, 65525, 65534, 1441813, 65525, 65533, 1441813, 65525, 65532, 1441813, 65525, 65531, 1441816, 65525, 65530, 1441813, 65525, 65529, 1441813, 65525, 65528, 1441816, 65525, 65527, 1441816)
+}

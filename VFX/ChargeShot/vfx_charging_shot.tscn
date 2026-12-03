@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://c45mcxkjw0pqa"]
+
+[ext_resource type="Texture2D" uid="uid://bdqhyuata0awb" path="res://Assets/VFX/Stash/T_VFX_basic1.PNG" id="1_tske0"]
+[ext_resource type="Texture2D" uid="uid://dt151gstsdoew" path="res://Assets/VFX/Stash/circle_04_a.png" id="2_gtoci"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8kqw8"]
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.878, 0.471, 0.192, 1)
+albedo_texture = ExtResource("1_tske0")
+
+[sub_resource type="Curve" id="Curve_yw8xs"]
+_data = [Vector2(0, 0), 0.0, 7.085319, 0, 0, Vector2(1e-05, 0), 3.2365963, 3.2365963, 0, 0, Vector2(0.43506494, 0.81120324), 0.12491811, 0.12491811, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ikc6a"]
+curve = SubResource("Curve_yw8xs")
+
+[sub_resource type="Curve" id="Curve_t6gwm"]
+_data = [Vector2(0.7522522, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_0dhli"]
+_data = [Vector2(0.6486486, 0.6754717), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_gxh3c"]
+_limits = [-2.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1.0037737), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_aei7r"]
+curve_x = SubResource("Curve_t6gwm")
+curve_y = SubResource("Curve_0dhli")
+curve_z = SubResource("Curve_gxh3c")
+
+[sub_resource type="Curve" id="Curve_tske0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49770963), 0.7342582, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_gtoci"]
+curve = SubResource("Curve_tske0")
+
+[sub_resource type="Curve" id="Curve_yqaio"]
+_data = [Vector2(0, 0), 0.0, 1.8196396, 0, 0, Vector2(0.8063063, 0.8188679), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_hjfyk"]
+curve = SubResource("Curve_yqaio")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r6r5x"]
+particle_flag_align_y = true
+emission_shape = 2
+emission_sphere_radius = 1.0
+orbit_velocity_min = -0.7429999
+orbit_velocity_max = 1.1800002
+orbit_velocity_curve = SubResource("CurveXYZTexture_aei7r")
+radial_velocity_min = -3.0000222
+radial_velocity_max = -3.0000222
+radial_velocity_curve = SubResource("CurveTexture_gtoci")
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_hjfyk")
+alpha_curve = SubResource("CurveTexture_ikc6a")
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_85ocd"]
+size = 0.2
+
+[sub_resource type="Curve" id="Curve_fd3m1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.3829691, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_nb1sc"]
+curve = SubResource("Curve_fd3m1")
+
+[sub_resource type="Curve" id="Curve_gxa62"]
+_data = [Vector2(0, 0), 0.0, 3.1539295, 0, 0, Vector2(1, 1), 0.17263106, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_07iqw"]
+curve = SubResource("Curve_gxa62")
+
+[sub_resource type="Curve" id="Curve_7v83j"]
+_data = [Vector2(0, 0), 0.0, 2.7250826, 0, 0, Vector2(0.9447853, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rxqro"]
+curve = SubResource("Curve_7v83j")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_byqu7"]
+gravity = Vector3(0, 0, 0)
+scale_min = 6.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_rxqro")
+alpha_curve = SubResource("CurveTexture_nb1sc")
+emission_curve = SubResource("CurveTexture_07iqw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4qu1"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_gtoci")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_imv3i"]
+material = SubResource("StandardMaterial3D_q4qu1")
+
+[sub_resource type="Animation" id="Animation_tske0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwirlingLines:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwirlingLines:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwirlingLines:amount_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwirlingLines:material_override:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.878, 0.471, 0.192, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SwirlingLines:process_material:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FullCharge_Circle:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gtoci"]
+resource_name = "play"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwirlingLines:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwirlingLines:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 1.25]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwirlingLines:amount_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.1, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwirlingLines:material_override:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.878, 0.471, 0.192, 1), Color(2.7075353, 0.22251146, 0.15765761, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SwirlingLines:process_material:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FullCharge_Circle:emitting")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fd3m1"]
+_data = {
+&"RESET": SubResource("Animation_tske0"),
+&"play": SubResource("Animation_gtoci")
+}
+
+[node name="VFX_ChargeShot" type="Node3D" unique_id=1662703316]
+
+[node name="SwirlingLines" type="GPUParticles3D" parent="." unique_id=859444268]
+material_override = SubResource("StandardMaterial3D_8kqw8")
+emitting = false
+amount = 140
+amount_ratio = 0.1
+lifetime = 0.54
+randomness = 0.5
+fixed_fps = 60
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_r6r5x")
+draw_pass_1 = SubResource("RibbonTrailMesh_85ocd")
+
+[node name="FullCharge_Circle" type="GPUParticles3D" parent="." unique_id=1666607403]
+emitting = false
+amount = 1
+lifetime = 0.75
+one_shot = true
+speed_scale = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_byqu7")
+draw_pass_1 = SubResource("QuadMesh_imv3i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=291687566]
+libraries/ = SubResource("AnimationLibrary_fd3m1")

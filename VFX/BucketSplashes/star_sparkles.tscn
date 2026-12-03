@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://bumtc51rlsrif"]
+
+[ext_resource type="Shader" uid="uid://txyym3qm2h0n" path="res://VFX/BucketSplashes/s_bucket_circle.tres" id="1_tq47s"]
+[ext_resource type="Material" uid="uid://bxp6qa7fekcyf" path="res://VFX/BucketSplashes/sparks2.tres" id="2_fwmao"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fwmao"]
+render_priority = 0
+shader = ExtResource("1_tq47s")
+shader_parameter/ColorParameter = Color(1.975, 0.632, 0, 1)
+
+[sub_resource type="Curve" id="Curve_8pt0i"]
+_data = [Vector2(0, 0.019152641), 0.0, 0.2643062, 0, 0, Vector2(1, 1), 1.1112883, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pjt07"]
+curve = SubResource("Curve_8pt0i")
+
+[sub_resource type="Curve" id="Curve_ln75n"]
+_data = [Vector2(0, 0), 0.0, 2.5095763, 0, 0, Vector2(0.5676328, 0.8264655), 0.30623695, 0.30623695, 0, 0, Vector2(0.81884056, 0.92077774), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.18867517, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_mltek"]
+curve = SubResource("Curve_ln75n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qoxtf"]
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 15.0
+scale_curve = SubResource("CurveTexture_mltek")
+alpha_curve = SubResource("CurveTexture_pjt07")
+
+[sub_resource type="QuadMesh" id="QuadMesh_jq4fx"]
+orientation = 1
+
+[sub_resource type="Curve" id="Curve_jq4fx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7101449, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1xlp1"]
+curve = SubResource("Curve_jq4fx")
+
+[sub_resource type="Curve" id="Curve_tq47s"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 6.8485107), 0.0, 0.0, 0, 0, Vector2(0.96618354, -6.7324524), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fwmao"]
+curve = SubResource("Curve_tq47s")
+
+[sub_resource type="Curve" id="Curve_qoxtf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.8056037, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jq4fx"]
+curve = SubResource("Curve_qoxtf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1xlp1"]
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 96.428
+initial_velocity_min = 6.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -9, 0)
+radial_accel_curve = SubResource("CurveTexture_fwmao")
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_jq4fx")
+color = Color(1.9749014, 0.63182014, 0, 1)
+emission_curve = SubResource("CurveTexture_1xlp1")
+
+[sub_resource type="QuadMesh" id="QuadMesh_fwmao"]
+size = Vector2(0.1, 0.5)
+
+[sub_resource type="Animation" id="Animation_4yfvb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StarSparks:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShockwaveCircle:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_w8vcv"]
+resource_name = "sparks"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StarSparks:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShockwaveCircle:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0e11w"]
+_data = {
+&"RESET": SubResource("Animation_4yfvb"),
+&"sparks": SubResource("Animation_w8vcv")
+}
+
+[node name="VFX_StarSparkles" type="Node3D" unique_id=520259020]
+
+[node name="ShockwaveCircle" type="GPUParticles3D" parent="." unique_id=1633113499]
+material_override = SubResource("ShaderMaterial_fwmao")
+emitting = false
+amount = 1
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_qoxtf")
+draw_pass_1 = SubResource("QuadMesh_jq4fx")
+
+[node name="StarSparks" type="GPUParticles3D" parent="." unique_id=1613445871]
+material_override = ExtResource("2_fwmao")
+emitting = false
+amount = 256
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_1xlp1")
+draw_pass_1 = SubResource("QuadMesh_fwmao")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1980364722]
+libraries/ = SubResource("AnimationLibrary_0e11w")

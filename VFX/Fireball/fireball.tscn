@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://chbaewydxepc"]
+
+[ext_resource type="ArrayMesh" uid="uid://c4qw8orrlaw0p" path="res://Assets/VFX/Fireball/fireball_mesh1.obj" id="1_5y54i"]
+[ext_resource type="Shader" uid="uid://biu4ae5bnwocs" path="res://VFX/Fireball/fireball_shader.tres" id="1_yr1d2"]
+[ext_resource type="Shader" uid="uid://bptl8w41g5yvk" path="res://VFX/Fireball/fireball_header_shader.tres" id="3_mr6v5"]
+[ext_resource type="Shader" uid="uid://b2h5yjuphcg0" path="res://VFX/Fireball/fireball_trail_shader.tres" id="4_huqx3"]
+[ext_resource type="Texture2D" uid="uid://d33h5bd8y1ibj" path="res://Assets/VFX/Fireball/T_VFX_basic1.PNG" id="5_edq4s"]
+[ext_resource type="Material" uid="uid://b8qfmikptj445" path="res://VFX/Fireball/sparks.tres" id="5_mr6v5"]
+
+[sub_resource type="Environment" id="Environment_pqewr"]
+glow_enabled = true
+glow_blend_mode = 0
+glow_hdr_threshold = 0.96
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ms7ng"]
+render_priority = 1
+shader = ExtResource("1_yr1d2")
+shader_parameter/FireParameter = Color(1.6372112, 0.8175704, 0.22207516, 1)
+shader_parameter/Speed = Vector2(0.945, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4v6q5"]
+render_priority = 0
+shader = ExtResource("3_mr6v5")
+shader_parameter/Ball_Color = Color(0.4392157, 0.09411765, 0, 1)
+shader_parameter/Fresnel_Power = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_vy0wq"]
+
+[sub_resource type="Gradient" id="Gradient_qodl0"]
+offsets = PackedFloat32Array(0, 0.1, 0.42631578, 0.8947368, 1)
+colors = PackedColorArray(0.93333334, 0, 0.03529412, 0, 0.77254903, 0, 0.015686275, 0.9882353, 0.8039216, 0.2, 0.011764706, 0.9882353, 1, 1, 0, 1, 0.93333334, 0.21960784, 0.03529412, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dpjjb"]
+gradient = SubResource("Gradient_qodl0")
+use_hdr = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_elant"]
+render_priority = 0
+shader = ExtResource("4_huqx3")
+shader_parameter/Color_Texture = SubResource("GradientTexture1D_dpjjb")
+shader_parameter/TrailSpeed = Vector2(5, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_i27j8"]
+
+[sub_resource type="Curve" id="Curve_yuoll"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.5807828, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vfhak"]
+curve = SubResource("Curve_yuoll")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x7bnk"]
+particle_flag_align_y = true
+emission_shape = 2
+emission_sphere_radius = 0.5
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+initial_velocity_min = 3.0
+initial_velocity_max = 8.0
+radial_velocity_min = 0.99997765
+radial_velocity_max = 1.9999776
+gravity = Vector3(0, 0, 0)
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_vfhak")
+color = Color(1.1377786, 0.95599663, 0.5613964, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3i0tq"]
+size = Vector2(0.1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqw8e"]
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("5_edq4s")
+
+[sub_resource type="Gradient" id="Gradient_mm0vg"]
+offsets = PackedFloat32Array(0, 0.7078652, 1)
+colors = PackedColorArray(0, 0, 0, 0.14117648, 0.99215686, 0.8784314, 0.99215686, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8kasn"]
+gradient = SubResource("Gradient_mm0vg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2se4a"]
+particle_flag_align_y = true
+emission_shape = 2
+emission_sphere_radius = 0.1
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+flatness = 0.39
+initial_velocity_min = 10.0
+initial_velocity_max = 16.0
+radial_velocity_min = 0.99997765
+radial_velocity_max = 4.9999776
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_vfhak")
+color = Color(1.1377786, 0.95599663, 0.5613964, 1)
+color_ramp = SubResource("GradientTexture1D_8kasn")
+
+[node name="Node3D" type="Node3D" unique_id=873271316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07071781, 1.4831381, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=96839573]
+environment = SubResource("Environment_pqewr")
+
+[node name="FireballMesh1" type="MeshInstance3D" parent="." unique_id=962115824]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0.3832404, 0, -0.1830349)
+material_override = SubResource("ShaderMaterial_ms7ng")
+cast_shadow = 0
+mesh = ExtResource("1_5y54i")
+
+[node name="SphereMesh1" type="MeshInstance3D" parent="." unique_id=1349223666]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, 0.60203695, 0, -0.1830349)
+material_override = SubResource("ShaderMaterial_4v6q5")
+mesh = SubResource("SphereMesh_vy0wq")
+skeleton = NodePath("../FireballMesh1")
+
+[node name="TrailMesh" type="MeshInstance3D" parent="." unique_id=997767971]
+transform = Transform3D(2.485284, 0, 0, 0, 1, 0, 0, 0, 1, -0.53958523, 0, -0.17851722)
+material_override = SubResource("ShaderMaterial_elant")
+mesh = SubResource("QuadMesh_i27j8")
+
+[node name="TrailMesh2" type="MeshInstance3D" parent="." unique_id=2014745935]
+transform = Transform3D(2.485284, 0, 0, 0, 1, 0, 0, 0, 1, -0.53958523, 0, -0.22630215)
+material_override = SubResource("ShaderMaterial_elant")
+mesh = SubResource("QuadMesh_i27j8")
+
+[node name="TrailMesh3" type="MeshInstance3D" parent="." unique_id=1186396068]
+transform = Transform3D(2.485284, 0, 0, 0, 1, 0, 0, 0, 1, -0.53958523, 0, -0.22630215)
+material_override = SubResource("ShaderMaterial_elant")
+mesh = SubResource("QuadMesh_i27j8")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1322145179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5963148, 0.011544645, -0.215253)
+material_override = ExtResource("5_mr6v5")
+amount = 10
+lifetime = 0.3
+explosiveness = 0.4
+process_material = SubResource("ParticleProcessMaterial_x7bnk")
+draw_pass_1 = SubResource("QuadMesh_3i0tq")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=979712746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64643073, -0.07850671, -0.215253)
+material_override = SubResource("StandardMaterial3D_aqw8e")
+amount = 3
+lifetime = 0.15000000000000002
+explosiveness = 0.4
+process_material = SubResource("ParticleProcessMaterial_2se4a")
+draw_pass_1 = SubResource("QuadMesh_3i0tq")

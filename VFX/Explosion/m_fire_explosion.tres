@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8ya45rm1hur8"]
+
+[ext_resource type="Shader" uid="uid://bte8tyqdm0si6" path="res://VFX/Explosion/s_explosion_cloud.tres" id="1_gvaor"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gvaor")
+shader_parameter/CloudSpeed = Vector2(0.3, 0.6)
+shader_parameter/ExplosionColor = Color(1.058315, 0.32251, 0, 1)

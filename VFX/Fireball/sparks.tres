@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8qfmikptj445"]
+
+[ext_resource type="Texture2D" uid="uid://d33h5bd8y1ibj" path="res://Assets/VFX/Fireball/T_VFX_basic1.PNG" id="1_yn1ca"]
+
+[resource]
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("1_yn1ca")

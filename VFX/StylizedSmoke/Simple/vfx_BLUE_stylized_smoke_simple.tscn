@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bkmb4irls1ut2"]
+
+[ext_resource type="Shader" uid="uid://dho06s46do5l8" path="res://VFX/StylizedSmoke/Simple/s_stylized_smoke_simple.tres" id="1_1fi6y"]
+[ext_resource type="Texture2D" uid="uid://fw064h6th2vq" path="res://Assets/VFX/StylizedSmoke/T_Noise_001R.png" id="2_u1gdn"]
+[ext_resource type="ArrayMesh" uid="uid://jw228juv6arl" path="res://Assets/VFX/StylizedSmoke/smoke_model.obj" id="3_86qh3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_epcd0"]
+render_priority = 0
+shader = ExtResource("1_1fi6y")
+shader_parameter/Texture_Scale = Vector2(0.5, 0.5)
+shader_parameter/Dissolver_Texture = ExtResource("2_u1gdn")
+
+[sub_resource type="Curve" id="Curve_lt12q"]
+_data = [Vector2(0, 0), 0.0, 0.13440149, 0, 0, Vector2(1, 1), 1.3830575, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fq6lk"]
+curve = SubResource("Curve_lt12q")
+
+[sub_resource type="Gradient" id="Gradient_qtd3o"]
+offsets = PackedFloat32Array(0, 0.46350366, 0.7815534)
+colors = PackedColorArray(0.25519055, 0.6544242, 1.0575153, 1, 0.13386282, 0.020281054, 0.019122828, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bqf5h"]
+gradient = SubResource("Gradient_qtd3o")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_7uf7u"]
+_data = [Vector2(0, 0.48275864), 0.0, 0.0, 0, 0, Vector2(0.4, 0.8387342), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_obhwg"]
+curve = SubResource("Curve_7uf7u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_53qiy"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.5
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0.1, 1, 0)
+spread = 0.0
+initial_velocity_min = 5.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_obhwg")
+color_ramp = SubResource("GradientTexture1D_bqf5h")
+alpha_curve = SubResource("CurveTexture_fq6lk")
+
+[sub_resource type="Animation" id="Animation_5s3ek"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StylizedSmokeParticles:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_clsdi"]
+resource_name = "smoke"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StylizedSmokeParticles:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1l3yb"]
+_data = {
+&"RESET": SubResource("Animation_5s3ek"),
+&"smoke": SubResource("Animation_clsdi")
+}
+
+[node name="VFX_BLUE_StylizedSmoke_simple" type="Node3D" unique_id=109593419]
+
+[node name="StylizedSmokeParticles" type="GPUParticles3D" parent="." unique_id=1082786040]
+material_override = SubResource("ShaderMaterial_epcd0")
+emitting = false
+amount = 38
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_53qiy")
+draw_pass_1 = ExtResource("3_86qh3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1941811861]
+libraries/ = SubResource("AnimationLibrary_1l3yb")

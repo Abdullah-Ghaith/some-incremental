@@ -1,0 +1,73 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dxh87vlvnvxjy"]
+
+[ext_resource type="Texture2D" uid="uid://ds2vm7sg7wftm" path="res://Assets/VFX/Stash/T_4_streaks.png" id="1_q1555"]
+[ext_resource type="Texture2D" uid="uid://ddapggerad47u" path="res://Assets/VFX/Stash/T_PerlinNoise_Tiled11_inv.png" id="2_bw7br"]
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_h3t3y"]
+output_port_for_preview = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_4lq6f"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_vnt5f"]
+expanded_output_ports = [0]
+texture = ExtResource("1_q1555")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_rwku1"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_6mimp"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0.25, 1), 2, Vector2(0.25, 0)]
+op_type = 1
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_rb0yj"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="Curve" id="Curve_ui382"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.23235293, 0), 0.0, 0.0, 0, 0, Vector2(0.25000003, 0.25625342), 0.0, 0.0, 0, 0, Vector2(0.5029412, 0.2527941), 0.0, 0.0, 0, 0, Vector2(0.5132353, 0.50186276), 0.0, 0.0, 0, 0, Vector2(0.7411765, 0.4984035), 0.0, 0.0, 0, 0, Vector2(0.75147057, 0.76476854), 0.0, 0.0, 0, 0]
+point_count = 7
+
+[sub_resource type="CurveTexture" id="CurveTexture_y36cq"]
+curve = SubResource("Curve_ui382")
+
+[sub_resource type="VisualShaderNodeCurveTexture" id="VisualShaderNodeCurveTexture_dsy4x"]
+texture = SubResource("CurveTexture_y36cq")
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_dli31"]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_fdvnb"]
+expanded_output_ports = [0]
+parameter_name = "Streaks_Color"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ksdqn"]
+expanded_output_ports = [0]
+texture = ExtResource("2_bw7br")
+texture_type = 1
+
+[resource]
+modes/blend = 1
+modes/cull = 2
+flags/unshaded = true
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_vnt5f")
+nodes/fragment/2/position = Vector2(-453.33334, 240)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_rwku1")
+nodes/fragment/3/position = Vector2(-1106.6666, 320)
+nodes/fragment/4/node = SubResource("VisualShaderNodeMultiplyAdd_6mimp")
+nodes/fragment/4/position = Vector2(-733.3333, 320)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_rb0yj")
+nodes/fragment/5/position = Vector2(-1760, 440)
+nodes/fragment/6/node = SubResource("VisualShaderNodeCurveTexture_dsy4x")
+nodes/fragment/6/position = Vector2(-1333.3334, 480)
+nodes/fragment/7/node = SubResource("VisualShaderNodeVectorCompose_dli31")
+nodes/fragment/7/position = Vector2(-973.3333, 440)
+nodes/fragment/8/node = SubResource("VisualShaderNodeColorParameter_fdvnb")
+nodes/fragment/8/position = Vector2(-520, -133.33333)
+nodes/fragment/9/node = SubResource("VisualShaderNodeTexture_ksdqn")
+nodes/fragment/9/position = Vector2(-1666.6666, 1146.6666)
+nodes/fragment/10/node = SubResource("VisualShaderNodeSmoothStep_h3t3y")
+nodes/fragment/10/position = Vector2(-1266.6666, 1186.6666)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatOp_4lq6f")
+nodes/fragment/11/position = Vector2(-146.66667, 946.6667)
+nodes/fragment/connections = PackedInt32Array(4, 0, 2, 0, 6, 0, 7, 0, 7, 0, 4, 2, 2, 1, 11, 0, 10, 0, 11, 1, 9, 1, 10, 2, 8, 0, 0, 0, 5, 1, 6, 0, 3, 0, 4, 0, 11, 0, 0, 1, 5, 4, 10, 0)

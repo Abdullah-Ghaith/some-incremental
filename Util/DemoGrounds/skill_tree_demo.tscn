@@ -1,0 +1,70 @@
+[gd_scene format=4 uid="uid://0aljwsrwpdhe"]
+
+[ext_resource type="PackedScene" uid="uid://bml1mry3eaiyc" path="res://Util/Classes/SkillButtons/skillbutton.tscn" id="1_65g5c"]
+[ext_resource type="Script" uid="uid://b6uebet82sfhk" path="res://Util/DemoGrounds/skill_tree_demo.gd" id="1_gsjry"]
+[ext_resource type="Shader" uid="uid://7nwgbtkovjlp" path="res://Util/Common Shaders/skill_tree_nebula.gdshader" id="3_iru2f"]
+[ext_resource type="Script" uid="uid://bpg2ujht8801l" path="res://Util/Classes/SkillButtons/skill_tree_bg.gd" id="5_dgp3i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_65g5c"]
+shader = ExtResource("3_iru2f")
+shader_parameter/canvas_size = Vector2(320, 180)
+shader_parameter/speed = 2.0
+shader_parameter/time_offset = 0.0
+shader_parameter/size = 10.0
+shader_parameter/seed = 37
+shader_parameter/drift_speed = 0.009
+shader_parameter/churn_speed = 0.014
+shader_parameter/gain = 1.2
+shader_parameter/max_band = 4
+shader_parameter/dither = 1.0
+shader_parameter/brightness = 0.8650000410875
+shader_parameter/pulses = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/pulse_radius = 0.7
+shader_parameter/pulse_boost = 2.5
+shader_parameter/max_glow = 2.0
+shader_parameter/ring_radius = 1.1
+shader_parameter/ring_width = 0.05
+shader_parameter/ring_boost = 3.0
+shader_parameter/ring_wobble = 0.12
+shader_parameter/ring_empty = 0.1
+shader_parameter/bg_color = Color(0.1, 0.1, 0.08, 1)
+shader_parameter/c1 = Color(0.15, 0.15, 0.1, 1)
+shader_parameter/c2 = Color(0.23921569, 0.16862746, 0.05882353, 1)
+shader_parameter/c3 = Color(0.52, 0.24, 0.2, 1)
+shader_parameter/c4 = Color(0.8, 0.35, 0.2, 1)
+shader_parameter/c5 = Color(0.95, 0.58, 0.28, 1)
+shader_parameter/c6 = Color(0.95, 0.85, 0.55, 1)
+
+[node name="Control" type="Control" unique_id=867521207]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gsjry")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1729196375]
+material = SubResource("ShaderMaterial_65g5c")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_dgp3i")
+
+[node name="Skillbutton" parent="." unique_id=1989160771 instance=ExtResource("1_65g5c")]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 169.0
+offset_right = 312.0
+offset_bottom = 217.0
+
+[node name="Skillbutton" parent="Skillbutton" unique_id=1291213592 instance=ExtResource("1_65g5c")]
+layout_mode = 0
+offset_left = -73.0
+offset_top = -93.0
+offset_right = -25.0
+offset_bottom = -45.0

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://t7wqmo2foquf"]
+
+[ext_resource type="PackedScene" uid="uid://bv1pdi805aw8k" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-corner.glb" id="1_hr60t"]
+[ext_resource type="PackedScene" uid="uid://co2cbmup1gmxd" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-end.glb" id="2_g512f"]
+[ext_resource type="PackedScene" uid="uid://ct5tknqcrmyn6" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-intersection.glb" id="3_l0w60"]
+[ext_resource type="PackedScene" uid="uid://bhocw20ifa7m4" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-junction.glb" id="4_sgfxa"]
+[ext_resource type="PackedScene" uid="uid://c1dmgb6ctjsth" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-transition.glb" id="5_cqlvf"]
+[ext_resource type="PackedScene" uid="uid://dwtsucssdvxyv" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-wide-corner.glb" id="6_a5ojx"]
+[ext_resource type="PackedScene" uid="uid://b8bvrrx23xdhr" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-wide-end.glb" id="7_545ce"]
+[ext_resource type="PackedScene" uid="uid://rhuhp4dixrsf" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-wide-intersection.glb" id="8_g7cmt"]
+[ext_resource type="PackedScene" uid="uid://ycjoum0nl73n" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-wide-junction.glb" id="9_5vndb"]
+[ext_resource type="PackedScene" uid="uid://8c80yppss3vh" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor-wide.glb" id="10_i7eut"]
+[ext_resource type="PackedScene" uid="uid://cs1pbjcf1usah" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/corridor.glb" id="11_p6k4b"]
+[ext_resource type="PackedScene" uid="uid://c1sneqk6dpgkp" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/gate-metal-bars.glb" id="12_6v1c8"]
+[ext_resource type="PackedScene" uid="uid://cyx05n84r8jup" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/gate-overhang.glb" id="13_64j6l"]
+[ext_resource type="PackedScene" uid="uid://ck5a63umysk3j" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/gate-rock.glb" id="14_brp83"]
+[ext_resource type="PackedScene" uid="uid://b2x04w4cn57dl" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/gate.glb" id="15_in34u"]
+[ext_resource type="PackedScene" uid="uid://dlkltiko6l71c" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-corner.glb" id="16_stgpq"]
+[ext_resource type="PackedScene" uid="uid://soijx5mkn6ik" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-detail.glb" id="17_ghemo"]
+[ext_resource type="PackedScene" uid="uid://xxwa8xt2enk0" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-floor-big.glb" id="18_b3pp0"]
+[ext_resource type="PackedScene" uid="uid://cm0i2w8umfwwm" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-floor-detail-a.glb" id="19_g512f"]
+[ext_resource type="PackedScene" uid="uid://cj5l83euvp8be" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-floor-detail.glb" id="20_l0w60"]
+[ext_resource type="PackedScene" uid="uid://c6dx7pea6tms1" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-wall-corner.glb" id="21_cqlvf"]
+[ext_resource type="PackedScene" uid="uid://cuppbop0kefbv" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-wall-detail-a.glb" id="22_a5ojx"]
+[ext_resource type="PackedScene" uid="uid://b16xdk6nw8tj2" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-wall-half.glb" id="23_a5ojx"]
+[ext_resource type="PackedScene" uid="uid://75hiq1vqnm33" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-wall-top.glb" id="24_545ce"]
+[ext_resource type="PackedScene" uid="uid://8k0630o05y5q" path="res://Assets/AssetPacks/kenney_modular-cave-kit_1.0/Models/GLB format/template-wall.glb" id="25_g7cmt"]
+
+[node name="CaveTiles" type="Node3D" unique_id=1369243460]
+
+[node name="corridor-corner2" parent="." unique_id=1080264958 instance=ExtResource("1_hr60t")]
+
+[node name="corridor-end2" parent="." unique_id=203803670 instance=ExtResource("2_g512f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="corridor-intersection2" parent="." unique_id=2088242418 instance=ExtResource("3_l0w60")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+
+[node name="corridor-junction2" parent="." unique_id=357532709 instance=ExtResource("4_sgfxa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+
+[node name="corridor-transition2" parent="." unique_id=747109389 instance=ExtResource("5_cqlvf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+
+[node name="corridor-wide-corner2" parent="." unique_id=1409193853 instance=ExtResource("6_a5ojx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, 0)
+
+[node name="corridor-wide-end2" parent="." unique_id=1113613491 instance=ExtResource("7_545ce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 0)
+
+[node name="corridor-wide-intersection2" parent="." unique_id=890586650 instance=ExtResource("8_g7cmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 0)
+
+[node name="corridor-wide-junction2" parent="." unique_id=46557339 instance=ExtResource("9_5vndb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 0)
+
+[node name="corridor-wide2" parent="." unique_id=1363376140 instance=ExtResource("10_i7eut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0, 0)
+
+[node name="corridor2" parent="." unique_id=516998948 instance=ExtResource("11_p6k4b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)
+
+[node name="gate-metal-bars2" parent="." unique_id=351796986 instance=ExtResource("12_6v1c8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110, 0, 0)
+
+[node name="gate-overhang2" parent="." unique_id=907559620 instance=ExtResource("13_64j6l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
+
+[node name="gate-rock2" parent="." unique_id=122936797 instance=ExtResource("14_brp83")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 0, 0)
+
+[node name="gate2" parent="." unique_id=1857035468 instance=ExtResource("15_in34u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 140, 0, 0)
+
+[node name="template-corner2" parent="." unique_id=950713225 instance=ExtResource("16_stgpq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 0, 0)
+
+[node name="template-detail2" parent="." unique_id=798406221 instance=ExtResource("17_ghemo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 0, 0)
+
+[node name="template-floor-big2" parent="." unique_id=1338237946 instance=ExtResource("18_b3pp0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170, 0, 0)
+
+[node name="template-floor-detail-a2" parent="." unique_id=1026604316 instance=ExtResource("19_g512f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 180, 0, 0)
+
+[node name="template-floor-detail2" parent="." unique_id=1166495388 instance=ExtResource("20_l0w60")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 0, 0)
+
+[node name="template-wall-corner2" parent="." unique_id=768894241 instance=ExtResource("21_cqlvf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 0, 0)
+
+[node name="template-wall-detail-a2" parent="." unique_id=309363353 instance=ExtResource("22_a5ojx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210, 0, 0)
+
+[node name="template-wall-half2" parent="." unique_id=1167281219 instance=ExtResource("23_a5ojx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 0, 0)
+
+[node name="template-wall-top2" parent="." unique_id=915921115 instance=ExtResource("24_545ce")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 230, 0, 0)
+
+[node name="template-wall2" parent="." unique_id=1496699082 instance=ExtResource("25_g7cmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 240, 0, 0)

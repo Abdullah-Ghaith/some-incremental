@@ -1,0 +1,1 @@
+class_name PlayerBase extends CharacterBody3D

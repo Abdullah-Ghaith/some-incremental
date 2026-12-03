@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://dv0ie1jtrpqod"]
+
+[ext_resource type="Shader" uid="uid://gkdykrft8ouo" path="res://VFX/RagdolledAura/s_ragdoll_aura.tres" id="1_8ktg1"]
+[ext_resource type="ArrayMesh" uid="uid://ci66v7jplp0xi" path="res://VFX/RagdolledAura/levelup_aura.obj" id="2_1vsg4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vqhv7"]
+render_priority = 0
+shader = ExtResource("1_8ktg1")
+shader_parameter/Speed = Vector2(1, 3)
+
+[sub_resource type="Curve" id="Curve_vqhv7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.1862745, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_e5kiq"]
+curve = SubResource("Curve_vqhv7")
+
+[sub_resource type="Gradient" id="Gradient_cu2k8"]
+offsets = PackedFloat32Array(0, 0.99626863)
+colors = PackedColorArray(1.975, 0.617, 0.179, 1, 1.8922116, 0.5748897, 0.43012908, 0.78431374)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6g3mh"]
+gradient = SubResource("Gradient_cu2k8")
+
+[sub_resource type="Curve" id="Curve_fg5ou"]
+_data = [Vector2(0, 0.4167341), 0.0, 0.863514, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_vr5nr"]
+_data = [Vector2(0, 0.2328214), 0.0, 0.0, 0, 0, Vector2(0.22222221, 1), 0.0, 0.0, 0, 0, Vector2(0.993464, 0), -2.6963644, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_wksqg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_llja0"]
+curve_x = SubResource("Curve_fg5ou")
+curve_y = SubResource("Curve_vr5nr")
+curve_z = SubResource("Curve_wksqg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e5kiq"]
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 3.0
+scale_curve = SubResource("CurveXYZTexture_llja0")
+color = Color(1.975, 0.617, 0.179, 1)
+color_ramp = SubResource("GradientTexture1D_6g3mh")
+alpha_curve = SubResource("CurveTexture_e5kiq")
+
+[sub_resource type="Animation" id="Animation_8ktg1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles3D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_1vsg4"]
+resource_name = "play"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles3D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vqhv7"]
+_data = {
+&"RESET": SubResource("Animation_8ktg1"),
+&"play": SubResource("Animation_1vsg4")
+}
+
+[node name="VfxRagdollAura" type="Node3D" unique_id=339539781]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1051678422]
+material_override = SubResource("ShaderMaterial_vqhv7")
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.8
+process_material = SubResource("ParticleProcessMaterial_e5kiq")
+draw_pass_1 = ExtResource("2_1vsg4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=557745845]
+libraries/ = SubResource("AnimationLibrary_vqhv7")

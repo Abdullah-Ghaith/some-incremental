@@ -1,0 +1,106 @@
+[gd_resource type="VisualShader" format=3 uid="uid://e3a518t2kkx2"]
+
+[ext_resource type="Texture2D" uid="uid://b2p1j4blj14m4" path="res://Assets/VFX/Stash/circle_01.png" id="1_3mbpp"]
+[ext_resource type="Texture2D" uid="uid://d3l4x6jywjuof" path="res://Assets/VFX/Stash/T_cloudy_noise_211c.png" id="2_arid7"]
+[ext_resource type="Texture2D" uid="uid://dpnlvg5rq136a" path="res://Assets/VFX/Stash/T_MarbleNoise_tiled.png" id="2_i5enb"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_roo3u"]
+constant = 20.0
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_7cw06"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_bxkqu"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_vekqr"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p0x7n"]
+noise_type = 2
+frequency = 0.0031
+fractal_type = 2
+fractal_gain = 2.145
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1kcg1"]
+noise = SubResource("FastNoiseLite_p0x7n")
+seamless = true
+seamless_blend_skirt = 0.439
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_p40dh"]
+output_port_for_preview = 0
+linked_parent_graph_frame = 12
+texture = SubResource("NoiseTexture2D_1kcg1")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_uj6vn"]
+output_port_for_preview = 0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ynm3o"]
+texture = ExtResource("1_3mbpp")
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_ohcw2"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_4fvg1"]
+output_port_for_preview = 0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_142l3"]
+expanded_output_ports = [0]
+texture = ExtResource("2_i5enb")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_pg0xt"]
+expanded_output_ports = [0]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_wuwmm"]
+texture = ExtResource("2_arid7")
+texture_type = 1
+
+[sub_resource type="Gradient" id="Gradient_g2ox6"]
+colors = PackedColorArray(0.05882353, 0.019607844, 0, 1, 0.5568628, 0.5568628, 0.5568628, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ymb8f"]
+gradient = SubResource("Gradient_g2ox6")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_1jcy1"]
+texture = SubResource("GradientTexture1D_ymb8f")
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_5oumj"]
+parameter_name = "ColorParameter"
+default_value_enabled = true
+default_value = Color(1.058, 0.323, 0, 1)
+
+[resource]
+modes/blend = 1
+modes/cull = 2
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_ynm3o")
+nodes/fragment/2/position = Vector2(-1146.6666, 266.66666)
+nodes/fragment/3/node = SubResource("VisualShaderNodeFloatOp_ohcw2")
+nodes/fragment/3/position = Vector2(-493.33334, 466.66666)
+nodes/fragment/4/node = SubResource("VisualShaderNodeSmoothStep_4fvg1")
+nodes/fragment/4/position = Vector2(-786.6667, 653.3333)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture_142l3")
+nodes/fragment/5/position = Vector2(-1240, 853.3333)
+nodes/fragment/6/node = SubResource("VisualShaderNodeInput_pg0xt")
+nodes/fragment/6/position = Vector2(-1280, 586.6667)
+nodes/fragment/7/node = SubResource("VisualShaderNodeTexture_wuwmm")
+nodes/fragment/7/position = Vector2(-1040, -173.33333)
+nodes/fragment/8/node = SubResource("VisualShaderNodeTexture_1jcy1")
+nodes/fragment/8/position = Vector2(-693.3333, -160)
+nodes/fragment/9/node = SubResource("VisualShaderNodeColorParameter_5oumj")
+nodes/fragment/9/position = Vector2(-1200, 1346.6666)
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatConstant_roo3u")
+nodes/fragment/10/position = Vector2(-1186.6666, 1626.6666)
+nodes/fragment/11/node = SubResource("VisualShaderNodeVectorOp_7cw06")
+nodes/fragment/11/position = Vector2(-813.3333, 1386.6666)
+nodes/fragment/12/node = SubResource("VisualShaderNodeVectorOp_bxkqu")
+nodes/fragment/12/position = Vector2(-520, 1400)
+nodes/fragment/13/node = SubResource("VisualShaderNodeInput_vekqr")
+nodes/fragment/13/position = Vector2(-1240, 1800)
+nodes/fragment/14/node = SubResource("VisualShaderNodeTexture_p40dh")
+nodes/fragment/14/position = Vector2(-1213.3334, 2080)
+nodes/fragment/15/node = SubResource("VisualShaderNodeSmoothStep_uj6vn")
+nodes/fragment/15/position = Vector2(-809.0959, 1925.0233)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 0, 4, 0, 3, 1, 5, 1, 4, 2, 7, 0, 8, 0, 9, 0, 11, 0, 10, 0, 11, 1, 11, 0, 12, 0, 14, 0, 15, 2, 15, 0, 12, 1, 12, 0, 0, 5, 6, 4, 4, 0, 3, 0, 0, 1, 8, 0, 0, 0)

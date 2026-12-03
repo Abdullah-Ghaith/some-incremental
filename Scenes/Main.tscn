@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bqlyrng8vit3k"]
+
+[ext_resource type="PackedScene" uid="uid://bmj5dntcvtdyc" path="res://Objects/Player/player.tscn" id="1_r150o"]
+[ext_resource type="PackedScene" uid="uid://dc4h0i7w5owgy" path="res://Objects/Enemies/FlyingBug.tscn" id="2_idj7w"]
+[ext_resource type="PackedScene" uid="uid://bav1iqe70aoyr" path="res://Scenes/Terrain/Hills1/terrain.tscn" id="3_kln2b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r150o"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_idj7w"]
+sky_material = SubResource("ProceduralSkyMaterial_r150o")
+
+[sub_resource type="Environment" id="Environment_kln2b"]
+background_mode = 2
+sky = SubResource("Sky_idj7w")
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=1588345683]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=972143591]
+environment = SubResource("Environment_kln2b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=437165926]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1626771980 instance=ExtResource("1_r150o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.859209, 115.60883)
+
+[node name="FlyingBug" parent="." unique_id=2017785191 instance=ExtResource("2_idj7w")]
+transform = Transform3D(0.5886364, -0.8083846, 0.004656402, 0.80837107, 0.58856016, -0.011547029, 0.006593865, 0.010561101, 0.9999225, -2.7849197, -10.89785, 107.45531)
+
+[node name="Terrain" parent="." unique_id=1150010361 instance=ExtResource("3_kln2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.334156, 0)

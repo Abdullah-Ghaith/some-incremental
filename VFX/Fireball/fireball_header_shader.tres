@@ -1,0 +1,23 @@
+[gd_resource type="VisualShader" format=3 uid="uid://bptl8w41g5yvk"]
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_6kktr"]
+parameter_name = "Ball_Color"
+
+[sub_resource type="VisualShaderNodeFresnel" id="VisualShaderNodeFresnel_ioeti"]
+default_input_values = [2, true, 3, 3.0]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_4ujmx"]
+parameter_name = "Fresnel_Power"
+
+[resource]
+flags/unshaded = true
+flags/shadows_disabled = true
+flags/ambient_light_disabled = true
+flags/fog_disabled = true
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorParameter_6kktr")
+nodes/fragment/2/position = Vector2(-121, 183)
+nodes/fragment/3/node = SubResource("VisualShaderNodeFresnel_ioeti")
+nodes/fragment/3/position = Vector2(-100, 440)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_4ujmx")
+nodes/fragment/4/position = Vector2(-440, 560)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 3, 0, 0, 1, 4, 0, 3, 3)

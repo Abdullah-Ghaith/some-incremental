@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bmj5dntcvtdyc"]
+
+[ext_resource type="Script" uid="uid://crcmua858ot2k" path="res://Util/Classes/ShakingCamera/shaking_camera.gd" id="1_156m4"]
+[ext_resource type="Script" uid="uid://befsdpob6chki" path="res://Objects/Player/player.gd" id="1_yw17q"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yw17q"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o1rty"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1626771980]
+script = ExtResource("1_yw17q")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1123345912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5107303, 0)
+script = ExtResource("1_156m4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1660598015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92831063, 0)
+mesh = SubResource("CapsuleMesh_yw17q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1536648789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91542566, 0)
+shape = SubResource("CapsuleShape3D_o1rty")

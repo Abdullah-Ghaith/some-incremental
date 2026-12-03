@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cmwjgct27uwpv"]
+
+[ext_resource type="Shader" uid="uid://e4u3q16u1ya5" path="res://VFX/ScreenEdgeHitEffect/vfx_screen_edge_hit.tres" id="1_nt6si"]
+[ext_resource type="Texture2D" uid="uid://bmc6qi0slk5tb" path="res://Assets/VFX/Stash/T_VFX_Noi55.png" id="2_rwbiq"]
+
+[sub_resource type="Gradient" id="Gradient_rwbiq"]
+offsets = PackedFloat32Array(0, 0.83548385)
+colors = PackedColorArray(0, 0, 0, 0, 0.5579589, 0.23492464, 0.1745775, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1l6y7"]
+gradient = SubResource("Gradient_rwbiq")
+
+[sub_resource type="Gradient" id="Gradient_1l6y7"]
+offsets = PackedFloat32Array(0.82903224, 0.9903226, 0.9935484)
+colors = PackedColorArray(0, 0, 0, 1, 0.38170338, 0.38170323, 0.3817031, 1, 0.3943528, 0.39435276, 0.39435276, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0vceo"]
+gradient = SubResource("Gradient_1l6y7")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.728)
+fill_to = Vector2(1, 0.17378917)
+
+[sub_resource type="Gradient" id="Gradient_mu268"]
+offsets = PackedFloat32Array(0.56774193, 0.7451613, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.00069389754, 0.0006938977, 0.0006938973, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dg62x"]
+gradient = SubResource("Gradient_mu268")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.965)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wo674"]
+render_priority = 0
+shader = ExtResource("1_nt6si")
+shader_parameter/Zoom_Strength = 0.75
+shader_parameter/Repeat = 10.0
+shader_parameter/Panning_Offset = Vector2(1, 0.02)
+shader_parameter/Base_Texture = ExtResource("2_rwbiq")
+shader_parameter/Mask_Texture = SubResource("GradientTexture2D_dg62x")
+shader_parameter/Edge_Highlight_Texture = SubResource("GradientTexture2D_0vceo")
+shader_parameter/Color_1D_Gradient = SubResource("GradientTexture1D_1l6y7")
+
+[sub_resource type="QuadMesh" id="QuadMesh_nt6si"]
+material = SubResource("ShaderMaterial_wo674")
+
+[node name="vfx_screen_hit" type="MeshInstance3D" unique_id=449667689]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_nt6si")
