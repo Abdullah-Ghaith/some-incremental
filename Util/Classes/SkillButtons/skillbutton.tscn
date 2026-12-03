@@ -1,15 +1,12 @@
 [gd_scene format=3 uid="uid://bml1mry3eaiyc"]
 
-[ext_resource type="Texture2D" uid="uid://bex2y2tf2kkym" path="res://Assets/AssetPacks/SkillIcons/64x64/fc8.png" id="1_2knb3"]
+[ext_resource type="Texture2D" uid="uid://b7s8kjfm67ll0" path="res://Assets/AssetPacks/SkillIcons/16x16/fa1.png" id="1_2knb3"]
 [ext_resource type="Script" uid="uid://cmpgcplnel2st" path="res://Util/Classes/SkillButtons/skillbutton.gd" id="2_p6j03"]
 [ext_resource type="Texture2D" uid="uid://7x7n1aylfphf" path="res://Assets/Textures/BrownChain.png" id="3_3d1ih"]
 [ext_resource type="Shader" uid="uid://dxywu64di4q11" path="res://Util/Common Shaders/line2d_heated_chain.gdshader" id="3_p6j03"]
 [ext_resource type="Script" uid="uid://k8e7p4lbh8q1" path="res://Util/Classes/SkillButtons/heated_chain.gd" id="5_rtyuc"]
 [ext_resource type="Shader" uid="uid://bdyttsoowk7ox" path="res://Util/Classes/SkillButtons/void_frame.gdshader" id="6_2knb3"]
 [ext_resource type="Script" uid="uid://bhxphlwgylx8t" path="res://Util/Classes/SkillButtons/frame.gd" id="6_aeea2"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vlyn"]
-bg_color = Color(0.08, 0.08, 0.08, 0.5764706)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dgp3i"]
 shader = ExtResource("3_p6j03")
@@ -30,8 +27,8 @@ shader_parameter/heat4 = Color(0.95, 0.85, 0.55, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2knb3"]
 shader = ExtResource("6_2knb3")
-shader_parameter/rect_px = Vector2(76, 76)
-shader_parameter/icon_px = Vector2(64, 64)
+shader_parameter/rect_px = Vector2(28, 28)
+shader_parameter/icon_px = Vector2(16, 16)
 shader_parameter/state = 1
 shader_parameter/flash = 0.0
 shader_parameter/gap = 0.5
@@ -51,26 +48,18 @@ shader_parameter/rim3 = Color(0.95, 0.58, 0.28, 1)
 shader_parameter/rim4 = Color(0.95, 0.85, 0.55, 1)
 
 [node name="Skillbutton" type="TextureButton" unique_id=1989160771]
+modulate = Color(0.5294118, 0.5294118, 0.5294118, 1)
 z_index = 2
-custom_minimum_size = Vector2(48, 48)
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
 offset_right = 40.0
 offset_bottom = 40.0
 toggle_mode = true
 texture_normal = ExtResource("1_2knb3")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
 script = ExtResource("2_p6j03")
 skill_id = "HP Up"
-
-[node name="Panel" type="Panel" parent="." unique_id=1442114183]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6vlyn")
 
 [node name="Label" type="Label" parent="." unique_id=550164334]
 layout_mode = 1
@@ -110,12 +99,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -37.74254
-offset_top = -29.75
-offset_right = 37.74254
-offset_bottom = 29.75
+offset_left = -56.0
+offset_top = -56.0
+offset_right = 56.0
+offset_bottom = 56.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("6_aeea2")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

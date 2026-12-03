@@ -6,7 +6,6 @@ class_name SkillNode extends TextureButton
 @export var unlocked_brightness : Color = Color(0.996, 0.267, 0.369)
 @export var locked_brightness : Color = Color(0.486, 0.216, 0.176)
 
-@onready var panel: Panel = $Panel
 @onready var label: Label = $Label
 @onready var line_2d: Line2D = $Line2D
 
@@ -35,7 +34,7 @@ func _ready():
 	
 	if lvl != 0:
 		disabled = false
-		panel.show_behind_parent = true
+		self.modulate = Color(1.0, 1.0, 1.0)
 	
 
 		# Enable children once this one is enabled
@@ -48,7 +47,7 @@ func _ready():
 
 func _on_pressed() -> void:
 	lvl = min (lvl+1 , 3)
-	panel.show_behind_parent = true
+	self.modulate = Color(1.0, 1.0, 1.0)
 	line_2d.default_color = unlocked_brightness
 
 	# Enable children once this one is enabled
