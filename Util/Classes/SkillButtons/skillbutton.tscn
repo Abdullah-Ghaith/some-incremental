@@ -85,6 +85,7 @@ z_index = 1
 texture_repeat = 2
 material = SubResource("ShaderMaterial_dgp3i")
 position = Vector2(4, -6)
+scale = Vector2(2, 2)
 width = 17.0
 texture = ExtResource("3_3d1ih")
 texture_mode = 1

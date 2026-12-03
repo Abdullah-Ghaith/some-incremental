@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://b6uebet82sfhk" path="res://Util/DemoGrounds/skill_tree_demo.gd" id="1_gsjry"]
 [ext_resource type="Shader" uid="uid://7nwgbtkovjlp" path="res://Util/Common Shaders/skill_tree_nebula.gdshader" id="3_iru2f"]
 [ext_resource type="Script" uid="uid://bpg2ujht8801l" path="res://Util/Classes/SkillButtons/skill_tree_bg.gd" id="5_dgp3i"]
+[ext_resource type="Texture2D" uid="uid://bc6ofkmi3aj1k" path="res://Assets/AssetPacks/SkillIcons/16x16/fa2.png" id="5_esvn6"]
+[ext_resource type="Texture2D" uid="uid://dpv1x8he524kq" path="res://Assets/AssetPacks/SkillIcons/16x16/fa5.png" id="6_msx1h"]
+[ext_resource type="Texture2D" uid="uid://cve7llb2fmaod" path="res://Assets/AssetPacks/SkillIcons/16x16/fa7.png" id="7_msx1h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_65g5c"]
 shader = ExtResource("3_iru2f")
@@ -56,15 +59,36 @@ mouse_filter = 2
 script = ExtResource("5_dgp3i")
 
 [node name="Skillbutton" parent="." unique_id=1989160771 instance=ExtResource("1_65g5c")]
+modulate = Color(1, 1, 1, 1)
 layout_mode = 0
-offset_left = 342.0
-offset_top = 228.0
-offset_right = 406.0
-offset_bottom = 292.0
+offset_left = 528.0
+offset_top = 389.0
+offset_right = 592.0
+offset_bottom = 453.0
 
 [node name="Skillbutton2" parent="Skillbutton" unique_id=1756275463 instance=ExtResource("1_65g5c")]
+modulate = Color(1, 1, 1, 1)
 layout_mode = 0
 offset_left = -131.0
 offset_top = -158.0
 offset_right = -67.0
 offset_bottom = -94.0
+texture_normal = ExtResource("5_esvn6")
+
+[node name="Skillbutton" parent="Skillbutton" unique_id=405700249 instance=ExtResource("1_65g5c")]
+modulate = Color(1, 1, 1, 1)
+layout_mode = 0
+offset_left = 238.0
+offset_top = -110.0
+offset_right = 302.0
+offset_bottom = -46.0
+texture_normal = ExtResource("6_msx1h")
+
+[node name="Skillbutton3" parent="Skillbutton/Skillbutton" unique_id=1641283223 instance=ExtResource("1_65g5c")]
+modulate = Color(1, 1, 1, 1)
+layout_mode = 0
+offset_left = 74.0
+offset_top = -201.0
+offset_right = 138.0
+offset_bottom = -137.0
+texture_normal = ExtResource("7_msx1h")
