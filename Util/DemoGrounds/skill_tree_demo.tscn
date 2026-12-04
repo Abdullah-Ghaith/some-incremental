@@ -67,6 +67,7 @@ offset_top = 389.0
 offset_right = 592.0
 offset_bottom = 453.0
 icon_texture = ExtResource("5_wfmth")
+arrival_pulse_strength = 0.55
 
 [node name="Skillbutton2" parent="Skillbutton" unique_id=1756275463 instance=ExtResource("1_65g5c")]
 modulate = Color(1, 1, 1, 1)
@@ -76,6 +77,7 @@ offset_top = -158.0
 offset_right = -67.0
 offset_bottom = -94.0
 icon_texture = ExtResource("5_esvn6")
+arrival_pulse_strength = 0.55
 
 [node name="Skillbutton" parent="Skillbutton" unique_id=405700249 instance=ExtResource("1_65g5c")]
 modulate = Color(1, 1, 1, 1)
@@ -85,6 +87,7 @@ offset_top = -110.0
 offset_right = 302.0
 offset_bottom = -46.0
 icon_texture = ExtResource("6_msx1h")
+arrival_pulse_strength = 0.55
 
 [node name="Skillbutton3" parent="Skillbutton/Skillbutton" unique_id=1641283223 instance=ExtResource("1_65g5c")]
 modulate = Color(1, 1, 1, 1)
@@ -94,3 +97,4 @@ offset_top = -201.0
 offset_right = 138.0
 offset_bottom = -137.0
 icon_texture = ExtResource("7_msx1h")
+arrival_pulse_strength = 0.55

@@ -12,6 +12,9 @@ uniform vec2 icon_px = vec2(16.0, 16.0);
 uniform int state : hint_range(0, 3) = 1;
 // How fast the "available" rim breathes.
 uniform float breath_speed = 2.2;
+// Lowest rim step for violet (available / bought) rims: 1 = never darker than
+// avail2, 0 = allow the darkest violet.
+uniform float avail_floor : hint_range(0.0, 3.0) = 1.0;
 // Brief flare when a rank is bought. Animate 1 -> 0.
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 
@@ -126,7 +129,7 @@ void fragment() {
 		if (d > half_band - 1.3) {
 			float n = noise(vec2(a01 * 10.0, TIME * flicker_speed));
 			float base = 0.6;                                         // locked: dull
-			if (state == 1) base = 1.3 + 0.55 * sin(TIME * breath_speed);   // available: breathes
+			if (state == 1) base = 1.6 + 0.5 * sin(TIME * breath_speed);    // available: breathes
 			if (state == 2) base = 1.9;                               // bought: steady
 			if (state == 3) base = 1.5;                               // max: gold
 			// Max rank: a bright glint slowly circles the rim.
@@ -137,6 +140,8 @@ void fragment() {
 			}
 			float noise_amt = state == 0 ? 0.4 : 1.0;
 			float lv = base + (n - 0.5) * noise_amt + sweep + flash * 2.5;
+			// Violet rims never drop to the darkest step: it reads muddy against the ink.
+			if (state == 1 || state == 2) lv = max(lv, avail_floor);
 			col = rim_color(state, clamp(int(floor(lv)), 0, 3));
 		}
 	} else if (wisps > 0.0) {
