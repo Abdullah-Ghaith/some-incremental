@@ -13,8 +13,8 @@ extends ColorRect
 	set(v):
 		margin_px = v
 		_fit()
-## 0 = locked, 1 = bought, 2 = max rank.
-@export_range(0, 2) var state := 1:
+## 0 = locked (grey), 1 = available to buy, 2 = bought (not max), 3 = max rank (gold).
+@export_range(0, 3) var state := 1:
 	set(v):
 		state = v
 		_apply_state()
@@ -24,8 +24,10 @@ extends ColorRect
 	set(v):
 		texels_per_pixel = maxi(v, 1)
 		_fit()
-## Tint applied to the icon itself while locked.
-@export var locked_tint := Color(0.4, 0.37, 0.37)
+## Tint applied to the icon itself while locked (it is also turned grey).
+@export var locked_tint := Color(0.6, 0.6, 0.6)
+
+const ICON_GREY = preload("icon_grey.gdshader")
 
 ## Seconds to ease into / out of the hover look.
 @export var hover_time := 0.15
@@ -118,7 +120,15 @@ func _apply_state() -> void:
 		return
 	if material:
 		(material as ShaderMaterial).set_shader_parameter("state", state)
-	# Dim the icon itself (self_modulate doesn't affect this child frame).
+	# Dim and grey the icon itself while locked (self_modulate and the icon's
+	# own material don't affect this child frame).
 	var parent := get_parent() as CanvasItem
-	if parent:
-		parent.self_modulate = locked_tint if state == 0 else Color.WHITE
+	if parent == null or Engine.is_editor_hint():
+		return    # keep icons in full colour in the editor
+	parent.self_modulate = locked_tint if state == 0 else Color.WHITE
+	if parent.material == null:
+		var m := ShaderMaterial.new()
+		m.shader = ICON_GREY
+		parent.material = m
+	if parent.material is ShaderMaterial:
+		(parent.material as ShaderMaterial).set_shader_parameter("grey", 1.0 if state == 0 else 0.0)

@@ -25,7 +25,7 @@ class_name SkillNode extends TextureButton
 @export var bounce_time := 0.45
 ## Background glow when the heat reaches a newly unlocked child
 ## (1 = as strong as a click, 0 = none). Clicks always pulse at full strength.
-@export_range(0.0, 1.0) var arrival_pulse_strength := 0.55
+@export_range(0.0, 1.0) var arrival_pulse_strength := 0.35
 
 @onready var icon: TextureRect = $Icon
 @onready var label: Label = $Icon/Label
@@ -108,6 +108,7 @@ func _on_pressed() -> void:
 		for skill in _child_skills():
 			skill.disabled = false
 			skill._update_chain()   # black -> brown
+			skill._update_frame()   # grey -> available
 			_heat_chain_to(skill)
 
 
@@ -182,12 +183,12 @@ func _background() -> SkillTreeBackground:
 	return get_tree().get_first_node_in_group("skill_tree_bg") as SkillTreeBackground
 
 
-## Frame state drives the look: 0 = locked (icon dimmed via self_modulate,
-## which doesn't spread to child skills), 1 = bought, 2 = max rank.
+## Frame state drives the look: 0 = locked (grey, can't be bought yet),
+## 1 = available to buy, 2 = bought but not maxed, 3 = max rank (gold).
 func _update_frame() -> void:
 	if lvl == 0:
-		frame.state = 0
+		frame.state = 0 if disabled else 1
 	elif lvl >= MAX_LVL:
-		frame.state = 2
+		frame.state = 3
 	else:
-		frame.state = 1
+		frame.state = 2

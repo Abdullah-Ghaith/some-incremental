@@ -7,8 +7,11 @@ shader_type canvas_item;
 // Size of this rect and of the icon, in art pixels. Set by void_frame.gd.
 uniform vec2 rect_px = vec2(28.0, 28.0);
 uniform vec2 icon_px = vec2(16.0, 16.0);
-// 0 = locked, 1 = bought (not max), 2 = max rank (a hot spot circles the rim).
-uniform int state : hint_range(0, 2) = 1;
+// 0 = locked (grey), 1 = available to buy (rim breathes), 2 = bought, not max,
+// 3 = max rank (gold, with a glint circling the rim).
+uniform int state : hint_range(0, 3) = 1;
+// How fast the "available" rim breathes.
+uniform float breath_speed = 2.2;
 // Brief flare when a rank is bought. Animate 1 -> 0.
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 
@@ -32,12 +35,24 @@ uniform float flicker_speed = 0.4;
 
 uniform vec4 plate_color : source_color = vec4(0.06, 0.05, 0.05, 1.0);
 uniform vec4 ink_color : source_color = vec4(0.03, 0.02, 0.03, 1.0);
-uniform vec4 inner_glow_color : source_color = vec4(0.14, 0.07, 0.05, 1.0);
-// Rim colours, coolest to hottest.
-uniform vec4 rim1 : source_color = vec4(0.28, 0.15, 0.10, 1.0);
-uniform vec4 rim2 : source_color = vec4(0.80, 0.35, 0.20, 1.0);
-uniform vec4 rim3 : source_color = vec4(0.95, 0.58, 0.28, 1.0);
-uniform vec4 rim4 : source_color = vec4(0.95, 0.85, 0.55, 1.0);
+// Rim palettes, darkest to brightest, one per look.
+// Locked: grey.
+uniform vec4 locked1 : source_color = vec4(0.18, 0.18, 0.20, 1.0);
+uniform vec4 locked2 : source_color = vec4(0.32, 0.32, 0.35, 1.0);
+uniform vec4 locked3 : source_color = vec4(0.48, 0.48, 0.52, 1.0);
+uniform vec4 locked4 : source_color = vec4(0.62, 0.62, 0.66, 1.0);
+// Available and bought: void violet (cool, so it pops against the warm background).
+uniform vec4 avail1 : source_color = vec4(0.24, 0.12, 0.38, 1.0);
+uniform vec4 avail2 : source_color = vec4(0.52, 0.26, 0.88, 1.0);
+uniform vec4 avail3 : source_color = vec4(0.74, 0.52, 1.0, 1.0);
+uniform vec4 avail4 : source_color = vec4(0.93, 0.86, 1.0, 1.0);
+uniform vec4 avail_inner : source_color = vec4(0.13, 0.06, 0.22, 1.0);
+// Max rank: gold.
+uniform vec4 gold1 : source_color = vec4(0.42, 0.26, 0.07, 1.0);
+uniform vec4 gold2 : source_color = vec4(0.86, 0.60, 0.16, 1.0);
+uniform vec4 gold3 : source_color = vec4(1.0, 0.82, 0.32, 1.0);
+uniform vec4 gold4 : source_color = vec4(1.0, 0.96, 0.76, 1.0);
+uniform vec4 gold_inner : source_color = vec4(0.22, 0.14, 0.04, 1.0);
 
 float rand(vec2 cell) {
 	uvec2 q = uvec2(ivec2(floor(cell)) + ivec2(7919, 104729));
@@ -55,6 +70,20 @@ float noise(vec2 p) {
 	vec2 u = f * f * (3.0 - 2.0 * f);
 	return mix(mix(rand(i), rand(i + vec2(1.0, 0.0)), u.x),
 		mix(rand(i + vec2(0.0, 1.0)), rand(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+// Colour i (0-3, darkest to brightest) of the rim palette for a state.
+vec4 rim_color(int st, int i) {
+	if (st == 3) {
+		vec4 g[4] = vec4[](gold1, gold2, gold3, gold4);
+		return g[i];
+	}
+	if (st >= 1) {
+		vec4 a[4] = vec4[](avail1, avail2, avail3, avail4);
+		return a[i];
+	}
+	vec4 l[4] = vec4[](locked1, locked2, locked3, locked4);
+	return l[i];
 }
 
 float sd_round_box(vec2 p, vec2 b, float r) {
@@ -83,25 +112,32 @@ void fragment() {
 
 	vec4 col = vec4(0.0);
 
+	vec4 inner = state == 3 ? gold_inner : avail_inner;
+
 	if (d < -half_band) {
-		// Inside: dark plate behind the icon, with a solid warm ring when owned.
+		// Inside: dark plate behind the icon, with a solid ring once bought.
 		col = plate_color;
-		if (state > 0 && d > -half_band - 1.0 - flash * 2.0) col = inner_glow_color;
+		if (state >= 2 && d > -half_band - 1.0 - flash * 2.0) col = inner;
 	} else if (d <= half_band) {
 		// The band: dark ink, with a glowing outer edge.
 		col = ink_color;
+		// Max rank gets a second, darker gold line on the inner edge: a gilded trim.
+		if (state == 3 && d < -half_band + 1.0) col = gold1;
 		if (d > half_band - 1.3) {
 			float n = noise(vec2(a01 * 10.0, TIME * flicker_speed));
-			float base = state == 0 ? 0.4 : (state == 1 ? 1.4 : 2.0);
-			// Max rank: a hot spot slowly circles the rim.
+			float base = 0.6;                                         // locked: dull
+			if (state == 1) base = 1.3 + 0.55 * sin(TIME * breath_speed);   // available: breathes
+			if (state == 2) base = 1.9;                               // bought: steady
+			if (state == 3) base = 1.5;                               // max: gold
+			// Max rank: a bright glint slowly circles the rim.
 			float sweep = 0.0;
-			if (state == 2) {
-				float da = abs(fract(a01 - TIME * 0.12 + 0.5) - 0.5);
-				sweep = (1.0 - smoothstep(0.0, 0.12, da)) * 1.6;
+			if (state == 3) {
+				float da = abs(fract(a01 - TIME * 0.15 + 0.5) - 0.5);
+				sweep = (1.0 - smoothstep(0.0, 0.08, da)) * 2.2;
 			}
-			float lv = base + (n - 0.5) * 1.0 + sweep + flash * 2.5;
-			vec4 pal[4] = vec4[](rim1, rim2, rim3, rim4);
-			col = pal[clamp(int(floor(lv)), 0, 3)];
+			float noise_amt = state == 0 ? 0.4 : 1.0;
+			float lv = base + (n - 0.5) * noise_amt + sweep + flash * 2.5;
+			col = rim_color(state, clamp(int(floor(lv)), 0, 3));
 		}
 	} else if (wisps > 0.0) {
 		// Ink wisps drifting off the outside of the frame.

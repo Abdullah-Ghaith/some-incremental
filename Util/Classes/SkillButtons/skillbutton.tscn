@@ -9,9 +9,10 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2knb3"]
 shader = ExtResource("6_2knb3")
-shader_parameter/rect_px = Vector2(28, 28)
+shader_parameter/rect_px = Vector2(32, 32)
 shader_parameter/icon_px = Vector2(16, 16)
 shader_parameter/state = 1
+shader_parameter/breath_speed = 2.2
 shader_parameter/flash = 0.0
 shader_parameter/gap = 0.5
 shader_parameter/band = 3.0
@@ -27,11 +28,20 @@ shader_parameter/wisps = 0.0
 shader_parameter/flicker_speed = 0.4
 shader_parameter/plate_color = Color(0.06, 0.05, 0.05, 1)
 shader_parameter/ink_color = Color(0.03, 0.02, 0.03, 1)
-shader_parameter/inner_glow_color = Color(0.14, 0.07, 0.05, 1)
-shader_parameter/rim1 = Color(0.28, 0.15, 0.1, 1)
-shader_parameter/rim2 = Color(0.8, 0.35, 0.2, 1)
-shader_parameter/rim3 = Color(0.95, 0.58, 0.28, 1)
-shader_parameter/rim4 = Color(0.95, 0.85, 0.55, 1)
+shader_parameter/locked1 = Color(0.18, 0.18, 0.2, 1)
+shader_parameter/locked2 = Color(0.32, 0.32, 0.35, 1)
+shader_parameter/locked3 = Color(0.48, 0.48, 0.52, 1)
+shader_parameter/locked4 = Color(0.62, 0.62, 0.66, 1)
+shader_parameter/avail1 = Color(0.24, 0.12, 0.38, 1)
+shader_parameter/avail2 = Color(0.52, 0.26, 0.88, 1)
+shader_parameter/avail3 = Color(0.74, 0.52, 1, 1)
+shader_parameter/avail4 = Color(0.93, 0.86, 1, 1)
+shader_parameter/avail_inner = Color(0.13, 0.06, 0.22, 1)
+shader_parameter/gold1 = Color(0.42, 0.26, 0.07, 1)
+shader_parameter/gold2 = Color(0.86, 0.6, 0.16, 1)
+shader_parameter/gold3 = Color(1, 0.82, 0.32, 1)
+shader_parameter/gold4 = Color(1, 0.96, 0.76, 1)
+shader_parameter/gold_inner = Color(0.22, 0.14, 0.04, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dgp3i"]
 shader = ExtResource("3_p6j03")
@@ -84,6 +94,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("6_aeea2")
+locked_tint = Color(0.4, 0.37, 0.37, 1)
 
 [node name="Label" type="Label" parent="Icon" unique_id=550164334]
 layout_mode = 1
