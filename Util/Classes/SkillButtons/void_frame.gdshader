@@ -19,6 +19,13 @@ uniform float corner = 4.0;     // corner rounding
 uniform float wave_amp = 1.0;   // how far the outline bulges in and out
 uniform float waves = 8.0;      // bumps around the whole frame
 uniform float wave_speed = 0.15; // how fast the bumps travel around
+// Hover (0-1, animated by void_frame.gd): the band thickens and the waves
+// swirl around faster and deeper. swirl_phase is advanced by the script so the
+// speed-up never makes the waves jump.
+uniform float hover : hint_range(0.0, 1.0) = 0.0;
+uniform float swirl_phase = 0.0;
+uniform float hover_band = 1.5;  // extra band thickness at full hover, in art pixels
+uniform float hover_amp = 0.6;   // extra wave depth at full hover, in art pixels
 // Ink wisps trailing off the outside (0 = none).
 uniform float wisps : hint_range(0.0, 1.0) = 0.0;
 uniform float flicker_speed = 0.4;
@@ -63,12 +70,16 @@ void fragment() {
 	float t = TIME * wave_speed;
 
 	// Wavy outline: two travelling waves around the frame.
-	float w = sin(ang * waves + t * 6.2831853) * 0.65
-		+ sin(ang * (waves * 0.5 + 1.0) - t * 4.0 + 1.3) * 0.2;
-	vec2 b = icon_px * 0.5 + gap + band * 0.5;
+	// On hover the bumps also twist: the outer part of the band leads the inner
+	// part, which reads as a swirl.
+	float twist = hover * 0.35 * (length(p) - length(icon_px * 0.5));
+	float w = sin(ang * waves + t * 6.2831853 + swirl_phase + twist) * 0.65
+		+ sin(ang * (waves * 0.5 + 1.0) - t * 4.0 + 1.3 - swirl_phase * 0.6) * 0.2;
+	float band_now = band + hover * hover_band;
+	vec2 b = icon_px * 0.5 + gap + band_now * 0.5;
 	// Signed distance from the band's centre line (< 0 = inside).
-	float d = sd_round_box(p, b, corner) - w * wave_amp;
-	float half_band = band * 0.5;
+	float d = sd_round_box(p, b, corner) - w * (wave_amp + hover * hover_amp);
+	float half_band = band_now * 0.5;
 
 	vec4 col = vec4(0.0);
 

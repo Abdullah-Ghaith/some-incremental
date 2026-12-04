@@ -8,5 +8,7 @@ for more rewards. And they do it by pressing E multiple times,and each
 escalation comes with greater visuals
 
 
-- enemies should drop some sould shards (think blue -> orange -> red in density)
+- enemies should drop some soul shards (think blue -> orange -> red in density)
 (think almost small crash bandicoot crystal x mario galaxy things)
+
+- add heat rising vfx when a skill is bought

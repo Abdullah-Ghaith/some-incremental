@@ -60,3 +60,10 @@ func _set_flow(v: float) -> void:
 
 func _set_unlocked(v: float) -> void:
 	_mat.set_shader_parameter("unlocked", v)
+
+## Show as already unlocked, no animation (e.g. when loading a save).
+func set_unlocked_now() -> void:
+	if _tween:
+		_tween.kill()
+	_set_flow(2.0)
+	_set_unlocked(1.0)

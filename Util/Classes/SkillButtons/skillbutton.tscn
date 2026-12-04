@@ -6,24 +6,7 @@
 [ext_resource type="Shader" uid="uid://dxywu64di4q11" path="res://Util/Common Shaders/line2d_heated_chain.gdshader" id="3_p6j03"]
 [ext_resource type="Script" uid="uid://k8e7p4lbh8q1" path="res://Util/Classes/SkillButtons/heated_chain.gd" id="5_rtyuc"]
 [ext_resource type="Shader" uid="uid://bdyttsoowk7ox" path="res://Util/Classes/SkillButtons/void_frame.gdshader" id="6_2knb3"]
-[ext_resource type="Script" uid="uid://bhxphlwgylx8t" path="res://Util/Classes/SkillButtons/frame.gd" id="6_aeea2"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgp3i"]
-shader = ExtResource("3_p6j03")
-shader_parameter/tiles = 1.0
-shader_parameter/flow = -1.0
-shader_parameter/unlocked = 0.0
-shader_parameter/rest_heat = 0.45
-shader_parameter/shimmer = 0.2
-shader_parameter/shimmer_speed = 0.4
-shader_parameter/front_width = 0.4
-shader_parameter/front_heat = 2.0
-shader_parameter/dark_cutoff = 0.1
-shader_parameter/dither = 1.0
-shader_parameter/heat1 = Color(0.52, 0.24, 0.2, 1)
-shader_parameter/heat2 = Color(0.8, 0.35, 0.2, 1)
-shader_parameter/heat3 = Color(0.95, 0.58, 0.28, 1)
-shader_parameter/heat4 = Color(0.95, 0.85, 0.55, 1)
+[ext_resource type="Script" uid="uid://bhxphlwgylx8t" path="res://Util/Classes/SkillButtons/void_frame.gd" id="6_aeea2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2knb3"]
 shader = ExtResource("6_2knb3")
@@ -37,6 +20,10 @@ shader_parameter/corner = 4.0
 shader_parameter/wave_amp = 1.0
 shader_parameter/waves = 8.0
 shader_parameter/wave_speed = 0.15
+shader_parameter/hover = 0.0
+shader_parameter/swirl_phase = 0.0
+shader_parameter/hover_band = 1.5
+shader_parameter/hover_amp = 0.6
 shader_parameter/wisps = 0.0
 shader_parameter/flicker_speed = 0.4
 shader_parameter/plate_color = Color(0.06, 0.05, 0.05, 1)
@@ -47,6 +34,23 @@ shader_parameter/rim2 = Color(0.8, 0.35, 0.2, 1)
 shader_parameter/rim3 = Color(0.95, 0.58, 0.28, 1)
 shader_parameter/rim4 = Color(0.95, 0.85, 0.55, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgp3i"]
+shader = ExtResource("3_p6j03")
+shader_parameter/tiles = 1.0
+shader_parameter/flow = -1.0
+shader_parameter/unlocked = 0.0
+shader_parameter/rest_heat = 0.45
+shader_parameter/shimmer = 0.2
+shader_parameter/shimmer_speed = 0.4
+shader_parameter/front_width = 0.4
+shader_parameter/front_heat = 2.0
+shader_parameter/dark_cutoff = 0.1
+shader_parameter/dither = 1.0
+shader_parameter/heat1 = Color(0.52156866, 0.16354196, 0.13757956, 1)
+shader_parameter/heat2 = Color(0.8, 0.15348534, 0.14154802, 1)
+shader_parameter/heat3 = Color(0.9490196, 0.5176849, 0.15982445, 1)
+shader_parameter/heat4 = Color(0.95, 0.85, 0.55, 1)
+
 [node name="Skillbutton" type="TextureButton" unique_id=1989160771]
 modulate = Color(0.5294118, 0.5294118, 0.5294118, 1)
 z_index = 2
@@ -55,13 +59,40 @@ custom_maximum_size = Vector2(64, 64)
 offset_right = 40.0
 offset_bottom = 40.0
 toggle_mode = true
-texture_normal = ExtResource("1_2knb3")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_p6j03")
 skill_id = "HP Up"
 
-[node name="Label" type="Label" parent="." unique_id=550164334]
+[node name="Icon" type="TextureRect" parent="." unique_id=168219773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_2knb3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="frame" type="ColorRect" parent="Icon" unique_id=901478912]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_2knb3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_aeea2")
+margin_px = 6
+texels_per_pixel = null
+hover_time = null
+swirl_speed = null
+
+[node name="Label" type="Label" parent="Icon" unique_id=550164334]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -90,23 +121,5 @@ width = 17.0
 texture = ExtResource("3_3d1ih")
 texture_mode = 1
 script = ExtResource("5_rtyuc")
-
-[node name="frame" type="ColorRect" parent="." unique_id=901478912]
-show_behind_parent = true
-material = SubResource("ShaderMaterial_2knb3")
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -56.0
-offset_top = -56.0
-offset_right = 56.0
-offset_bottom = 56.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("6_aeea2")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

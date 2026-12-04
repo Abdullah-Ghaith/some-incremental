@@ -47,7 +47,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gsjry")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1729196375]
+[node name="Background" type="ColorRect" parent="." unique_id=1729196375 groups=["skill_tree_bg"]]
 material = SubResource("ShaderMaterial_65g5c")
 layout_mode = 1
 anchors_preset = 15
