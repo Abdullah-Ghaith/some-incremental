@@ -1,6 +1,14 @@
+@tool
 class_name SkillNode extends TextureButton
+## Runs in the editor only to show each skill's icon (see icon_texture);
+## everything else (chains, hover, presses) only runs in the game.
 
 @export var skill_id : String
+## The skill's icon. Shown on the Icon node, live in the editor too.
+@export var icon_texture : Texture2D:
+	set(v):
+		icon_texture = v
+		_apply_icon()
 
 @export_category("Chain Colours")
 ## Tint for the chain leading INTO this skill. White = the texture's own colour.
@@ -15,10 +23,13 @@ class_name SkillNode extends TextureButton
 ## Squash-and-stretch on a valid press: how far it squashes, and how long it wobbles.
 @export var bounce_squash := Vector2(1.2, 0.82)
 @export var bounce_time := 0.45
+## Background glow when the heat reaches a newly unlocked child
+## (1 = as strong as a click, 0 = none). Clicks always pulse at full strength.
+@export_range(0.0, 1.0) var arrival_pulse_strength := 0.55
 
 @onready var icon: TextureRect = $Icon
 @onready var label: Label = $Icon/Label
-@onready var line_2d: HeatedChain = $Line2D
+@onready var line_2d = $Line2D        # HeatedChain (untyped so the editor copy loads cleanly)
 @onready var frame: VoidFrame = $Icon/frame
 
 const MAX_LVL := 3
@@ -32,6 +43,17 @@ var _bounce_tween: Tween
 
 
 func _ready():
+	# Older scenes set the icon in Texture Normal: move it to icon_texture.
+	# (Open and save the scene once in the editor to make this permanent.)
+	if texture_normal:
+		if icon_texture == null:
+			icon_texture = texture_normal
+		texture_normal = null
+	_apply_icon()
+
+	if Engine.is_editor_hint():
+		return    # in the editor, only the icon is shown
+
 	mouse_entered.connect(_on_hover.bind(true))
 	mouse_exited.connect(_on_hover.bind(false))
 
@@ -55,6 +77,16 @@ func _ready():
 	_update_chain()
 	_update_frame()
 
+
+## Put icon_texture on the Icon node and let the frame re-measure it.
+func _apply_icon() -> void:
+	var ic := get_node_or_null("Icon") as TextureRect
+	if ic == null or icon_texture == null:
+		return
+	ic.texture = icon_texture
+	var fr := ic.get_node_or_null("frame")
+	if fr and fr.has_method("refit"):
+		fr.refit()
 
 func _on_pressed() -> void:
 	if lvl >= MAX_LVL:
@@ -121,7 +153,7 @@ func _heat_chain_to(skill: SkillNode) -> void:
 	await skill.line_2d.heat_arrived
 	var bg := _background()
 	if bg:
-		bg.pulse_at_node(skill)   # small flare where the heat arrives
+		bg.pulse_at_node(skill, false, arrival_pulse_strength)   # gentle flare where the heat arrives
 
 
 ## Colour of the chain leading into this skill:

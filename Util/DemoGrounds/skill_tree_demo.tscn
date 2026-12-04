@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://7nwgbtkovjlp" path="res://Util/Common Shaders/skill_tree_nebula.gdshader" id="3_iru2f"]
 [ext_resource type="Script" uid="uid://bpg2ujht8801l" path="res://Util/Classes/SkillButtons/skill_tree_bg.gd" id="5_dgp3i"]
 [ext_resource type="Texture2D" uid="uid://bc6ofkmi3aj1k" path="res://Assets/AssetPacks/SkillIcons/16x16/fa2.png" id="5_esvn6"]
+[ext_resource type="Texture2D" uid="uid://b0hgwuik17hb3" path="res://Assets/AssetPacks/SkillIcons/16x16/fa2163.png" id="5_wfmth"]
 [ext_resource type="Texture2D" uid="uid://dpv1x8he524kq" path="res://Assets/AssetPacks/SkillIcons/16x16/fa5.png" id="6_msx1h"]
 [ext_resource type="Texture2D" uid="uid://cve7llb2fmaod" path="res://Assets/AssetPacks/SkillIcons/16x16/fa7.png" id="7_msx1h"]
 
@@ -65,6 +66,7 @@ offset_left = 528.0
 offset_top = 389.0
 offset_right = 592.0
 offset_bottom = 453.0
+texture_normal = ExtResource("5_wfmth")
 
 [node name="Skillbutton2" parent="Skillbutton" unique_id=1756275463 instance=ExtResource("1_65g5c")]
 modulate = Color(1, 1, 1, 1)

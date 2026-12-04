@@ -1,7 +1,11 @@
 @tool
 class_name VoidFrame
 extends ColorRect
-
+## Wavy void frame around a skill icon. Add it as a child of the TextureButton
+## (or TextureRect) and give it a ShaderMaterial with void_frame.gdshader.
+## It sizes itself to the icon plus a margin and draws behind it.
+## A shader can only draw inside its own rect, which is why the frame is a
+## separate, slightly larger node rather than a shader on the icon itself.
 
 ## Space around the icon for the frame, in art pixels. Leave room for the
 ## thicker, deeper hover outline, or it gets clipped at the edges.
@@ -62,7 +66,12 @@ func _ready() -> void:
 	if parent and not parent.resized.is_connected(_fit):
 		parent.resized.connect(_fit)
 	_fit()
+	_fit.call_deferred()   # again once the parent's layout has settled
 	_apply_state()
+
+## Re-measure the icon, e.g. after changing its texture.
+func refit() -> void:
+	_fit()
 
 ## Short flare on the frame, e.g. when a rank is bought.
 func flash() -> void:
@@ -88,10 +97,18 @@ func _fit() -> void:
 	if not is_inside_tree() or parent == null or tex == null or not material:
 		return
 	var art := Vector2(tex.get_size()) / float(texels_per_pixel)
-	var px_scale := parent.size.x / art.x   # screen units per art pixel
+	# Where the icon is actually drawn inside the parent (Keep Aspect Centered):
+	# the largest fit of the texture, centred.
+	var px_scale := minf(parent.size.x / art.x, parent.size.y / art.y)   # screen units per art pixel
+	if px_scale <= 0.0:
+		return
+	var drawn := art * px_scale
+	var icon_pos := (parent.size - drawn) / 2.0
 	var m := margin_px * px_scale
-	position = -Vector2(m, m)
-	size = parent.size + Vector2(m, m) * 2.0
+	# Placed by hand, not by anchors, so later layout passes don't shift it.
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	position = icon_pos - Vector2(m, m)
+	size = drawn + Vector2(m, m) * 2.0
 	var mat := material as ShaderMaterial
 	mat.set_shader_parameter("icon_px", art)
 	mat.set_shader_parameter("rect_px", art + Vector2(margin_px, margin_px) * 2.0)

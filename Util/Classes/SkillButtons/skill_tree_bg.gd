@@ -1,5 +1,6 @@
 class_name SkillTreeBackground
 extends ColorRect
+## Put on the ColorRect that has dust_nebula.gdshader as its material.
 ## Call pulse_at_node(button) when a skill is bought, and
 ## pulse_at_node(button, true) when that buy reaches max rank (adds a ring).
 ## Quick buys stack: each adds glow on top of whatever is still fading.
@@ -16,15 +17,16 @@ const MAX_PULSES := 8  # must match the array size in the shader
 # One entry per active pulse: x, y = origin (0-1), z = glow, w = ring progress.
 var _pulses: Array[Vector4] = []
 
-func pulse_at_node(node: Control, max_rank := false) -> void:
+## strength scales the glow (1 = a full unlock, 0.3 = a gentle flicker).
+func pulse_at_node(node: Control, max_rank := false, strength := 1.0) -> void:
 	var r := get_global_rect()
-	pulse_at((node.get_global_rect().get_center() - r.position) / r.size, max_rank)
+	pulse_at((node.get_global_rect().get_center() - r.position) / r.size, max_rank, strength)
 
 ## origin is 0-1 across this rect (0,0 = top left).
-func pulse_at(origin: Vector2, max_rank := false) -> void:
+func pulse_at(origin: Vector2, max_rank := false, strength := 1.0) -> void:
 	if _pulses.size() >= MAX_PULSES:
 		_pulses.pop_front()  # oldest one is nearly faded anyway
-	_pulses.append(Vector4(origin.x, origin.y, glow_per_unlock, 0.001 if max_rank else 0.0))
+	_pulses.append(Vector4(origin.x, origin.y, glow_per_unlock * strength, 0.001 if max_rank else 0.0))
 
 func _process(delta: float) -> void:
 	# Exponential fade: drops to ~5% after glow_fade_time.
