@@ -11,4 +11,5 @@ escalation comes with greater visuals
 - enemies should drop some soul shards (think blue -> orange -> red in density)
 (think almost small crash bandicoot crystal x mario galaxy things)
 
-- add heat rising vfx when a skill is bought
+- import the grass and sky from rock punching
+(*make sure grass is effecient though)
