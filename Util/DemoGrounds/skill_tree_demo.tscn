@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://0aljwsrwpdhe"]
 
 [ext_resource type="PackedScene" uid="uid://bml1mry3eaiyc" path="res://Util/Classes/SkillButtons/skillbutton.tscn" id="1_65g5c"]
-[ext_resource type="Script" uid="uid://b6uebet82sfhk" path="res://Util/DemoGrounds/skill_tree_demo.gd" id="1_gsjry"]
 [ext_resource type="Shader" uid="uid://7nwgbtkovjlp" path="res://Util/Common Shaders/skill_tree_nebula.gdshader" id="3_iru2f"]
 [ext_resource type="Script" uid="uid://bpg2ujht8801l" path="res://Util/Classes/SkillButtons/skill_tree_bg.gd" id="5_dgp3i"]
 [ext_resource type="Texture2D" uid="uid://bc6ofkmi3aj1k" path="res://Assets/AssetPacks/SkillIcons/16x16/fa2.png" id="5_esvn6"]
@@ -46,7 +45,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_gsjry")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1729196375 groups=["skill_tree_bg"]]
 material = SubResource("ShaderMaterial_65g5c")

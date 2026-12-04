@@ -10,6 +10,19 @@ class_name SkillNode extends TextureButton
 		icon_texture = v
 		_apply_icon()
 
+@export_category("Tooltip")
+## Title on the hover card (falls back to skill_id).
+@export var skill_name : String
+## Hover card text. BBCode works: [color=#ff445e]+1[/color], [b]bold[/b], [wave]...[/wave].
+@export_multiline var description : String
+## Ranks the skill has.
+@export var max_lvl := 3
+## Gold cost of each rank, in order. If the list is shorter than max_lvl,
+## the last cost repeats.
+@export var costs : Array[int] = [10]
+## The hover card scene. Leave as is unless you make your own.
+@export var tooltip_scene : PackedScene = preload("skill_tooltip.tscn")
+
 @export_category("Chain Colours")
 ## Tint for the chain leading INTO this skill. White = the texture's own colour.
 @export var chain_unavailable : Color = Color(0.22, 0.2, 0.2)       # can't be bought yet
@@ -32,14 +45,30 @@ class_name SkillNode extends TextureButton
 @onready var line_2d = $Line2D        # HeatedChain (untyped so the editor copy loads cleanly)
 @onready var frame: VoidFrame = $Icon/frame
 
-const MAX_LVL := 3
-
 var lvl : int = 0:
 	set(value):
 		lvl = value
-		label.text = str(lvl) + "/" + str(MAX_LVL)
+		label.text = str(lvl) + "/" + str(max_lvl)
+
+## The player's gold, shown on the hover card. Set it with set_player_gold()
+## from wherever your gold lives, so an open card updates too.
+static var player_gold := 0
+static var _tooltip: SkillTooltip
 
 var _bounce_tween: Tween
+
+
+static func set_player_gold(amount: int) -> void:
+	player_gold = amount
+	if is_instance_valid(_tooltip):
+		_tooltip.refresh()
+
+
+## Gold needed for the next rank.
+func next_cost() -> int:
+	if costs.is_empty():
+		return 0
+	return costs[mini(lvl, costs.size() - 1)]
 
 
 func _ready():
@@ -53,6 +82,8 @@ func _ready():
 
 	if Engine.is_editor_hint():
 		return    # in the editor, only the icon is shown
+
+	lvl = lvl   # writes "0/<max_lvl>" on the label
 
 	mouse_entered.connect(_on_hover.bind(true))
 	mouse_exited.connect(_on_hover.bind(false))
@@ -89,10 +120,12 @@ func _apply_icon() -> void:
 		fr.refit()
 
 func _on_pressed() -> void:
-	if lvl >= MAX_LVL:
+	if lvl >= max_lvl:
 		return    # already maxed: no flash, no pulse, no bounce
 
 	lvl += 1
+	if is_instance_valid(_tooltip):
+		_tooltip.refresh()   # new level and cost on the open card
 	_update_frame()
 	_update_chain()       # chain into this skill turns red
 	frame.flash()
@@ -101,7 +134,7 @@ func _on_pressed() -> void:
 
 	var bg := _background()
 	if bg:
-		bg.pulse_at_node(self, lvl >= MAX_LVL)   # ring on max rank
+		bg.pulse_at_node(self, lvl >= max_lvl)   # ring on max rank
 
 	# First rank opens up the children: heat runs down each chain to them.
 	if lvl == 1:
@@ -113,10 +146,35 @@ func _on_pressed() -> void:
 
 
 func _on_hover(on: bool) -> void:
-	# Locked skills don't react, so the hover also hints what's buyable.
+	# The card shows for every skill, locked ones too.
+	var tip := _tooltip_card()
+	if tip:
+		if on:
+			tip.show_for(self)
+		else:
+			tip.hide_for(self)
+	# Locked skills' frames don't react, so the hover also hints what's buyable.
 	if on and disabled:
 		return
 	frame.set_hover(on)
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(_tooltip):
+		_tooltip.hide_for(self)
+
+
+## One card shared by every skill, made the first time any skill is hovered.
+## It sits on its own CanvasLayer so it draws above the whole tree.
+func _tooltip_card() -> SkillTooltip:
+	if not is_instance_valid(_tooltip) and tooltip_scene:
+		var layer := CanvasLayer.new()
+		layer.layer = 100
+		var host := get_tree().current_scene if get_tree().current_scene else get_tree().root
+		host.add_child(layer)
+		_tooltip = tooltip_scene.instantiate() as SkillTooltip
+		layer.add_child(_tooltip)
+	return _tooltip
 
 
 ## Squash, stretch, then wobble back. Only the Icon node scales, so the child
@@ -188,7 +246,7 @@ func _background() -> SkillTreeBackground:
 func _update_frame() -> void:
 	if lvl == 0:
 		frame.state = 0 if disabled else 1
-	elif lvl >= MAX_LVL:
+	elif lvl >= max_lvl:
 		frame.state = 3
 	else:
 		frame.state = 2

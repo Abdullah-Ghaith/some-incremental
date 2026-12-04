@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://c51xvpujnwa4j"]
+
+[ext_resource type="Script" uid="uid://bq3btm0rt4mpf" path="res://Util/Classes/SkillButtons/skill_tooltip.gd" id="1_tip"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tip"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.02, 0.016, 0.02, 0.94)
+
+[node name="SkillTooltip" type="PanelContainer" unique_id=124481858]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tip")
+script = ExtResource("1_tip")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1515526446]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="VBox" unique_id=21024479]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -19
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="VBox/Header" unique_id=165190285]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titles" type="VBoxContainer" parent="VBox/Header" unique_id=1700812277]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="VBox/Header/Titles" unique_id=1974076855]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Skill Name"
+
+[node name="Level" type="Label" parent="VBox/Header/Titles" unique_id=1534539403]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "Lv. 0 / 3"
+
+[node name="Description" type="RichTextLabel" parent="VBox" unique_id=656076414]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+bbcode_enabled = true
+text = "[center]+1 Melee damage[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="Cost" type="HBoxContainer" parent="VBox" unique_id=1190062930]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="VBox/Cost" unique_id=1328258568]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CostLabel" type="Label" parent="VBox/Cost" unique_id=264242783]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "0 / 12"
