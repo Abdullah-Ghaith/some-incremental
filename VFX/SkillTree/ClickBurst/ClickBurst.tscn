@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dcxvrq48bx1qa"]
+
+[sub_resource type="Curve" id="Curve_be7bm"]
+_data = [Vector2(0, 0.81215477), 0.0, 0.0, 0, 0, Vector2(0.81164384, 0.64640886), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.6321611, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_i18ft"]
+curve = SubResource("Curve_be7bm")
+
+[sub_resource type="Curve" id="Curve_j5crk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0055248737), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4nsmk"]
+curve = SubResource("Curve_j5crk")
+
+[sub_resource type="Gradient" id="Gradient_v25mc"]
+colors = PackedColorArray(0.6745098, 0.19607843, 0.19607843, 1, 1.2179387, 0.54651135, 0.3246484, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wfmth"]
+gradient = SubResource("Gradient_v25mc")
+
+[sub_resource type="Curve" id="Curve_y6i84"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.5735326, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_6gdv0"]
+curve = SubResource("Curve_y6i84")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ma320"]
+lifetime_randomness = 0.65
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 16.65
+angle_min = -179.99998
+angle_max = 180.00002
+angle_curve = SubResource("CurveTexture_4nsmk")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 80.0
+initial_velocity_max = 120.0
+radial_accel_min = -2.3500023
+radial_accel_max = 4.509998
+tangential_accel_min = 39.999996
+tangential_accel_max = 39.999996
+damping_min = 31.202002
+damping_max = 46.239002
+scale_min = 4.5
+scale_max = 9.0
+scale_curve = SubResource("CurveTexture_6gdv0")
+color_ramp = SubResource("GradientTexture1D_wfmth")
+alpha_curve = SubResource("CurveTexture_i18ft")
+hue_variation_min = -0.100000024
+hue_variation_max = 0.09999997
+
+[node name="GPUParticles2D" type="GPUParticles2D" unique_id=1765158622]
+amount = 100
+explosiveness = 1.0
+fixed_fps = 60
+trail_lifetime = 0.1
+process_material = SubResource("ParticleProcessMaterial_ma320")

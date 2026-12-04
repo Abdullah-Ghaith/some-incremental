@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bml1mry3eaiyc"]
 
+[ext_resource type="PackedScene" uid="uid://dcxvrq48bx1qa" path="res://VFX/SkillTree/ClickBurst/ClickBurst.tscn" id="2_2knb3"]
 [ext_resource type="Script" uid="uid://cmpgcplnel2st" path="res://Util/Classes/SkillButtons/skillbutton.gd" id="2_p6j03"]
 [ext_resource type="Texture2D" uid="uid://7x7n1aylfphf" path="res://Assets/Textures/BrownChain.png" id="3_3d1ih"]
 [ext_resource type="Shader" uid="uid://dxywu64di4q11" path="res://Util/Common Shaders/line2d_heated_chain.gdshader" id="3_p6j03"]
@@ -13,6 +14,7 @@ shader_parameter/rect_px = Vector2(32, 32)
 shader_parameter/icon_px = Vector2(16, 16)
 shader_parameter/state = 1
 shader_parameter/breath_speed = 2.2
+shader_parameter/avail_floor = 1.0
 shader_parameter/flash = 0.0
 shader_parameter/gap = 0.5
 shader_parameter/band = 3.0
@@ -71,6 +73,7 @@ toggle_mode = true
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_p6j03")
+press_particles = ExtResource("2_2knb3")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=168219773]
 layout_mode = 1
