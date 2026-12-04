@@ -25,16 +25,6 @@ mouse_filter = 2
 theme_override_constants/separation = -19
 alignment = 1
 
-[node name="Icon" type="TextureRect" parent="VBox/Header" unique_id=165190285]
-unique_name_in_owner = true
-texture_filter = 1
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
 [node name="Titles" type="VBoxContainer" parent="VBox/Header" unique_id=1700812277]
 layout_mode = 2
 mouse_filter = 2

@@ -17,7 +17,6 @@ extends PanelContainer
 ## Wrap the description in [center] so it lines up under the title.
 @export var center_description := true
 
-@onready var _icon: TextureRect = %Icon
 @onready var _name: Label = %Name
 @onready var _level: Label = %Level
 @onready var _desc: RichTextLabel = %Description
@@ -56,7 +55,6 @@ func refresh() -> void:
 	if not is_instance_valid(_target):
 		return
 	var s := _target
-	_icon.texture = s.icon_texture
 	_name.text = s.skill_name if s.skill_name != "" else s.skill_id
 	_level.text = "Lv. %d / %d" % [s.lvl, s.max_lvl]
 	_desc.text = ("[center]%s[/center]" % s.description) if center_description else s.description
