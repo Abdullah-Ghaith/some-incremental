@@ -3,9 +3,13 @@ class_name HealthComponent
 
 @export var MAX_HEALTH : float = 10.0 :
 	set(value):
-		if value > MAX_HEALTH:
-			health += value
+		# Raising max HP mid-game heals by the difference (10 -> 15 gives +5).
+		# Before _ready, health is filled from MAX_HEALTH anyway.
+		var diff := value - MAX_HEALTH
 		MAX_HEALTH = value
+		if is_node_ready() and diff > 0.0:
+			health += diff
+		health = minf(health, MAX_HEALTH)
 
 @export var revive_on_death : bool = false
 @export var revive_time : float = 0.3

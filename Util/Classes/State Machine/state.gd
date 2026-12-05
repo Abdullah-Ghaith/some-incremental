@@ -1,6 +1,7 @@
 class_name State extends Node
 
-signal transitioned
+@warning_ignore("unused_signal")
+signal transitioned(state: State, new_state_name: String)
 
 func enter():
 	pass

@@ -1,6 +1,7 @@
 class_name StateMachine
 extends Node
 
+## Leave empty to start in the first State child.
 @export var initial_state : State
 
 var current_state: State
@@ -11,7 +12,14 @@ func _ready() -> void:
 		if child is State:
 			states[child.name.to_lower()] = child
 			child.transitioned.connect(on_child_transition)
-			
+			if initial_state == null:
+				initial_state = child
+
+	# Children are ready before their parent, so wait for the owner (e.g. the
+	# enemy) to finish _ready before the first state uses it.
+	if owner and not owner.is_node_ready():
+		await owner.ready
+
 	if initial_state:
 		initial_state.enter()
 		current_state = initial_state

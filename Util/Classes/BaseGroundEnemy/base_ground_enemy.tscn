@@ -3,29 +3,35 @@
 [ext_resource type="Script" uid="uid://c45pawbvya7bu" path="res://Util/Classes/BaseGroundEnemy/base_ground_enemy.gd" id="1_ml7b4"]
 [ext_resource type="Script" uid="uid://citxx6g8m4vxg" path="res://Util/Classes/State Machine/x_state_machine.gd" id="1_u38sq"]
 [ext_resource type="Script" uid="uid://bwqr0iti8dnil" path="res://Util/Composition/health_component.gd" id="2_i11qg"]
-[ext_resource type="Script" uid="uid://cj3wbsnvfsb4i" path="res://Util/Classes/State Machine/state.gd" id="3_8xd4b"]
+[ext_resource type="Script" uid="uid://cbka8x5bqu3hs" path="res://Util/Classes/BaseGroundEnemy/States/chase.gd" id="3_2c7sf"]
 [ext_resource type="Script" uid="uid://2pfpvjm7krcb" path="res://Util/Composition/hitbox_component.gd" id="3_mot6x"]
+[ext_resource type="Script" uid="uid://cfn82hyxqinpk" path="res://Util/Classes/BaseGroundEnemy/States/idle.gd" id="4_f36ai"]
+[ext_resource type="Script" uid="uid://bapl32mietbxd" path="res://Util/Classes/BaseGroundEnemy/States/die.gd" id="5_2c7sf"]
 [ext_resource type="Script" uid="uid://bo5ekjcba5mbs" path="res://Util/Composition/hurt_box.gd" id="6_2c7sf"]
+[ext_resource type="PackedScene" uid="uid://sawfx5h27ek5" path="res://Objects/Currencies/SoulShard/soul_shard.tscn" id="6_cvrb4"]
+[ext_resource type="Script" uid="uid://bbykee8631tfx" path="res://Util/Composition/knockback_component.gd" id="10_7m8ux"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8exkr"]
 
 [node name="BaseGroundEnemy" type="CharacterBody3D" unique_id=567211337]
 script = ExtResource("1_ml7b4")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1085863666]
+[node name="StateMachine" type="Node" parent="." unique_id=1085863666 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_u38sq")
+initial_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://citxx6g8m4vxg"
 
 [node name="Chase" type="Node" parent="StateMachine" unique_id=143873734]
-script = ExtResource("3_8xd4b")
+script = ExtResource("3_2c7sf")
 metadata/_custom_type_script = "uid://cj3wbsnvfsb4i"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1231833425]
-script = ExtResource("3_8xd4b")
+script = ExtResource("4_f36ai")
 metadata/_custom_type_script = "uid://cj3wbsnvfsb4i"
 
 [node name="Die" type="Node" parent="StateMachine" unique_id=1953408428]
-script = ExtResource("3_8xd4b")
+script = ExtResource("5_2c7sf")
+shard_scene = ExtResource("6_cvrb4")
 metadata/_custom_type_script = "uid://cj3wbsnvfsb4i"
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1092118211]
@@ -35,12 +41,17 @@ sprite_frames = SubResource("SpriteFrames_8exkr")
 script = ExtResource("2_i11qg")
 metadata/_custom_type_script = "uid://bwqr0iti8dnil"
 
-[node name="HitboxComponent" type="Area3D" parent="." unique_id=635814192]
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=635814192 node_paths=PackedStringArray("health_component")]
 script = ExtResource("3_mot6x")
+health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://2pfpvjm7krcb"
 
 [node name="HurtBoxComponent" type="Area3D" parent="." unique_id=1862485137]
 script = ExtResource("6_2c7sf")
 metadata/_custom_type_script = "uid://bo5ekjcba5mbs"
 
-[node name="GeometryComponent" type="Area3D" parent="." unique_id=576248239]
+[node name="KnockbackComponent" type="Node" parent="." unique_id=1878889689 node_paths=PackedStringArray("hitbox_component", "character_body")]
+script = ExtResource("10_7m8ux")
+hitbox_component = NodePath("../HitboxComponent")
+character_body = NodePath("..")
+metadata/_custom_type_script = "uid://bbykee8631tfx"
