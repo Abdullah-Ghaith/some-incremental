@@ -1,4 +1,4 @@
-class_name HurtBox extends Area3D
+class_name HurtBoxComponent extends Area3D
 
 @export var attack_data : AttackData = null
 

@@ -1,25 +1,46 @@
 [gd_scene format=3 uid="uid://sq664rpti0mn"]
 
+[ext_resource type="Script" uid="uid://c45pawbvya7bu" path="res://Util/Classes/BaseGroundEnemy/base_ground_enemy.gd" id="1_ml7b4"]
 [ext_resource type="Script" uid="uid://citxx6g8m4vxg" path="res://Util/Classes/State Machine/x_state_machine.gd" id="1_u38sq"]
 [ext_resource type="Script" uid="uid://bwqr0iti8dnil" path="res://Util/Composition/health_component.gd" id="2_i11qg"]
+[ext_resource type="Script" uid="uid://cj3wbsnvfsb4i" path="res://Util/Classes/State Machine/state.gd" id="3_8xd4b"]
+[ext_resource type="Script" uid="uid://2pfpvjm7krcb" path="res://Util/Composition/hitbox_component.gd" id="3_mot6x"]
+[ext_resource type="Script" uid="uid://bo5ekjcba5mbs" path="res://Util/Composition/hurt_box.gd" id="6_2c7sf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8exkr"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_544q2"]
-
 [node name="BaseGroundEnemy" type="CharacterBody3D" unique_id=567211337]
+script = ExtResource("1_ml7b4")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1085863666]
 script = ExtResource("1_u38sq")
 metadata/_custom_type_script = "uid://citxx6g8m4vxg"
 
+[node name="Chase" type="Node" parent="StateMachine" unique_id=143873734]
+script = ExtResource("3_8xd4b")
+metadata/_custom_type_script = "uid://cj3wbsnvfsb4i"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1231833425]
+script = ExtResource("3_8xd4b")
+metadata/_custom_type_script = "uid://cj3wbsnvfsb4i"
+
+[node name="Die" type="Node" parent="StateMachine" unique_id=1953408428]
+script = ExtResource("3_8xd4b")
+metadata/_custom_type_script = "uid://cj3wbsnvfsb4i"
+
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1092118211]
 sprite_frames = SubResource("SpriteFrames_8exkr")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1134516243]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41205227, 0)
-shape = SubResource("BoxShape3D_544q2")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=712836441]
 script = ExtResource("2_i11qg")
 metadata/_custom_type_script = "uid://bwqr0iti8dnil"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=635814192]
+script = ExtResource("3_mot6x")
+metadata/_custom_type_script = "uid://2pfpvjm7krcb"
+
+[node name="HurtBoxComponent" type="Area3D" parent="." unique_id=1862485137]
+script = ExtResource("6_2c7sf")
+metadata/_custom_type_script = "uid://bo5ekjcba5mbs"
+
+[node name="GeometryComponent" type="Area3D" parent="." unique_id=576248239]
