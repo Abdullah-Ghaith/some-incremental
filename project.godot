@@ -43,6 +43,10 @@ folder_colors={
 "res://VFX/": "orange"
 }
 
+[global_group]
+
+player="duh"
+
 [gui]
 
 common/auto_focus_strategy=1
