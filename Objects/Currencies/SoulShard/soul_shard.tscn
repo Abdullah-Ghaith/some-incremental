@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://sawfx5h27ek5"]
+
+[ext_resource type="ArrayMesh" uid="uid://beg8lqapr3u3p" path="res://Assets/Models/sm_debris_1.obj" id="1_fkfmr"]
+[ext_resource type="Script" uid="uid://ja7ksynno2fx" path="res://Objects/Currencies/SoulShard/soul_shard.gd" id="1_o7lp5"]
+[ext_resource type="Shader" uid="uid://by6x67a1ol80q" path="res://Objects/Currencies/SoulShard/soul_shard.gdshader" id="3_7vrpu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7vrpu"]
+render_priority = 0
+shader = ExtResource("3_7vrpu")
+shader_parameter/emission_strength = 1.2
+shader_parameter/rim_power = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eult8"]
+size = Vector3(1, 0.774292, 0.8100586)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o7lp5"]
+
+[node name="SoulShard" type="Area3D" unique_id=1910857330 node_paths=PackedStringArray("mesh")]
+script = ExtResource("1_o7lp5")
+mesh = NodePath("SmDebris1")
+
+[node name="SmDebris1" type="MeshInstance3D" parent="." unique_id=837303977]
+instance_shader_parameters/tint = Color(0.6039216, 0.627451, 0.6509804, 1)
+mesh = ExtResource("1_fkfmr")
+surface_material_override/0 = SubResource("ShaderMaterial_7vrpu")
+
+[node name="GeometryShape" type="CollisionShape3D" parent="." unique_id=1185136980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0138837695, 0.015833557)
+shape = SubResource("BoxShape3D_eult8")
+
+[node name="PickupRange" type="Area3D" parent="." unique_id=680654984]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickupRange" unique_id=1247040777]
+shape = SubResource("BoxShape3D_o7lp5")
+debug_color = Color(0.70196074, 0.11184689, 0, 0.41960785)

@@ -13,3 +13,7 @@ escalation comes with greater visuals
 
 - import the grass and sky from rock punching
 (*make sure grass is effecient though)
+
+- add damage numbers (and numbers with different looks per 
+the status effect that caused them. this is crucial. and a
+crit variant)

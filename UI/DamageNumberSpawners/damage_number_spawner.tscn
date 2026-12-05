@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1waglosqcn6v"]
+
+[ext_resource type="Script" uid="uid://bomfki27u5n6x" path="res://UI/DamageNumberSpawners/damage_number_spawner.gd" id="1_n5iv6"]
+
+[node name="DamageNumberSpawner" type="Node3D" unique_id=1781547790]
+script = ExtResource("1_n5iv6")
