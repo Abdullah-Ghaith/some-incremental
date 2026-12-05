@@ -8,8 +8,9 @@
 [ext_resource type="Shader" uid="uid://mq5l0nvv8fu0" path="res://Util/Common Shaders/DitherPortal.gdshader" id="7_bnbkm"]
 [ext_resource type="Script" uid="uid://5bo867blqwtj" path="res://Util/Common Shaders/VoidVolume/void_volume.gd" id="7_ggjtc"]
 [ext_resource type="Shader" uid="uid://jwmmm2e0tdj8" path="res://Util/Common Shaders/VoidVolume/void_volume.gdshader" id="7_o8yxv"]
-[ext_resource type="Texture2D" uid="uid://0l8bm2jhqigh" path="res://Assets/AssetPacks/Super Pixel Effects Gigapack (Free Version)/spritesheet/Symbols/symbol_alert_001/symbol_alert_001_small_red/spritesheet.png" id="8_ifgm2"]
+[ext_resource type="Texture2D" uid="uid://bbij8pn8kf0pk" path="res://Assets/AssetPacks/Super Pixel Effects Gigapack (Free Version)/explosion32-5frame.png" id="8_ifgm2"]
 [ext_resource type="PackedScene" uid="uid://bmj5dntcvtdyc" path="res://Objects/Player/player.tscn" id="9_bd6ch"]
+[ext_resource type="Shader" uid="uid://dmjyy64i7b57o" path="res://Util/Common Shaders/ps1_post_process.gdshader" id="11_s8ihu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bnbkm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -131,7 +132,7 @@ void fragment() {
 }
 "
 
-[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_bnbkm"]
+[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_s8ihu"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ifgm2"]
 noise_type = 2
@@ -149,7 +150,7 @@ shader_parameter/OffsetPosition = Vector3(0, 0, 0)
 shader_parameter/ZonesSize = 0.0
 shader_parameter/Resolution = 0.0
 shader_parameter/NumberOfZones = 0.0
-shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_bnbkm")
+shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_s8ihu")
 shader_parameter/WaterFactor = 0.0
 shader_parameter/WaterInnerOffset = 0.3
 shader_parameter/WaterColor = Color(0, 0, 0, 1)
@@ -234,13 +235,13 @@ zones = Array[ZoneResource]([SubResource("ZoneResource_hsm3c")])
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s8ihu"]
 render_priority = 0
 shader = ExtResource("7_bnbkm")
-shader_parameter/color_one = Color(1, 0.4311828, 0.33633083, 1)
-shader_parameter/color_two = Color(0.2201126, 0.075146705, 0.3802083, 1)
+shader_parameter/color_one = Color(1.399, 0.8308974, 0.36852095, 1)
+shader_parameter/color_two = Color(0.19695017, 0.06682238, 0.3411458, 1)
 shader_parameter/color_falloff = 1.0
 shader_parameter/transparency_falloff = 1.0
 shader_parameter/depth_amount = 1.0
-shader_parameter/layers = 11
-shader_parameter/radius = 0.73200003477
+shader_parameter/layers = 16
+shader_parameter/radius = 0.6570000312075
 shader_parameter/radius_reduction = 0.1
 shader_parameter/radius_reduction_type = 0
 shader_parameter/vary_radius = true
@@ -256,15 +257,22 @@ shader_parameter/bayer_size = 1
 shader_parameter/interpolate = true
 shader_parameter/falloff = 4.23600019795012
 
-[sub_resource type="Curve" id="Curve_s8ihu"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3489362), -2.3345582, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="Curve" id="Curve_0xwmx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7756757, 0.18297875), 0.0, 0.0, 0, 0, Vector2(1, 0.7531915), -2.704856, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_e1spi"]
-curve = SubResource("Curve_s8ihu")
+curve = SubResource("Curve_0xwmx")
+
+[sub_resource type="Gradient" id="Gradient_s8ihu"]
+offsets = PackedFloat32Array(0, 0.4698795, 1)
+colors = PackedColorArray(3.006, 3.006, 3.006, 1, 1.2660362, 0.39155126, 0.35552716, 1, 1.074, 0.103, 0.063, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s8ihu"]
+gradient = SubResource("Gradient_s8ihu")
 
 [sub_resource type="Curve" id="Curve_ifgm2"]
-_data = [Vector2(0, 0), 0.0, -0.71920115, 0, 0, Vector2(0.53243244, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, -0.71920115, 0, 0, Vector2(0.55135137, 0.6085106), 0.0, 0.0, 0, 0, Vector2(1, 0.7319149), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_1e8c6"]
@@ -272,26 +280,42 @@ curve = SubResource("Curve_ifgm2")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s8ihu"]
 particle_flag_align_y = true
+particle_flag_rotate_y = true
 emission_shape = 2
-emission_sphere_radius = 2.5
+emission_sphere_radius = 10.6
+angle_min = -29.99999
+angle_max = 30.000011
+direction = Vector3(0, 0, -1)
+spread = 152.822
+flatness = 0.297
 gravity = Vector3(0, 0, 0)
-radial_accel_min = -6.000002
-radial_accel_max = -4.0000024
-scale_min = 0.5
+radial_accel_min = -16.000002
+radial_accel_max = -12.000002
+scale_min = 20.0
+scale_max = 30.0
 scale_curve = SubResource("CurveTexture_1e8c6")
+color = Color(3.0058017, 3.0058017, 3.0058017, 1)
+color_ramp = SubResource("GradientTexture1D_s8ihu")
 alpha_curve = SubResource("CurveTexture_e1spi")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.19999997
+anim_speed_min = 1.0
+anim_speed_max = 2.0
+anim_offset_max = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53rd8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vyn2g"]
+transparency = 1
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("8_ifgm2")
-particles_anim_enabled = true
-particles_anim_h_frames = 14
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 5
 particles_anim_loop = true
 
-[sub_resource type="SphereMesh" id="SphereMesh_b4aii"]
-material = SubResource("StandardMaterial3D_53rd8")
-radius = 0.08
-height = 0.22
+[sub_resource type="QuadMesh" id="QuadMesh_ohvcl"]
+material = SubResource("StandardMaterial3D_vyn2g")
+size = Vector2(0.02, 0.05)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ifgm2"]
 render_priority = 0
@@ -305,6 +329,13 @@ shader_parameter/bands = 3
 [sub_resource type="BoxMesh" id="BoxMesh_s64rx"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_bnbkm"]
+size = Vector3(1, 1, 1.1495972)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s64rx"]
+shader = ExtResource("11_s8ihu")
+shader_parameter/color_depth = 5
+shader_parameter/dithering = true
+shader_parameter/resolution_scale = 3
 
 [node name="StarterCave" type="Node3D" unique_id=986515088]
 
@@ -341,23 +372,34 @@ mesh = SubResource("BoxMesh_ifgm2")
 surface_material_override/0 = SubResource("ShaderMaterial_s8ihu")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="PortalCenter" unique_id=2119785367]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29262495, 0, 0.7627201)
-amount = 350
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.049753666, -0.918767, 0.015451431)
+amount = 400
 process_material = SubResource("ParticleProcessMaterial_s8ihu")
-draw_pass_1 = SubResource("SphereMesh_b4aii")
+draw_pass_1 = SubResource("QuadMesh_ohvcl")
 
 [node name="VoidBoxes" type="Node3D" parent="." unique_id=952513867]
 
 [node name="VoidBox" type="MeshInstance3D" parent="VoidBoxes" unique_id=922553749]
-transform = Transform3D(12.558509, 0, 0, 0, 5.7442427, 0, 0, 0, 23.255758, 35.69701, 2.8240323, 5.1461105)
+transform = Transform3D(12.493813, 0, 2.357545, 0, 5.7442427, 0, -1.273114, 0, 23.135954, 35.970913, 2.8240323, 5.1461105)
 material_override = SubResource("ShaderMaterial_ifgm2")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_s64rx")
 script = ExtResource("7_ggjtc")
 
 [node name="VoidBox2" type="MeshInstance3D" parent="VoidBoxes" unique_id=2072618811]
-transform = Transform3D(-0.19514897, 0, -23.25295, 0, 5.744243, 0, 12.5569935, 0, -0.36137554, 12.466776, 2.8240323, 37.403492)
+transform = Transform3D(0.45513302, 0, -29.313332, 0, 5.744243, 0, 12.430015, 0, 1.0733267, 10.728443, 2.8240323, 38.83734)
 material_override = SubResource("ShaderMaterial_ifgm2")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_bnbkm")
 script = ExtResource("7_ggjtc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=479073220]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=544925215]
+material = SubResource("ShaderMaterial_s64rx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

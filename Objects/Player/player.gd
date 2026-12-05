@@ -30,6 +30,9 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	elif Input.is_physical_key_pressed(KEY_SPACE):
+		await Transition.transition_in()
+		get_tree().change_scene_to_file("res://Scenes/Main.tscn")
+		await Transition.transition_out()
 		velocity.y = jump_velocity
 
 	var input := Vector2(

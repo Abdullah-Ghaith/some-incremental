@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SceneManager="*res://addons/scene_manager/SceneManager.tscn"
 SignalBus="*uid://00lkyoebxs2p"
+Transition="*uid://d3ami0h434dfk"
 
 [display]
 

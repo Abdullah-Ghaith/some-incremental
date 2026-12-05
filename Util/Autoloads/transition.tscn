@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://d3ami0h434dfk"]
+
+[ext_resource type="Shader" uid="uid://dlqmpdcbb04jc" path="res://Util/Common Shaders/double_dither_transition.gdshader" id="1_sgy1q"]
+[ext_resource type="Script" uid="uid://bp6ide0p3mmdp" path="res://Util/Autoloads/transition.gd" id="1_y0ttf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s8ihu"]
+shader = ExtResource("1_sgy1q")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.45
+shader_parameter/pixel_size = 8.0
+shader_parameter/resolution = Vector2(400, 400)
+shader_parameter/dither_offset = Vector2(2, 0)
+shader_parameter/bayer_size = 2
+shader_parameter/interpolate = true
+shader_parameter/invert = false
+shader_parameter/falloff = 2.5
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2089447756]
+layer = 100
+script = ExtResource("1_y0ttf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1971040486]
+material = SubResource("ShaderMaterial_s8ihu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
