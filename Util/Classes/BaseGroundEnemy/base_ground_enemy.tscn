@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://sq664rpti0mn"]
+
+[ext_resource type="Script" uid="uid://citxx6g8m4vxg" path="res://Util/Classes/State Machine/x_state_machine.gd" id="1_u38sq"]
+[ext_resource type="Script" uid="uid://bwqr0iti8dnil" path="res://Util/Composition/health_component.gd" id="2_i11qg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8exkr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_544q2"]
+
+[node name="BaseGroundEnemy" type="CharacterBody3D" unique_id=567211337]
+
+[node name="StateMachine" type="Node" parent="." unique_id=1085863666]
+script = ExtResource("1_u38sq")
+metadata/_custom_type_script = "uid://citxx6g8m4vxg"
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1092118211]
+sprite_frames = SubResource("SpriteFrames_8exkr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1134516243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41205227, 0)
+shape = SubResource("BoxShape3D_544q2")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=712836441]
+script = ExtResource("2_i11qg")
+metadata/_custom_type_script = "uid://bwqr0iti8dnil"
