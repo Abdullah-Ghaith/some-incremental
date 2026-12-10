@@ -14,7 +14,6 @@ curve = SubResource("Curve_2qyn8")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uae06"]
 spread = 180.0
 initial_velocity_max = 0.5
-gravity = Vector3(0, 0, 0)
 color = Color(1.5980835, 1.5980835, 1.5980835, 1)
 alpha_curve = SubResource("CurveTexture_2qyn8")
 anim_speed_min = 0.63
@@ -64,7 +63,6 @@ angle_min = -179.99998
 angle_max = 180.00002
 initial_velocity_min = 0.19999999
 initial_velocity_max = 0.5
-gravity = Vector3(0, 0, 0)
 radial_accel_min = 49.999996
 radial_accel_max = 65.0
 radial_accel_curve = SubResource("CurveTexture_aufew")
@@ -94,14 +92,13 @@ colors = PackedColorArray(1, 1, 0.31764707, 1, 0.94283015, 0.6686747, 0.21240257
 gradient = SubResource("Gradient_g5rpc")
 
 [sub_resource type="Curve" id="Curve_ujj5v"]
-_data = [Vector2(0, 0.9957447), 0.0, 0.0, 0, 0, Vector2(0.4891892, 0.9106383), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.9957447), 0.0, 0.0, 0, 0, Vector2(0.5783784, 0.7361702), 0.0, 0.0, 0, 0, Vector2(1, 0.6255319), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_41nr1"]
 curve = SubResource("Curve_ujj5v")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ujj5v"]
-gravity = Vector3(0, 0, 0)
 scale_max = 1.1999999
 scale_curve = SubResource("CurveTexture_41nr1")
 color_ramp = SubResource("GradientTexture1D_4io61")
@@ -138,7 +135,7 @@ shader_parameter/emission = 1.6
 script = ExtResource("1_2qyn8")
 
 [node name="SmokeTrail" type="GPUParticles3D" parent="." unique_id=232552968]
-amount = 12
+amount = 40
 lifetime = 0.6
 randomness = 0.2
 process_material = SubResource("ParticleProcessMaterial_uae06")
@@ -154,6 +151,7 @@ draw_pass_1 = SubResource("QuadMesh_4io61")
 [node name="FireTrail" type="GPUParticles3D" parent="." unique_id=774522866]
 amount = 20
 sub_emitter = NodePath("../SmokeTrail")
+lifetime = 0.3
 process_material = SubResource("ParticleProcessMaterial_ujj5v")
 draw_pass_1 = SubResource("QuadMesh_aufew")
 

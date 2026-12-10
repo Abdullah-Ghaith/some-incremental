@@ -76,7 +76,7 @@ void fragment() {
 	// ---- Stage 5: donut dissolve ----
 	float d = clamp((life - dissolve_start) / max(1.0 - dissolve_start, 0.001), 0.0, 1.0);
 	vec2 hole_c = (vec2(hash(seed + 1.0), hash(seed + 2.0)) - 0.5) * 0.5;  // random off-centre
-	float hole_r = d * (edge + 0.6);                                       // grows past the edge
+	float hole_r = d * (edge + 0.15);                                       // grows past the edge
 	float hd = length(p - hole_c);
 	float a_in = hole_r > 0.0 ? clamp((hd - hole_r) / band, 0.0, 1.0) : 1.0;
 
