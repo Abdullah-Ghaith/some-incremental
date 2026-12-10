@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ct4dww5s1klhl"]
+
+[ext_resource type="Shader" uid="uid://bvknp5j1df6em" path="res://VFX/PixelFireBall/pixel_fire_ball.gdshader" id="1_dt216"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3psqm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uae06"]
+render_priority = 0
+shader = ExtResource("1_dt216")
+shader_parameter/pixels = 14.0
+shader_parameter/soft_edge = 0.5150000244625
+shader_parameter/alpha_steps = 8.0
+shader_parameter/lumpiness = 0.18
+shader_parameter/dissolve_start = 0.5
+shader_parameter/emission = 1.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_dt216"]
+material = SubResource("ShaderMaterial_uae06")
+
+[node name="GPUParticles3D" type="GPUParticles3D" unique_id=750022258]
+process_material = SubResource("ParticleProcessMaterial_3psqm")
+draw_pass_1 = SubResource("QuadMesh_dt216")
