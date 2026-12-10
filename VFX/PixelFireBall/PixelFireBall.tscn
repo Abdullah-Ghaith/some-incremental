@@ -2,21 +2,76 @@
 
 [ext_resource type="Shader" uid="uid://bvknp5j1df6em" path="res://VFX/PixelFireBall/pixel_fire_ball.gdshader" id="1_dt216"]
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3psqm"]
+[sub_resource type="Gradient" id="Gradient_dt216"]
+offsets = PackedFloat32Array(0, 0.5180723, 1)
+colors = PackedColorArray(0.827451, 0, 0, 1, 0.94283015, 0.6686747, 0.21240257, 1, 1, 1, 0.31764707, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_uae06"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_uae06"]
+gradient = SubResource("Gradient_dt216")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uae06"]
+color_ramp = SubResource("GradientTexture1D_uae06")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2qyn8"]
 render_priority = 0
 shader = ExtResource("1_dt216")
 shader_parameter/pixels = 14.0
-shader_parameter/soft_edge = 0.5150000244625
-shader_parameter/alpha_steps = 8.0
+shader_parameter/soft_edge = 0.3
+shader_parameter/alpha_steps = 3.0
 shader_parameter/lumpiness = 0.18
 shader_parameter/dissolve_start = 0.5
 shader_parameter/emission = 1.6
 
-[sub_resource type="QuadMesh" id="QuadMesh_dt216"]
-material = SubResource("ShaderMaterial_uae06")
+[sub_resource type="QuadMesh" id="QuadMesh_386ci"]
+material = SubResource("ShaderMaterial_2qyn8")
 
-[node name="GPUParticles3D" type="GPUParticles3D" unique_id=750022258]
-process_material = SubResource("ParticleProcessMaterial_3psqm")
-draw_pass_1 = SubResource("QuadMesh_dt216")
+[sub_resource type="Gradient" id="Gradient_g5rpc"]
+offsets = PackedFloat32Array(0, 0.5180723, 1)
+colors = PackedColorArray(0.827451, 0, 0, 1, 0.94283015, 0.6686747, 0.21240257, 1, 1, 1, 0.31764707, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4io61"]
+gradient = SubResource("Gradient_g5rpc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ujj5v"]
+color_ramp = SubResource("GradientTexture1D_4io61")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3kqot"]
+render_priority = 0
+shader = ExtResource("1_dt216")
+shader_parameter/pixels = 14.0
+shader_parameter/soft_edge = 0.3
+shader_parameter/alpha_steps = 3.0
+shader_parameter/lumpiness = 0.18
+shader_parameter/dissolve_start = 0.5
+shader_parameter/emission = 1.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_aufew"]
+material = SubResource("ShaderMaterial_3kqot")
+
+[sub_resource type="QuadMesh" id="QuadMesh_41nr1"]
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_386ci"]
+render_priority = 0
+shader = ExtResource("1_dt216")
+shader_parameter/pixels = 14.0
+shader_parameter/soft_edge = 0.3
+shader_parameter/alpha_steps = 3.0
+shader_parameter/lumpiness = 0.18
+shader_parameter/dissolve_start = 0.5
+shader_parameter/emission = 1.6
+
+[node name="FireBall" type="Node3D" unique_id=502590224]
+
+[node name="SmokeTrail" type="GPUParticles3D" parent="." unique_id=232552968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6937891, 1.5541487)
+process_material = SubResource("ParticleProcessMaterial_uae06")
+draw_pass_1 = SubResource("QuadMesh_386ci")
+
+[node name="FireTrail" type="GPUParticles3D" parent="." unique_id=774522866]
+process_material = SubResource("ParticleProcessMaterial_ujj5v")
+draw_pass_1 = SubResource("QuadMesh_aufew")
+
+[node name="FireballHead" type="MeshInstance3D" parent="." unique_id=769283151]
+mesh = SubResource("QuadMesh_41nr1")
+surface_material_override/0 = SubResource("ShaderMaterial_386ci")
