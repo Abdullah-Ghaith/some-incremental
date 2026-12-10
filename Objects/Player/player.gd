@@ -5,6 +5,9 @@ extends CharacterBody3D
 @export var jump_velocity := 4.5
 @export var mouse_sensitivity := 0.002
 
+const FIREBALL := preload("res://VFX/PixelFireBall/PixelFireBall.tscn")
+
+
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var cam: Camera3D
 
@@ -23,6 +26,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		cam.rotation.x = clamp(cam.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventKey and event.pressed and event.physical_keycode == KEY_B:
+		cast_fireball()
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -45,3 +50,10 @@ func _physics_process(delta: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	move_and_slide()
+
+
+func cast_fireball() -> void:
+	var fb := FIREBALL.instantiate() as FireBall
+	get_tree().current_scene.add_child(fb)                 # the world, NOT the player
+	var forward := -cam.global_basis.z                     # where the camera faces
+	fb.launch(cam.global_position + forward * 1.0, forward)
