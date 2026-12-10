@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sawfx5h27ek5"]
 
-[ext_resource type="ArrayMesh" uid="uid://beg8lqapr3u3p" path="res://Assets/Models/sm_debris_1.obj" id="1_fkfmr"]
+[ext_resource type="ArrayMesh" uid="uid://hc7bv2xc4qas" path="res://AssetsInUse/models/sm_debris_1.obj" id="1_fkfmr"]
 [ext_resource type="Script" uid="uid://ja7ksynno2fx" path="res://Objects/Currencies/SoulShard/soul_shard.gd" id="1_o7lp5"]
 [ext_resource type="Shader" uid="uid://by6x67a1ol80q" path="res://Objects/Currencies/SoulShard/soul_shard.gdshader" id="3_7vrpu"]
 

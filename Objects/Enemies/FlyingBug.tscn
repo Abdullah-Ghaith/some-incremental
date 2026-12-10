@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dc4h0i7w5owgy"]
 
-[ext_resource type="Texture2D" uid="uid://ch8xv6k2a45rp" path="res://Assets/AssetPacks/kenney_desert-shooter-pack_1.0/PNG/Enemies/Tiles/tile_0004.png" id="1_jx5x4"]
-[ext_resource type="Texture2D" uid="uid://mmgk0b65ceyd" path="res://Assets/AssetPacks/kenney_desert-shooter-pack_1.0/PNG/Enemies/Tiles/tile_0005.png" id="2_oe2e3"]
-[ext_resource type="Texture2D" uid="uid://dgem0bvig74yw" path="res://Assets/AssetPacks/kenney_desert-shooter-pack_1.0/PNG/Enemies/Tiles/tile_0006.png" id="3_r3kd1"]
+[ext_resource type="Texture2D" uid="uid://easd6folykg" path="res://AssetsInUse/AssetPacks/kenney_desert-shooter-pack/Enemies/Tiles/tile_0004.png" id="1_jx5x4"]
+[ext_resource type="Texture2D" uid="uid://cgflaadc31gxx" path="res://AssetsInUse/AssetPacks/kenney_desert-shooter-pack/Enemies/Tiles/tile_0005.png" id="2_oe2e3"]
+[ext_resource type="Texture2D" uid="uid://or7pqpqays0p" path="res://AssetsInUse/AssetPacks/kenney_desert-shooter-pack/Enemies/Tiles/tile_0006.png" id="3_r3kd1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yw17q"]
 animations = [{

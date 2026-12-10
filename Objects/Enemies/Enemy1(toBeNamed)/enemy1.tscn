@@ -1,5 +1,41 @@
 [gd_scene format=3 uid="uid://benpbt4hwp6xt"]
 
 [ext_resource type="PackedScene" uid="uid://sq664rpti0mn" path="res://Util/Classes/BaseGroundEnemy/base_ground_enemy.tscn" id="1_c3afb"]
+[ext_resource type="Texture2D" uid="uid://pacef8g5uemp" path="res://AssetsInUse/AssetPacks/0x72_DungeonTilesetII/angel_idle_anim_f0.png" id="2_6s6lv"]
+[ext_resource type="Script" uid="uid://b6id5gku0i65a" path="res://Util/Resource Types/ground_enemy_stats.gd" id="2_eakm5"]
+[ext_resource type="Texture2D" uid="uid://cxsv8g53dtqr8" path="res://AssetsInUse/AssetPacks/0x72_DungeonTilesetII/angel_idle_anim_f1.png" id="3_eakm5"]
+[ext_resource type="Texture2D" uid="uid://cmudse700bsof" path="res://AssetsInUse/AssetPacks/0x72_DungeonTilesetII/angel_idle_anim_f2.png" id="4_jyyhi"]
+
+[sub_resource type="Resource" id="Resource_cvrb4"]
+script = ExtResource("2_eakm5")
+metadata/_custom_type_script = "uid://b6id5gku0i65a"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8uni4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6s6lv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eakm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jyyhi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6s6lv"]
 
 [node name="BaseGroundEnemy" unique_id=567211337 instance=ExtResource("1_c3afb")]
+stats = SubResource("Resource_cvrb4")
+
+[node name="AnimatedSprite3D" parent="." index="1" unique_id=1092118211]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+sprite_frames = SubResource("SpriteFrames_8uni4")
+frame_progress = 0.50095284
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="6" unique_id=549597759]
+shape = SubResource("BoxShape3D_6s6lv")

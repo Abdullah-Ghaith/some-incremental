@@ -35,6 +35,7 @@ shard_scene = ExtResource("6_cvrb4")
 metadata/_custom_type_script = "uid://cj3wbsnvfsb4i"
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1092118211]
+texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_8exkr")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=712836441]

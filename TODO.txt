@@ -17,3 +17,10 @@ escalation comes with greater visuals
 - add damage numbers (and numbers with different looks per 
 the status effect that caused them. this is crucial. and a
 crit variant)
+
+- create cool vfx (duh)
+
+- add buildings (figure out progression)
+
+- add different portal levels (bigger portal, more units allowed)
+- biggest portal obviously has to be akin to WoW BCrusade Dark Portal

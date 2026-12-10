@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://bml1mry3eaiyc" path="res://Util/Classes/SkillButtons/skillbutton.tscn" id="1_65g5c"]
 [ext_resource type="Shader" uid="uid://7nwgbtkovjlp" path="res://Util/Common Shaders/skill_tree_nebula.gdshader" id="3_iru2f"]
 [ext_resource type="Script" uid="uid://bpg2ujht8801l" path="res://Util/Classes/SkillButtons/skill_tree_bg.gd" id="5_dgp3i"]
-[ext_resource type="Texture2D" uid="uid://bc6ofkmi3aj1k" path="res://Assets/AssetPacks/SkillIcons/16x16/fa2.png" id="5_esvn6"]
-[ext_resource type="Texture2D" uid="uid://b0hgwuik17hb3" path="res://Assets/AssetPacks/SkillIcons/16x16/fa2163.png" id="5_wfmth"]
-[ext_resource type="Texture2D" uid="uid://dpv1x8he524kq" path="res://Assets/AssetPacks/SkillIcons/16x16/fa5.png" id="6_msx1h"]
-[ext_resource type="Texture2D" uid="uid://cve7llb2fmaod" path="res://Assets/AssetPacks/SkillIcons/16x16/fa7.png" id="7_msx1h"]
+[ext_resource type="Texture2D" uid="uid://8d38333q0ics" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa12.png" id="5_esvn6"]
+[ext_resource type="Texture2D" uid="uid://bnft7vf3q52ww" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa1.png" id="5_wfmth"]
+[ext_resource type="Texture2D" uid="uid://b3sdu0dfgd3ie" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa20.png" id="6_msx1h"]
+[ext_resource type="Texture2D" uid="uid://f3nsix41eo5u" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa30.png" id="7_msx1h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_65g5c"]
 shader = ExtResource("3_iru2f")

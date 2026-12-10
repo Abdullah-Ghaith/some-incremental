@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv0yxvrto7twi"
-path="res://.godot/imported/tile_0015.png-0322f8d0935ed47a5dc27bc909a21a03.ctex"
+uid="uid://cyi6chm2p0owm"
+path="res://.godot/imported/tile_0015.png-e52cdf5e32741c7756b4c3f576eebf00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/AssetPacks/kenney_desert-shooter-pack_1.0/PNG/Enemies/Tiles/tile_0015.png"
-dest_files=["res://.godot/imported/tile_0015.png-0322f8d0935ed47a5dc27bc909a21a03.ctex"]
+source_file="res://AssetsInUse/AssetPacks/kenney_desert-shooter-pack/Enemies/Tiles/tile_0015.png"
+dest_files=["res://.godot/imported/tile_0015.png-e52cdf5e32741c7756b4c3f576eebf00.ctex"]
 
 [params]
 

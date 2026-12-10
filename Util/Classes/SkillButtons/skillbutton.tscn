@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dcxvrq48bx1qa" path="res://VFX/SkillTree/ClickBurst/ClickBurst.tscn" id="2_2knb3"]
 [ext_resource type="Script" uid="uid://cmpgcplnel2st" path="res://Util/Classes/SkillButtons/skillbutton.gd" id="2_p6j03"]
-[ext_resource type="Texture2D" uid="uid://7x7n1aylfphf" path="res://Assets/Textures/BrownChain.png" id="3_3d1ih"]
 [ext_resource type="Shader" uid="uid://dxywu64di4q11" path="res://Util/Common Shaders/line2d_heated_chain.gdshader" id="3_p6j03"]
 [ext_resource type="Script" uid="uid://k8e7p4lbh8q1" path="res://Util/Classes/SkillButtons/heated_chain.gd" id="5_rtyuc"]
 [ext_resource type="Shader" uid="uid://bdyttsoowk7ox" path="res://Util/Classes/SkillButtons/void_frame.gdshader" id="6_2knb3"]
+[ext_resource type="Texture2D" uid="uid://du7ve3vpg01vv" path="res://AssetsInUse/Textures/BrownChain_wOutline.png" id="6_02xaj"]
 [ext_resource type="Script" uid="uid://bhxphlwgylx8t" path="res://Util/Classes/SkillButtons/void_frame.gd" id="6_aeea2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2knb3"]
@@ -125,7 +125,7 @@ material = SubResource("ShaderMaterial_dgp3i")
 position = Vector2(4, -6)
 scale = Vector2(2, 2)
 width = 17.0
-texture = ExtResource("3_3d1ih")
+texture = ExtResource("6_02xaj")
 texture_mode = 1
 script = ExtResource("5_rtyuc")
 

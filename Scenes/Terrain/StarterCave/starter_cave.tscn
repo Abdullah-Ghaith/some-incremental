@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://capciml243v5d"]
 
-[ext_resource type="Texture2D" uid="uid://dlsqleik2t3eq" path="res://Assets/AssetPacks/kenney_desert-shooter-pack_1.0/PNG/Tiles/Tiles/tile_0055.png" id="1_bnbkm"]
+[ext_resource type="Texture2D" uid="uid://6upowhr4ofh8" path="res://AssetsInUse/AssetPacks/kenney_desert-shooter-pack/tile_0055.png" id="1_bnbkm"]
 [ext_resource type="Image" uid="uid://csvg2muj5dnw1" path="res://Scenes/Terrain/StarterCave/Heightmap_0_0.res" id="2_ifgm2"]
 [ext_resource type="Image" uid="uid://bvmavlk8yafjp" path="res://Scenes/Terrain/StarterCave/Splatmap_0_0_0.res" id="3_s8ihu"]
 [ext_resource type="Image" uid="uid://cryrafqu632it" path="res://Scenes/Terrain/StarterCave/Water_0_0.res" id="4_s64rx"]
@@ -8,7 +8,7 @@
 [ext_resource type="Shader" uid="uid://mq5l0nvv8fu0" path="res://Util/Common Shaders/DitherPortal.gdshader" id="7_bnbkm"]
 [ext_resource type="Script" uid="uid://5bo867blqwtj" path="res://Util/Common Shaders/VoidVolume/void_volume.gd" id="7_ggjtc"]
 [ext_resource type="Shader" uid="uid://jwmmm2e0tdj8" path="res://Util/Common Shaders/VoidVolume/void_volume.gdshader" id="7_o8yxv"]
-[ext_resource type="Texture2D" uid="uid://bbij8pn8kf0pk" path="res://Assets/AssetPacks/Super Pixel Effects Gigapack (Free Version)/explosion32-5frame.png" id="8_ifgm2"]
+[ext_resource type="Texture2D" uid="uid://bqge2wekv3qmr" path="res://AssetsInUse/AssetPacks/Super Pixel Effects Gigapack/explosion-fire-32-5frames.png" id="8_ifgm2"]
 [ext_resource type="PackedScene" uid="uid://bmj5dntcvtdyc" path="res://Objects/Player/player.tscn" id="9_bd6ch"]
 [ext_resource type="Shader" uid="uid://dmjyy64i7b57o" path="res://Util/Common Shaders/ps1_post_process.gdshader" id="11_s8ihu"]
 
@@ -328,8 +328,7 @@ shader_parameter/bands = 3
 
 [sub_resource type="BoxMesh" id="BoxMesh_s64rx"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_bnbkm"]
-size = Vector3(1, 1, 1.1495972)
+[sub_resource type="BoxMesh" id="BoxMesh_8jpt5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s64rx"]
 shader = ExtResource("11_s8ihu")
@@ -390,7 +389,7 @@ script = ExtResource("7_ggjtc")
 transform = Transform3D(0.45513302, 0, -29.313332, 0, 5.744243, 0, 12.430015, 0, 1.0733267, 10.728443, 2.8240323, 38.83734)
 material_override = SubResource("ShaderMaterial_ifgm2")
 cast_shadow = 0
-mesh = SubResource("BoxMesh_bnbkm")
+mesh = SubResource("BoxMesh_8jpt5")
 script = ExtResource("7_ggjtc")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=479073220]

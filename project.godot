@@ -36,6 +36,7 @@ enabled=PackedStringArray("res://addons/scene_manager/plugin.cfg")
 
 folder_colors={
 "res://Assets/": "gray",
+"res://AssetsInUse/": "pink",
 "res://Objects/": "red",
 "res://Resources/": "green",
 "res://Scenes/": "yellow",
