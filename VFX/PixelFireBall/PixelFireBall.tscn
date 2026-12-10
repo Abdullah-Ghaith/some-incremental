@@ -5,15 +5,24 @@
 [ext_resource type="Texture2D" uid="uid://dfsacwvat2oir" path="res://AssetsInUse/AssetPacks/Super Pixel Effects Gigapack/explosion-fire-32-a.png" id="1_uae06"]
 
 [sub_resource type="Curve" id="Curve_2qyn8"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0918919, 0.7446809), 0.0, 0.0, 0, 0, Vector2(0.6648649, 0.79148936), 0.0, 0.0, 0, 0, Vector2(0.945946, 0.9957447), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 5
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.44864863, 0.7361702), 0.0, 0.0, 0, 0, Vector2(0.64054054, 0.6297872), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="CurveTexture" id="CurveTexture_2qyn8"]
 curve = SubResource("Curve_2qyn8")
 
+[sub_resource type="Curve" id="Curve_g5rpc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4io61"]
+curve = SubResource("Curve_g5rpc")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uae06"]
 spread = 180.0
 initial_velocity_max = 0.5
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_4io61")
 color = Color(1.5980835, 1.5980835, 1.5980835, 1)
 alpha_curve = SubResource("CurveTexture_2qyn8")
 anim_speed_min = 0.63
@@ -30,6 +39,7 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_uae06")
 texture_filter = 0
 billboard_mode = 3
+billboard_keep_scale = true
 particles_anim_h_frames = 8
 
 [sub_resource type="QuadMesh" id="QuadMesh_386ci"]
@@ -63,6 +73,7 @@ angle_min = -179.99998
 angle_max = 180.00002
 initial_velocity_min = 0.19999999
 initial_velocity_max = 0.5
+gravity = Vector3(0, 0, 0)
 radial_accel_min = 49.999996
 radial_accel_max = 65.0
 radial_accel_curve = SubResource("CurveTexture_aufew")
@@ -99,11 +110,12 @@ point_count = 3
 curve = SubResource("Curve_ujj5v")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ujj5v"]
+gravity = Vector3(0, 0, 0)
 scale_max = 1.1999999
 scale_curve = SubResource("CurveTexture_41nr1")
 color_ramp = SubResource("GradientTexture1D_4io61")
-sub_emitter_mode = 2
-sub_emitter_amount_at_end = 1
+sub_emitter_mode = 1
+sub_emitter_frequency = 7.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3kqot"]
 render_priority = 0
