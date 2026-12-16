@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c3xunh1sftnop"
-path="res://.godot/imported/JJCASTLE.glb-929d6511fa954de669e2bf97000c8c96.scn"
+uid="uid://tx8xl6t4olnm"
+path="res://.godot/imported/tower-square-top-roof-high.glb-7b02f2d3772d9e1766dc944041e9cb1d.scn"
 
 [deps]
 
-source_file="res://AssetsInUse/models/JJCASTLE.glb"
-dest_files=["res://.godot/imported/JJCASTLE.glb-929d6511fa954de669e2bf97000c8c96.scn"]
+source_file="res://AssetsInUse/AssetPacks/kenney_castle-pack/GLB format/tower-square-top-roof-high.glb"
+dest_files=["res://.godot/imported/tower-square-top-roof-high.glb-7b02f2d3772d9e1766dc944041e9cb1d.scn"]
 
 [params]
 

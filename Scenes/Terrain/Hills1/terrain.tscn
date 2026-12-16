@@ -6,9 +6,11 @@
 [ext_resource type="Image" uid="uid://cds36i5m82ktq" path="res://Scenes/Terrain/Hills1/Foliage_0_0_0.res" id="7_t1uof"]
 [ext_resource type="ArrayMesh" uid="uid://d12p2swq1b2b8" path="res://AssetsInUse/models/StylizedGrass/grass_clump_mesh.res" id="8_7frw8"]
 [ext_resource type="Image" uid="uid://dm37kl4vunin" path="res://Scenes/Terrain/Hills1/Heightmap_0_0.res" id="8_dln74"]
+[ext_resource type="PackedScene" uid="uid://dm4sm40mh6eu2" path="res://AssetsInUse/AssetPacks/kenney_castle-pack/GLB format/bridge-draw.glb" id="9_q60rq"]
 [ext_resource type="Image" uid="uid://d07xk2hffd6wr" path="res://Scenes/Terrain/Hills1/Splatmap_0_0_0.res" id="9_utm2g"]
-[ext_resource type="Image" uid="uid://btaur30dvvtbb" path="res://Scenes/Terrain/StarterCave/Foliage_0_0_1.res" id="10_7frw8"]
 [ext_resource type="Image" uid="uid://dqh1h0m1k844w" path="res://Scenes/Terrain/Hills1/Water_0_0.res" id="10_fblcw"]
+[ext_resource type="Shader" uid="uid://cqw4beruaikxa" path="res://Util/Common Shaders/flexible_toon_shader.gdshader" id="10_oavyb"]
+[ext_resource type="Texture2D" uid="uid://cj23dojtd6fka" path="res://AssetsInUse/AssetPacks/kenney_castle-pack/GLB format/Textures/colormap.png" id="11_oavyb"]
 
 [sub_resource type="Shader" id="Shader_aaxyt"]
 code = "shader_type spatial;
@@ -55,7 +57,7 @@ void fragment() {
 }
 "
 
-[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_7lvoy"]
+[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_q60rq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sxltw"]
 render_priority = 0
@@ -66,8 +68,8 @@ shader_parameter/ZonesSize = 0.0
 shader_parameter/Resolution = 0.0
 shader_parameter/NumberOfZones = 0.0
 shader_parameter/ApplyLockTextures = false
-shader_parameter/ColorTextures = SubResource("PlaceholderTexture2DArray_7lvoy")
-shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_7lvoy")
+shader_parameter/ColorTextures = SubResource("PlaceholderTexture2DArray_q60rq")
+shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_q60rq")
 shader_parameter/WaterFactor = 1.0
 shader_parameter/TextureAlbedoHasColorMaps = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/TextureAlbedoHasCurves = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -106,7 +108,7 @@ textureSets = Array[TextureSetResource]([SubResource("TextureSetResource_227wx")
 mesh = ExtResource("8_7frw8")
 meshScale = Vector3(0.6, 0.25, 0.6)
 windStrength = 0.0
-randomPlacementRange = 1.0
+randomPlacementRange = 0.4
 applyOnTextureIndexes = Array[int]([0])
 customShader = ExtResource("7_4urhh")
 
@@ -119,11 +121,31 @@ waterFactor = 10.0
 [sub_resource type="ZoneResource" id="ZoneResource_xx0be"]
 heightMapImage = ExtResource("8_dln74")
 splatmapsImage = Array[Image]([ExtResource("9_utm2g")])
-foliagesImage = Array[Image]([ExtResource("7_t1uof"), ExtResource("10_7frw8")])
+foliagesImage = Array[Image]([ExtResource("7_t1uof")])
 waterImage = ExtResource("10_fblcw")
 
 [sub_resource type="ZonesResource" id="ZonesResource_kli7b"]
 zones = Array[ZoneResource]([SubResource("ZoneResource_xx0be")])
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l0muk"]
+render_priority = 0
+shader = ExtResource("10_oavyb")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("11_oavyb")
+shader_parameter/clamp_diffuse_to_max = false
+shader_parameter/cuts = 3
+shader_parameter/wrap = 0.0
+shader_parameter/steepness = 1.0
+shader_parameter/use_attenuation = true
+shader_parameter/use_specular = true
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 16.0
+shader_parameter/use_rim = true
+shader_parameter/rim_width = 8.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/use_ramp = false
+shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01
 
 [node name="Terrain" type="Node3D" unique_id=1150010361]
 
@@ -137,4 +159,12 @@ foliages = Array[FoliageResource]([SubResource("FoliageResource_xjb2d")])
 waterDefinition = SubResource("WaterResource_6b1r1")
 terrainZones = SubResource("ZonesResource_kli7b")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = true
+metadata/_edit_lock_ = false
+
+[node name="bridge-draw2" parent="." unique_id=1219946135 instance=ExtResource("9_q60rq")]
+transform = Transform3D(0.8047326, 2.7028179e-08, -3.9182146, -1.1383498, 3.8274662, -0.23379709, 3.7492085, 1.1621106, 0.7700217, 19.429552, -0.39794636, 8.079352)
+
+[node name="bridge-draw" parent="bridge-draw2" index="0" unique_id=1593568397]
+surface_material_override/0 = SubResource("ShaderMaterial_l0muk")
+
+[editable path="bridge-draw2"]
