@@ -6,9 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://cwnhaq7s6ofwg" path="res://AssetsInUse/AssetPacks/kenney_foliage/sprite_0002.png" id="4_7frw8"]
 [ext_resource type="Texture2D" uid="uid://f3kpl8ucoocg" path="res://AssetsInUse/AssetPacks/kenney_foliage/sprite_0003.png" id="5_nh7bm"]
 [ext_resource type="Texture2D" uid="uid://dtdesketk85pg" path="res://AssetsInUse/AssetPacks/kenney_foliage/sprite_0004.png" id="6_n6slq"]
+[ext_resource type="Material" uid="uid://5fr8uo5boht8" path="res://AssetsInUse/models/StylizedGrass/stylized_grass_material.tres" id="7_4urhh"]
 [ext_resource type="Image" uid="uid://cds36i5m82ktq" path="res://Scenes/Terrain/Hills1/Foliage_0_0_0.res" id="7_t1uof"]
+[ext_resource type="ArrayMesh" uid="uid://d12p2swq1b2b8" path="res://AssetsInUse/models/StylizedGrass/grass_clump_mesh.res" id="8_7frw8"]
 [ext_resource type="Image" uid="uid://dm37kl4vunin" path="res://Scenes/Terrain/Hills1/Heightmap_0_0.res" id="8_dln74"]
 [ext_resource type="Image" uid="uid://d07xk2hffd6wr" path="res://Scenes/Terrain/Hills1/Splatmap_0_0_0.res" id="9_utm2g"]
+[ext_resource type="Image" uid="uid://btaur30dvvtbb" path="res://Scenes/Terrain/StarterCave/Foliage_0_0_1.res" id="10_7frw8"]
 [ext_resource type="Image" uid="uid://dqh1h0m1k844w" path="res://Scenes/Terrain/Hills1/Water_0_0.res" id="10_fblcw"]
 
 [sub_resource type="Shader" id="Shader_aaxyt"]
@@ -56,7 +59,7 @@ void fragment() {
 }
 "
 
-[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_ndg44"]
+[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_7frw8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sxltw"]
 render_priority = 0
@@ -67,8 +70,8 @@ shader_parameter/ZonesSize = 0.0
 shader_parameter/Resolution = 0.0
 shader_parameter/NumberOfZones = 0.0
 shader_parameter/ApplyLockTextures = false
-shader_parameter/ColorTextures = SubResource("PlaceholderTexture2DArray_ndg44")
-shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_ndg44")
+shader_parameter/ColorTextures = SubResource("PlaceholderTexture2DArray_7frw8")
+shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_7frw8")
 shader_parameter/WaterFactor = 1.0
 shader_parameter/TextureAlbedoHasColorMaps = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/TextureAlbedoHasCurves = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -114,13 +117,23 @@ albedoTextures = Array[Texture2D]([ExtResource("3_4urhh"), ExtResource("4_7frw8"
 [sub_resource type="FoliageResource" id="FoliageResource_lfwuh"]
 definition = SubResource("FoliageDefinitionResource_qd5y4")
 
+[sub_resource type="FoliageDefinitionResource" id="FoliageDefinitionResource_t1nsc"]
+mesh = ExtResource("8_7frw8")
+meshScale = Vector3(0.25, 0.25, 0.25)
+windStrength = 0.0
+applyOnTextureIndexes = Array[int]([0])
+customShader = ExtResource("7_4urhh")
+
+[sub_resource type="FoliageResource" id="FoliageResource_xjb2d"]
+definition = SubResource("FoliageDefinitionResource_t1nsc")
+
 [sub_resource type="WaterResource" id="WaterResource_6b1r1"]
 waterFactor = 10.0
 
 [sub_resource type="ZoneResource" id="ZoneResource_xx0be"]
 heightMapImage = ExtResource("8_dln74")
 splatmapsImage = Array[Image]([ExtResource("9_utm2g")])
-foliagesImage = Array[Image]([ExtResource("7_t1uof")])
+foliagesImage = Array[Image]([ExtResource("7_t1uof"), ExtResource("10_7frw8")])
 waterImage = ExtResource("10_fblcw")
 
 [sub_resource type="ZonesResource" id="ZonesResource_kli7b"]
@@ -134,7 +147,7 @@ customShader = SubResource("ShaderMaterial_sxltw")
 textureSets = SubResource("TextureSetsResource_b31xw")
 slopeTexturing = true
 slopeTextureThreshold = 0.3
-foliages = Array[FoliageResource]([SubResource("FoliageResource_lfwuh")])
+foliages = Array[FoliageResource]([SubResource("FoliageResource_lfwuh"), SubResource("FoliageResource_xjb2d")])
 waterDefinition = SubResource("WaterResource_6b1r1")
 terrainZones = SubResource("ZonesResource_kli7b")
 physics_interpolation_mode = 2

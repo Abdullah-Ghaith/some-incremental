@@ -1,3 +1,9 @@
+- thinking your horde takes damage when you would soi it doesnt feel like 
+youre constantly getting hit (or youre invincible while theyre alive?)
+(horde absorbs hits when youre near them, otherwise you take the hit)
+
+- gonna need ffiv damage zones
+
 -sasuke kirin attack (dark red and black evil, ominous clouds)
 
 -thinking a weird red/purple death mask/devil cube that you must press to start a run
@@ -8,7 +14,7 @@ for more rewards. And they do it by pressing E multiple times,and each
 escalation comes with greater visuals
 
 
-- enemies should drop some soul shards (think blue -> orange -> red in density)
+- enemies should drop some soul shards (should also be 2D)(think blue -> orange -> red in density)
 (think almost small crash bandicoot crystal x mario galaxy things)
 
 - import the grass and sky from rock punching

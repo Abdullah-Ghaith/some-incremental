@@ -1,0 +1,44 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://5fr8uo5boht8"]
+
+[ext_resource type="Shader" uid="uid://gasft87274s3" path="res://AssetsInUse/models/StylizedGrass/stylized_grass_foliage.gdshader" id="1_2o1tw"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3ytsy"]
+frequency = 0.008
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tshpk"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_3ytsy")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2o1tw")
+shader_parameter/GlobalPosition = Vector3(0, 0, 0)
+shader_parameter/OffsetPosition = Vector3(0, 0, 0)
+shader_parameter/InitialCellWidth = 1.0
+shader_parameter/LODRowsPerLevel = 10
+shader_parameter/LODLevels = 5
+shader_parameter/WindStrength = 0.1
+shader_parameter/FoliageAlbedo = Color(1, 1, 1, 1)
+shader_parameter/FoliageNumberOfTexture = 0
+shader_parameter/UseGroundColor = true
+shader_parameter/MeshScale = Vector3(1, 1, 1)
+shader_parameter/UseBrushScale = true
+shader_parameter/RandomPlacementRange = 2.0
+shader_parameter/ApplyOnTextureIndexes = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/NumberOfTexturesToApplyOn = 0
+shader_parameter/NearestFilter = false
+shader_parameter/TextureDetail = 0
+shader_parameter/NumberOfTextures = 0
+shader_parameter/WaterFactor = 0.0
+shader_parameter/ZonesSize = 0.0
+shader_parameter/Resolution = 0.0
+shader_parameter/NumberOfZones = 0.0
+shader_parameter/BaseColor = Color(0.141176, 0.156863, 0.07451, 1)
+shader_parameter/TipColor = Color(0.384314, 0.529412, 0.301961, 1)
+shader_parameter/WindNoise = SubResource("NoiseTexture2D_tshpk")
+shader_parameter/WindDirection = Vector2(1, 0.3)
+shader_parameter/WindSpeed = 0.05
+shader_parameter/WindScale = 0.02
+shader_parameter/WindSway = 0.35
