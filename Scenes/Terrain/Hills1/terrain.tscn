@@ -17,6 +17,7 @@ code = "shader_type spatial;
 render_mode cull_back,blend_mix,depth_draw_opaque,diffuse_burley,specular_schlick_ggx;
 
 #include \"res://addons/terrabrush/Resources/Shaders/heightmap_clipmap_shader_include.gdshaderinc\"
+#include \"res://Util/Common Shaders/toon_lighting.gdshaderinc\"
 
 varying vec3 _worldVertex;
 varying vec3 _worldNormal;
@@ -57,7 +58,7 @@ void fragment() {
 }
 "
 
-[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_q60rq"]
+[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_oavyb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sxltw"]
 render_priority = 0
@@ -68,8 +69,8 @@ shader_parameter/ZonesSize = 0.0
 shader_parameter/Resolution = 0.0
 shader_parameter/NumberOfZones = 0.0
 shader_parameter/ApplyLockTextures = false
-shader_parameter/ColorTextures = SubResource("PlaceholderTexture2DArray_q60rq")
-shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_q60rq")
+shader_parameter/ColorTextures = SubResource("PlaceholderTexture2DArray_oavyb")
+shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_oavyb")
 shader_parameter/WaterFactor = 1.0
 shader_parameter/TextureAlbedoHasColorMaps = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/TextureAlbedoHasCurves = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
@@ -93,6 +94,20 @@ shader_parameter/SlopeTextureIndex = 1
 shader_parameter/SlopeTextureThreshold = 0.2
 shader_parameter/ApplyMetaInfoTextures = false
 shader_parameter/MetaInfoColors = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/clamp_diffuse_to_max = false
+shader_parameter/cuts = 3
+shader_parameter/wrap = 0.0
+shader_parameter/steepness = 1.0
+shader_parameter/use_attenuation = true
+shader_parameter/use_specular = false
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 16.0
+shader_parameter/use_rim = false
+shader_parameter/rim_width = 8.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/use_ramp = false
+shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01
 
 [sub_resource type="TextureSetResource" id="TextureSetResource_227wx"]
 albedoTexture = ExtResource("1_q60rq")
@@ -159,12 +174,13 @@ foliages = Array[FoliageResource]([SubResource("FoliageResource_xjb2d")])
 waterDefinition = SubResource("WaterResource_6b1r1")
 terrainZones = SubResource("ZonesResource_kli7b")
 physics_interpolation_mode = 2
-metadata/_edit_lock_ = false
+metadata/_edit_lock_ = true
 
 [node name="bridge-draw2" parent="." unique_id=1219946135 instance=ExtResource("9_q60rq")]
 transform = Transform3D(0.8047326, 2.7028179e-08, -3.9182146, -1.1383498, 3.8274662, -0.23379709, 3.7492085, 1.1621106, 0.7700217, 19.429552, -0.39794636, 8.079352)
 
-[node name="bridge-draw" parent="bridge-draw2" index="0" unique_id=1593568397]
+[node name="bridge-draw" parent="bridge-draw2" index="0" unique_id=1197128377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.031998634, 0, -0.15580225)
 surface_material_override/0 = SubResource("ShaderMaterial_l0muk")
 
 [editable path="bridge-draw2"]

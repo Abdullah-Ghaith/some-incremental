@@ -1,7 +1,8 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_toon, specular_disabled, shadows_disabled;
+render_mode cull_disabled, specular_disabled, shadows_disabled;
 
 #include "res://addons/terrabrush/Resources/Shaders/foliage_multimesh_shader_include.gdshaderinc"
+#include "res://Util/Common Shaders/toon_lighting.gdshaderinc"
 
 uniform vec4 BaseColor : source_color = vec4(0.141176, 0.156863, 0.074510, 1.0);
 uniform vec4 TipColor : source_color = vec4(0.384314, 0.529412, 0.301961, 1.0);

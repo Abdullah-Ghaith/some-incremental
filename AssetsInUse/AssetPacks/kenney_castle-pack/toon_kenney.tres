@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cvuhlpc61i8ve"]
+
+[ext_resource type="Shader" uid="uid://cqw4beruaikxa" path="res://Util/Common Shaders/flexible_toon_shader.gdshader" id="1_toon"]
+[ext_resource type="Texture2D" uid="uid://cj23dojtd6fka" path="res://AssetsInUse/AssetPacks/kenney_castle-pack/GLB format/Textures/colormap.png" id="2_colormap"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_colormap")
+shader_parameter/clamp_diffuse_to_max = false
+shader_parameter/cuts = 3
+shader_parameter/wrap = 0.0
+shader_parameter/steepness = 1.0
+shader_parameter/use_attenuation = true
+shader_parameter/use_specular = true
+shader_parameter/specular_strength = 1.0
+shader_parameter/specular_shininess = 16.0
+shader_parameter/use_rim = true
+shader_parameter/rim_width = 8.0
+shader_parameter/rim_color = Color(1, 1, 1, 1)
+shader_parameter/use_ramp = false
+shader_parameter/use_borders = false
+shader_parameter/border_width = 0.01

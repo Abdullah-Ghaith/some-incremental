@@ -2,6 +2,8 @@
 
 [ext_resource type="Shader" uid="uid://gasft87274s3" path="res://AssetsInUse/models/StylizedGrass/stylized_grass_foliage.gdshader" id="1_2o1tw"]
 
+[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_2o1tw"]
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_3ytsy"]
 frequency = 0.008
 
@@ -29,8 +31,10 @@ shader_parameter/RandomPlacementRange = 2.0
 shader_parameter/ApplyOnTextureIndexes = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/NumberOfTexturesToApplyOn = 0
 shader_parameter/NearestFilter = false
+shader_parameter/ColorTextures = SubResource("PlaceholderTexture2DArray_2o1tw")
 shader_parameter/TextureDetail = 0
 shader_parameter/NumberOfTextures = 0
+shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_2o1tw")
 shader_parameter/WaterFactor = 0.0
 shader_parameter/ZonesSize = 0.0
 shader_parameter/Resolution = 0.0
