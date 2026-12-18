@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dc4h0i7w5owgy" path="res://Objects/Enemies/FlyingBug.tscn" id="2_idj7w"]
 [ext_resource type="PackedScene" uid="uid://bav1iqe70aoyr" path="res://Scenes/Terrain/Hills1/terrain.tscn" id="3_kln2b"]
 [ext_resource type="Shader" uid="uid://cn6glvrpwt4vx" path="res://Util/Common Shaders/ps1_dither.gdshader" id="4_rgh2o"]
+[ext_resource type="PackedScene" uid="uid://7l1lmet1v18y" path="res://VFX/StylizedSmoke/Simple/vfx_RED_stylized_smoke_simple.tscn" id="5_pbw6q"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r150o"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -19,8 +20,8 @@ glow_enabled = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l2ya6"]
 shader = ExtResource("4_rgh2o")
-shader_parameter/color_levels = 4.0
-shader_parameter/dither_strength = 1.5
+shader_parameter/color_levels = 20.0
+shader_parameter/dither_strength = 2.0
 
 [node name="Node3D" type="Node3D" unique_id=1588345683]
 
@@ -50,3 +51,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="VFX_RED_StylizedSmoke_simple" parent="." unique_id=109593419 instance=ExtResource("5_pbw6q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.053568, 23.476147)
+
+[node name="StylizedSmokeParticles" parent="VFX_RED_StylizedSmoke_simple" index="0" unique_id=1082786040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.818409, -0.62607384, -3.0500813)
+
+[editable path="VFX_RED_StylizedSmoke_simple"]

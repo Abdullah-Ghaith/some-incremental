@@ -1,4 +1,4 @@
-- thinking your horde takes damage when you would soi it doesnt feel like 
+- thinking your horde takes damage when you would so it doesnt feel like 
 youre constantly getting hit (or youre invincible while theyre alive?)
 (horde absorbs hits when youre near them, otherwise you take the hit)
 
@@ -17,8 +17,6 @@ escalation comes with greater visuals
 - enemies should drop some soul shards (should also be 2D)(think blue -> orange -> red in density)
 (think almost small crash bandicoot crystal x mario galaxy things)
 
-- import the grass and sky from rock punching
-(*make sure grass is effecient though)
 
 - add damage numbers (and numbers with different looks per 
 the status effect that caused them. this is crucial. and a

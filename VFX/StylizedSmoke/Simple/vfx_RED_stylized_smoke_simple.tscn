@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://7l1lmet1v18y"]
 
-[ext_resource type="Shader" uid="uid://dho06s46do5l8" path="res://VFX/StylizedSmoke/Simple/s_stylized_smoke_simple.tres" id="1_mx5xf"]
-[ext_resource type="Texture2D" uid="uid://fw064h6th2vq" path="res://Assets/VFX/StylizedSmoke/T_Noise_001R.png" id="2_6ngmo"]
-[ext_resource type="ArrayMesh" uid="uid://jw228juv6arl" path="res://Assets/VFX/StylizedSmoke/smoke_model.obj" id="3_r70yt"]
+[ext_resource type="Shader" uid="uid://dho06s46do5l8" path="res://VFX/StylizedSmoke/Simple/s_stylized_smoke_simple.tres" id="1_nvfr1"]
+[ext_resource type="ArrayMesh" uid="uid://jw228juv6arl" path="res://AssetsInUse/VFX/StylizedSmoke/smoke_model.obj" id="3_r70yt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_epcd0"]
 render_priority = 0
-shader = ExtResource("1_mx5xf")
-shader_parameter/Texture_Scale = Vector2(0.5, 0.5)
-shader_parameter/Dissolver_Texture = ExtResource("2_6ngmo")
+shader = ExtResource("1_nvfr1")
+shader_parameter/Texture_Scale = Vector2(0, 0)
 
 [sub_resource type="Curve" id="Curve_lt12q"]
 _data = [Vector2(0, 0), 0.0, 0.13440149, 0, 0, Vector2(1, 1), 1.3830575, 0.0, 0, 0]
