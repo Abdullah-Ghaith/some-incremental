@@ -1,0 +1,13 @@
+the game:
+	you run around, spawn units like battle cats at POI
+	clearing mines, outholds etc. until you eventually get
+	overrun, increment, repeat. You can shoot and interact with
+	units and elites to do fun stuff like big ligthning
+	and aoe kalista ult
+	
+	! See wi
+
+it should be over the shoulder with snappy movement.
+moving is a lot of what you will do so make it feel incredible
+
+look up daniel krafft video for reference

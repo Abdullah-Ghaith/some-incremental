@@ -16,12 +16,12 @@ point_count = 2
 curve = SubResource("Curve_lt12q")
 
 [sub_resource type="Gradient" id="Gradient_qtd3o"]
-offsets = PackedFloat32Array(0.009708738, 0.32038835, 0.7815534)
-colors = PackedColorArray(1.1916672, 0, 0.011708066, 1, 0.13386282, 0.020281054, 0.019122828, 1, 0, 0, 0, 1)
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.18, 0.42, 0.7)
+colors = PackedColorArray(0.85882354, 0.2509804, 0.2, 1, 0.54901963, 0.14117648, 0.16078432, 1, 0.3019608, 0.09019608, 0.12156863, 1, 0.14117648, 0.05882353, 0.078431375, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_bqf5h"]
 gradient = SubResource("Gradient_qtd3o")
-use_hdr = true
 
 [sub_resource type="Curve" id="Curve_7uf7u"]
 _data = [Vector2(0, 0.48275864), 0.0, 0.0, 0, 0, Vector2(0.4, 0.8387342), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -72,10 +72,10 @@ tracks/0/path = NodePath("StylizedSmokeParticles:emitting")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.5),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true, false]
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1l3yb"]
@@ -90,9 +90,10 @@ _data = {
 material_override = SubResource("ShaderMaterial_epcd0")
 emitting = false
 amount = 38
-fixed_fps = 60
+fixed_fps = 12
 process_material = SubResource("ParticleProcessMaterial_53qiy")
 draw_pass_1 = ExtResource("3_r70yt")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1941811861]
 libraries/ = SubResource("AnimationLibrary_1l3yb")
+autoplay = &"smoke"
