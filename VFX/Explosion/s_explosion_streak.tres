@@ -1,7 +1,7 @@
 [gd_resource type="VisualShader" format=3 uid="uid://dxh87vlvnvxjy"]
 
-[ext_resource type="Texture2D" uid="uid://ds2vm7sg7wftm" path="res://Assets/VFX/Stash/T_4_streaks.png" id="1_q1555"]
-[ext_resource type="Texture2D" uid="uid://ddapggerad47u" path="res://Assets/VFX/Stash/T_PerlinNoise_Tiled11_inv.png" id="2_bw7br"]
+[ext_resource type="Texture2D" uid="uid://ds2vm7sg7wftm" path="res://AssetsInUse/VFX/Stash/T_4_streaks.png" id="1_q1555"]
+[ext_resource type="Texture2D" uid="uid://ddapggerad47u" path="res://AssetsInUse/VFX/Stash/T_PerlinNoise_Tiled11_inv.png" id="2_bw7br"]
 
 [sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_h3t3y"]
 output_port_for_preview = 0

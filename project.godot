@@ -62,6 +62,16 @@ common/auto_focus_strategy=1
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+3d_physics/layer_1="WorldGeo"
+3d_physics/layer_2="PlayerGeo"
+3d_physics/layer_3="PlayerHurt"
+3d_physics/layer_4="PlayerHit"
+3d_physics/layer_5="EnemyGeo"
+3d_physics/layer_6="EnemyHurt"
+3d_physics/layer_7="EnemyHit"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

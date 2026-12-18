@@ -14,6 +14,7 @@
 [sub_resource type="SpriteFrames" id="SpriteFrames_8exkr"]
 
 [node name="BaseGroundEnemy" type="CharacterBody3D" unique_id=567211337]
+collision_layer = 16
 script = ExtResource("1_ml7b4")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1085863666 node_paths=PackedStringArray("initial_state")]
@@ -43,11 +44,15 @@ script = ExtResource("2_i11qg")
 metadata/_custom_type_script = "uid://bwqr0iti8dnil"
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=635814192 node_paths=PackedStringArray("health_component")]
+collision_layer = 64
+collision_mask = 4
 script = ExtResource("3_mot6x")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://2pfpvjm7krcb"
 
 [node name="HurtBoxComponent" type="Area3D" parent="." unique_id=1862485137]
+collision_layer = 32
+collision_mask = 8
 script = ExtResource("6_2c7sf")
 metadata/_custom_type_script = "uid://bo5ekjcba5mbs"
 

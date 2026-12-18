@@ -1,11 +1,11 @@
 [gd_resource type="VisualShader" format=3 uid="uid://e3a518t2kkx2"]
 
-[ext_resource type="Texture2D" uid="uid://b2p1j4blj14m4" path="res://Assets/VFX/Stash/circle_01.png" id="1_3mbpp"]
-[ext_resource type="Texture2D" uid="uid://d3l4x6jywjuof" path="res://Assets/VFX/Stash/T_cloudy_noise_211c.png" id="2_arid7"]
-[ext_resource type="Texture2D" uid="uid://dpnlvg5rq136a" path="res://Assets/VFX/Stash/T_MarbleNoise_tiled.png" id="2_i5enb"]
+[ext_resource type="Texture2D" uid="uid://b2p1j4blj14m4" path="res://AssetsInUse/VFX/Stash/circle_01.png" id="1_3mbpp"]
+[ext_resource type="Texture2D" uid="uid://d3l4x6jywjuof" path="res://AssetsInUse/VFX/Stash/T_cloudy_noise_211c.png" id="2_arid7"]
+[ext_resource type="Texture2D" uid="uid://dpnlvg5rq136a" path="res://AssetsInUse/VFX/Stash/T_MarbleNoise_tiled.png" id="2_i5enb"]
 
 [sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_roo3u"]
-constant = 20.0
+constant = 3.0
 
 [sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_7cw06"]
 operator = 2
