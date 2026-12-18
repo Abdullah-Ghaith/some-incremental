@@ -8,6 +8,8 @@ class_name MobAreaSpawnChecker extends Area3D
 # so we hold the spot ourselves until then (stops spam-stacking).
 var _reserved: Array[Dictionary] = []  # { pos: Vector3, radius: float, frame: int }
 
+func _ready() -> void:
+	assert(spawn_shape != null, "%s: assign Spawn Shape in the Inspector" % name)
 
 ## Returns a free ground position for a mob of this footprint radius (and reserves it), or null if full.
 func find_free_spot(mob_radius: float) -> Variant:
