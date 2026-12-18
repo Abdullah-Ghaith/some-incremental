@@ -21,7 +21,7 @@ glow_enabled = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l2ya6"]
 shader = ExtResource("4_rgh2o")
 shader_parameter/color_levels = 20.0
-shader_parameter/dither_strength = 2.0
+shader_parameter/dither_strength = 0.5
 
 [node name="Node3D" type="Node3D" unique_id=1588345683]
 

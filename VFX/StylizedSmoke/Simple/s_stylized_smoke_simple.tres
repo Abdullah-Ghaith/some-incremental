@@ -1,5 +1,7 @@
 [gd_resource type="VisualShader" format=3 uid="uid://dho06s46do5l8"]
 
+[ext_resource type="Script" uid="uid://dl0d2vxfvewhd" path="res://Util/VisualShaderNodes/pixel_dither_node.gd" id="1_aiq47"]
+
 [sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_oul6b"]
 parameter_name = "Dissolver_Texture"
 texture_type = 1
@@ -24,6 +26,11 @@ constant = Color(0, 0, 0, 1)
 [sub_resource type="VisualShaderNodeColorFunc" id="VisualShaderNodeColorFunc_dk0wb"]
 function = 5
 
+[sub_resource type="VisualShaderNodeCustom" id="VisualShaderNodeCustom_etgid"]
+default_input_values = [0, Vector3(1, 1, 1), 1, 1.0, 2, 5.0, 3, 1.0, 4, 1.0]
+initialized = true
+script = ExtResource("1_aiq47")
+
 [resource]
 modes/cull = 2
 modes/diffuse = 3
@@ -37,9 +44,11 @@ nodes/fragment/4/position = Vector2(-720, 226.66667)
 nodes/fragment/5/node = SubResource("VisualShaderNodeVec2Parameter_kmnij")
 nodes/fragment/5/position = Vector2(-1133.3334, 240)
 nodes/fragment/6/node = SubResource("VisualShaderNodeInput_g7t34")
-nodes/fragment/6/position = Vector2(-333.33334, 893.3333)
+nodes/fragment/6/position = Vector2(-720, 900)
 nodes/fragment/7/node = SubResource("VisualShaderNodeColorConstant_yhwtf")
 nodes/fragment/7/position = Vector2(21.981081, 20.853636)
 nodes/fragment/8/node = SubResource("VisualShaderNodeColorFunc_dk0wb")
-nodes/fragment/8/position = Vector2(80, 820)
-nodes/fragment/connections = PackedInt32Array(2, 0, 3, 2, 3, 1, 0, 1, 4, 0, 3, 0, 5, 0, 4, 1, 6, 4, 0, 19, 7, 0, 0, 0, 6, 0, 8, 0, 8, 0, 0, 5)
+nodes/fragment/8/position = Vector2(120, 680)
+nodes/fragment/9/node = SubResource("VisualShaderNodeCustom_etgid")
+nodes/fragment/9/position = Vector2(-180, 680)
+nodes/fragment/connections = PackedInt32Array(2, 0, 3, 2, 4, 0, 3, 0, 5, 0, 4, 1, 7, 0, 0, 0, 8, 0, 0, 5, 6, 0, 9, 0, 9, 0, 8, 0, 6, 4, 0, 19, 3, 1, 9, 1, 9, 1, 0, 1)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bpojqtqwxuobj"]
 
 [ext_resource type="Material" uid="uid://c8ya45rm1hur8" path="res://VFX/Explosion/m_fire_explosion.tres" id="1_dck8w"]
-[ext_resource type="Shader" uid="uid://dxh87vlvnvxjy" path="res://VFX/Explosion/s_explosion_streak.tres" id="2_8fvli"]
-[ext_resource type="Shader" uid="uid://e3a518t2kkx2" path="res://VFX/Explosion/s_explosion_circle.tres" id="3_lpm8o"]
+[ext_resource type="Shader" path="res://AssetsInUse/VFX/Explosion/s_explosion_streak.tres" id="2_8fvli"]
+[ext_resource type="Shader" path="res://AssetsInUse/VFX/Explosion/s_explosion_circle.tres" id="3_lpm8o"]
 
 [sub_resource type="Curve" id="Curve_lpm8o"]
 _data = [Vector2(0.016908213, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.8261342, 0.0, 0, 0]
