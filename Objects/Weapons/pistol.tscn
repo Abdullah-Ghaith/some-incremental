@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dhhl8qlbt0m7q"]
+
+[ext_resource type="PackedScene" uid="uid://dngqbdwaa7ri4" path="res://AssetsInUse/models/Blender/Pistol/pistol.glb" id="1_wttuh"]
+
+[node name="Pistol" type="Node3D" unique_id=378858097]
+
+[node name="pistol" parent="." unique_id=154411197 instance=ExtResource("1_wttuh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9826555)

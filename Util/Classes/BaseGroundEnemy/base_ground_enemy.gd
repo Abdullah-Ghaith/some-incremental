@@ -5,7 +5,7 @@ class_name Enemy extends CharacterBody3D
 
 @export var stats : GroundEnemyStats
 ## How quickly knockback wears off (higher = shorter slide).
-@export var knockback_decay := 8.0
+@export var knockback_decay : float = 8.0
 
 @onready var health: HealthComponent = $HealthComponent
 @onready var state_machine: StateMachine = $StateMachine
@@ -28,12 +28,12 @@ func _ready() -> void:
 	health.died.connect(func(): state_machine.force_change_state("die"))
 
 
-func get_player() -> Node3D:
-	return get_tree().get_first_node_in_group("player") as Node3D
+func get_player() -> Player:
+	return get_tree().get_first_node_in_group("player") as Player
 
 
 func distance_to_player() -> float:
-	var p := get_player()
+	var p : Player = get_player()
 	return INF if p == null else global_position.distance_to(p.global_position)
 
 

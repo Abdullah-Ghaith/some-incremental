@@ -1,5 +1,6 @@
-- add a basic gun (not hitscan)
-
+- get a functioning enemy that idles, aggros when a player hits them or when a player gets too close
+- add a basic gun (not hitscan) [model done] [add projectile shooting]
+- add a timer at the top for delves (thinking WOW countdown timer font)
 - gonna need ffiv damage zones
 
 -sasuke kirin attack (dark red and black evil, ominous clouds)
