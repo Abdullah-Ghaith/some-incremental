@@ -55,7 +55,7 @@ mouse_filter = 2
 [node name="VFX_RED_StylizedSmoke_simple" parent="." unique_id=109593419 instance=ExtResource("5_pbw6q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.053568, 23.476147)
 
-[node name="StylizedSmokeParticles" parent="VFX_RED_StylizedSmoke_simple" index="0" unique_id=1082786040]
+[node name="StylizedSmokeParticles" parent="VFX_RED_StylizedSmoke_simple" index="0" unique_id=1420710125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.818409, -0.62607384, -3.0500813)
 
 [editable path="VFX_RED_StylizedSmoke_simple"]

@@ -11,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://bqge2wekv3qmr" path="res://AssetsInUse/AssetPacks/Super Pixel Effects Gigapack/explosion-fire-32-5frames.png" id="8_ifgm2"]
 [ext_resource type="PackedScene" uid="uid://bmj5dntcvtdyc" path="res://Objects/Player/player.tscn" id="9_bd6ch"]
 [ext_resource type="Shader" uid="uid://dmjyy64i7b57o" path="res://Util/Common Shaders/ps1_post_process.gdshader" id="11_s8ihu"]
-[ext_resource type="PackedScene" uid="uid://benpbt4hwp6xt" path="res://Objects/Enemies/Enemy1(toBeNamed)/enemy1.tscn" id="12_s64rx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bnbkm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -133,7 +132,7 @@ void fragment() {
 }
 "
 
-[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_cb13h"]
+[sub_resource type="PlaceholderTexture2DArray" id="PlaceholderTexture2DArray_s8ihu"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ifgm2"]
 noise_type = 2
@@ -151,7 +150,7 @@ shader_parameter/OffsetPosition = Vector3(0, 0, 0)
 shader_parameter/ZonesSize = 0.0
 shader_parameter/Resolution = 0.0
 shader_parameter/NumberOfZones = 0.0
-shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_cb13h")
+shader_parameter/WaterTextures = SubResource("PlaceholderTexture2DArray_s8ihu")
 shader_parameter/WaterFactor = 0.0
 shader_parameter/WaterInnerOffset = 0.3
 shader_parameter/WaterColor = Color(0, 0, 0, 1)
@@ -403,6 +402,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="BaseGroundEnemy" parent="." unique_id=567211337 instance=ExtResource("12_s64rx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0414321, 0)

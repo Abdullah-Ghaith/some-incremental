@@ -1,6 +1,4 @@
-- thinking your horde takes damage when you would so it doesnt feel like 
-youre constantly getting hit (or youre invincible while theyre alive?)
-(horde absorbs hits when youre near them, otherwise you take the hit)
+- add a basic gun (not hitscan)
 
 - gonna need ffiv damage zones
 
@@ -13,10 +11,8 @@ and we can allow the player to "up the ante" (upping the threat level)
 for more rewards. And they do it by pressing E multiple times,and each
 escalation comes with greater visuals
 
-
 - enemies should drop some soul shards (should also be 2D)(think blue -> orange -> red in density)
 (think almost small crash bandicoot crystal x mario galaxy things)
-
 
 - add damage numbers (and numbers with different looks per 
 the status effect that caused them. this is crucial. and a
@@ -25,6 +21,3 @@ crit variant)
 - create cool vfx (duh)
 
 - add buildings (figure out progression)
-
-- add different portal levels (bigger portal, more units allowed)
-- biggest portal obviously has to be akin to WoW BCrusade Dark Portal

@@ -21,7 +21,7 @@ curve = SubResource("Curve_g5rpc")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uae06"]
 spread = 180.0
 initial_velocity_max = 0.5
-gravity = Vector3(0, 0, 0)
+gravity = Vector3(0, 2, 0)
 scale_curve = SubResource("CurveTexture_4io61")
 color = Color(1.5980835, 1.5980835, 1.5980835, 1)
 alpha_curve = SubResource("CurveTexture_2qyn8")
@@ -125,7 +125,7 @@ shader_parameter/soft_edge = 0.3
 shader_parameter/alpha_steps = 3.0
 shader_parameter/lumpiness = 0.1210000057475
 shader_parameter/dissolve_start = 0.5
-shader_parameter/emission = 3.8240001816399998
+shader_parameter/emission = 3.82400018164
 
 [sub_resource type="QuadMesh" id="QuadMesh_aufew"]
 material = SubResource("ShaderMaterial_3kqot")

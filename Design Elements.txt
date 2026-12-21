@@ -1,13 +1,11 @@
 the game:
-	you run around, spawn units like battle cats at POI
-	clearing mines, outholds etc. until you eventually get
-	overrun, increment, repeat. You can shoot and interact with
-	units and elites to do fun stuff like big ligthning
-	and aoe kalista ult
-	
-	! See wi
+	timer-based dungeon delves fps mob shooter
+	with push-your-luck elements, (ultrakill movement?)
+	mobs that dont aggro until you pull them and
+	combo kills and loot
 
-it should be over the shoulder with snappy movement.
-moving is a lot of what you will do so make it feel incredible
 
-look up daniel krafft video for reference
+- M+ difficulty tiers
+- Always give a reward, but better reward if better performing
+- have a mix of indoor and outdoor environments that limit what spells you can use
+(ex thunderstorms only outside, fire that catches wood, etc.)
