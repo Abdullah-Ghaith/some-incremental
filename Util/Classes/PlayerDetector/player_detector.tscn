@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ck2y4y5s16p2l"]
+
+[ext_resource type="Script" uid="uid://be0q2ngxwaasq" path="res://Util/Classes/PlayerDetector/player_detector.gd" id="1_5ijuf"]
+
+[node name="PlayerDetector" type="Area3D" unique_id=350461257]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_5ijuf")
+metadata/_custom_type_script = "uid://be0q2ngxwaasq"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bav1iqe70aoyr" path="res://Scenes/Terrain/Hills1/terrain.tscn" id="3_kln2b"]
 [ext_resource type="Shader" uid="uid://cn6glvrpwt4vx" path="res://Util/Common Shaders/ps1_dither.gdshader" id="4_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://7l1lmet1v18y" path="res://VFX/StylizedSmoke/Simple/vfx_RED_stylized_smoke_simple.tscn" id="5_pbw6q"]
-[ext_resource type="PackedScene" uid="uid://djcyoahuy7efg" path="res://AssetsInUse/Boats/big_rowboat.glb" id="5_v1gob"]
+[ext_resource type="PackedScene" uid="uid://bljctcprg26n1" path="res://Objects/Boats/large_rowboat/large_row_boat.tscn" id="5_v1gob"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r150o"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -55,7 +55,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.053568, 23.476147)
 [node name="StylizedSmokeParticles" parent="VFX_RED_StylizedSmoke_simple" index="0" unique_id=1420710125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.818409, -0.62607384, -3.0500813)
 
-[node name="big_rowboat" parent="." unique_id=1075423252 instance=ExtResource("5_v1gob")]
-transform = Transform3D(0.41692057, 0, -0.90894294, 0, 1, 0, 0.90894294, 0, 0.41692057, -15.237293, -12.649872, 19.939651)
+[node name="LargeRowBoat" parent="." unique_id=504803908 instance=ExtResource("5_v1gob")]
+transform = Transform3D(0.159292, 0, -0.9872315, 0, 1, 0, 0.9872315, 0, 0.159292, -24.586796, -12.51359, 25.279812)
 
 [editable path="VFX_RED_StylizedSmoke_simple"]
