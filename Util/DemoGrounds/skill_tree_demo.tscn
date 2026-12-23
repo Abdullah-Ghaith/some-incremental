@@ -1,36 +1,29 @@
 [gd_scene format=4 uid="uid://0aljwsrwpdhe"]
 
 [ext_resource type="PackedScene" uid="uid://bml1mry3eaiyc" path="res://Util/Classes/SkillButtons/skillbutton.tscn" id="1_65g5c"]
-[ext_resource type="Shader" uid="uid://dbqk7smtuagpg" path="res://Util/DemoGrounds/skill_tree_ocean.gdshader" id="1_msx1h"]
 [ext_resource type="Script" uid="uid://b6uebet82sfhk" path="res://Util/DemoGrounds/skill_tree_demo.gd" id="1_wfmth"]
+[ext_resource type="Shader" uid="uid://bh7lruv0t61yc" path="res://Util/DemoGrounds/skill_tree_islands.gdshader" id="2_wfmth"]
 [ext_resource type="Script" uid="uid://bpg2ujht8801l" path="res://Util/Classes/SkillButtons/skill_tree_bg.gd" id="5_dgp3i"]
 [ext_resource type="Texture2D" uid="uid://8d38333q0ics" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa12.png" id="5_esvn6"]
 [ext_resource type="Texture2D" uid="uid://bnft7vf3q52ww" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa1.png" id="5_wfmth"]
 [ext_resource type="Texture2D" uid="uid://b3sdu0dfgd3ie" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa20.png" id="6_msx1h"]
 [ext_resource type="Texture2D" uid="uid://f3nsix41eo5u" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa30.png" id="7_msx1h"]
+[ext_resource type="Script" uid="uid://bjdtdio4l881y" path="res://Util/DemoGrounds/SkillTreeIslands.gd" id="9_6gdv0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_65g5c"]
-shader = ExtResource("1_msx1h")
-shader_parameter/canvas_size = Vector2(1920, 1080)
-shader_parameter/speed = 2.0
-shader_parameter/time_offset = 0.0
-shader_parameter/size = 10.0
-shader_parameter/seed = 37
+shader = ExtResource("2_wfmth")
+shader_parameter/canvas_size = Vector2(480, 270)
+shader_parameter/anim_fps = 10.0
 shader_parameter/drift_speed = 0.009
-shader_parameter/churn_speed = 0.014
-shader_parameter/gain = 1.2
-shader_parameter/max_band = 4
-shader_parameter/dither = 1.0
-shader_parameter/brightness = 0.8650000410875
+shader_parameter/ripple_speed = 0.25
+shader_parameter/glint_amount = 0.12
 shader_parameter/pulses = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-shader_parameter/pulse_radius = 0.7
-shader_parameter/pulse_boost = 2.5
-shader_parameter/max_glow = 2.0
-shader_parameter/ring_radius = 1.1
-shader_parameter/ring_width = 0.05
-shader_parameter/ring_boost = 3.0
-shader_parameter/ring_wobble = 0.12
-shader_parameter/ring_empty = 0.1
+shader_parameter/islands = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/island_count = 0
+shader_parameter/sand = Color(0.906, 0.788, 0.545, 1)
+shader_parameter/sand_wet = Color(0.71, 0.565, 0.384, 1)
+shader_parameter/grass = Color(0.42, 0.612, 0.29, 1)
+shader_parameter/grass_dark = Color(0.231, 0.443, 0.282, 1)
 shader_parameter/bg_color = Color(0.02745098, 0.101960786, 0.16862746, 1)
 shader_parameter/c1 = Color(0.043137256, 0.16470589, 0.2509804, 1)
 shader_parameter/c2 = Color(0.05882353, 0.25882354, 0.34117648, 1)
@@ -38,9 +31,6 @@ shader_parameter/c3 = Color(0.09019608, 0.40392157, 0.47843137, 1)
 shader_parameter/c4 = Color(0.16470589, 0.6156863, 0.6039216, 1)
 shader_parameter/c5 = Color(0.49803922, 0.84705883, 0.76862746, 1)
 shader_parameter/c6 = Color(0.95686275, 0.9137255, 0.75686276, 1)
-shader_parameter/caustics = 2.0
-shader_parameter/caustic_size = 0.8
-shader_parameter/caustic_speed = 0.35
 
 [node name="Control" type="Control" unique_id=867521207]
 layout_mode = 3
@@ -52,9 +42,23 @@ grow_vertical = 2
 script = ExtResource("1_wfmth")
 view_size = Vector2i(1920, 1080)
 
-[node name="Background" type="ColorRect" parent="." unique_id=1729196375 groups=["skill_tree_bg"]]
-material = SubResource("ShaderMaterial_65g5c")
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1660362151]
+texture_filter = 1
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2097773386]
+size = Vector2i(160, 90)
+
+[node name="Background" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1729196375 groups=["skill_tree_bg"]]
+material = SubResource("ShaderMaterial_65g5c")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -110,3 +114,8 @@ icon_texture = ExtResource("7_msx1h")
 skill_name = "feather"
 description = "yerp"
 arrival_pulse_strength = 0.55
+
+[node name="Node" type="Node" parent="." unique_id=456658601 node_paths=PackedStringArray("background", "tree_root")]
+script = ExtResource("9_6gdv0")
+background = NodePath("../SubViewportContainer/SubViewport/Background")
+tree_root = NodePath("..")

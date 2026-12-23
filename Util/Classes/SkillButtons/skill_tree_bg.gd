@@ -19,9 +19,8 @@ var _pulses: Array[Vector4] = []
 
 ## strength scales the glow (1 = a full unlock, 0.3 = a gentle flicker).
 func pulse_at_node(node: Control, max_rank := false, strength := 1.0) -> void:
-	var r := get_global_rect()
-	pulse_at((node.get_global_rect().get_center() - r.position) / r.size, max_rank, strength)
-
+	pulse_at(node.get_global_rect().get_center() / node.get_viewport_rect().size, max_rank, strength)
+	
 ## origin is 0-1 across this rect (0,0 = top left).
 func pulse_at(origin: Vector2, max_rank := false, strength := 1.0) -> void:
 	if _pulses.size() >= MAX_PULSES:
