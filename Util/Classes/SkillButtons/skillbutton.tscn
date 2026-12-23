@@ -34,11 +34,11 @@ shader_parameter/locked1 = Color(0.18, 0.18, 0.2, 1)
 shader_parameter/locked2 = Color(0.32, 0.32, 0.35, 1)
 shader_parameter/locked3 = Color(0.48, 0.48, 0.52, 1)
 shader_parameter/locked4 = Color(0.62, 0.62, 0.66, 1)
-shader_parameter/avail1 = Color(0.24, 0.12, 0.38, 1)
-shader_parameter/avail2 = Color(0.52, 0.26, 0.88, 1)
-shader_parameter/avail3 = Color(0.74, 0.52, 1, 1)
-shader_parameter/avail4 = Color(0.93, 0.86, 1, 1)
-shader_parameter/avail_inner = Color(0.13, 0.06, 0.22, 1)
+shader_parameter/avail1 = Color(0.05882353, 0.25882354, 0.34117648, 1)
+shader_parameter/avail2 = Color(0.16470589, 0.6156863, 0.6039216, 1)
+shader_parameter/avail3 = Color(0.49803922, 0.84705883, 0.76862746, 1)
+shader_parameter/avail4 = Color(0.9098039, 1, 0.9647059, 1)
+shader_parameter/avail_inner = Color(0.043137256, 0.16470589, 0.2509804, 1)
 shader_parameter/gold1 = Color(0.42, 0.26, 0.07, 1)
 shader_parameter/gold2 = Color(0.86, 0.6, 0.16, 1)
 shader_parameter/gold3 = Color(1, 0.82, 0.32, 1)
@@ -57,10 +57,10 @@ shader_parameter/front_width = 0.4
 shader_parameter/front_heat = 2.0
 shader_parameter/dark_cutoff = 0.1
 shader_parameter/dither = 1.0
-shader_parameter/heat1 = Color(0.52156866, 0.16354196, 0.13757956, 1)
-shader_parameter/heat2 = Color(0.8, 0.15348534, 0.14154802, 1)
-shader_parameter/heat3 = Color(0.9490196, 0.5176849, 0.15982445, 1)
-shader_parameter/heat4 = Color(0.95, 0.85, 0.55, 1)
+shader_parameter/heat1 = Color(0.09019608, 0.40392157, 0.47843137, 1)
+shader_parameter/heat2 = Color(0.16470589, 0.6156863, 0.6039216, 1)
+shader_parameter/heat3 = Color(0.49803922, 0.84705883, 0.76862746, 1)
+shader_parameter/heat4 = Color(0.95686275, 0.9137255, 0.75686276, 1)
 
 [node name="Skillbutton" type="TextureButton" unique_id=1989160771]
 modulate = Color(0.5294118, 0.5294118, 0.5294118, 1)
@@ -73,6 +73,7 @@ toggle_mode = true
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_p6j03")
+chain_bought = Color(0.62352943, 0.9098039, 0.8627451, 1)
 press_particles = ExtResource("2_2knb3")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=168219773]
