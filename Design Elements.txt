@@ -1,11 +1,5 @@
-the game:
-	timer-based dungeon delves fps mob shooter
-	with push-your-luck elements, (ultrakill movement?)
-	mobs that dont aggro until you pull them and
-	combo kills and loot
-
-
-- M+ difficulty tiers
-- Always give a reward, but better reward if better performing
-- have a mix of indoor and outdoor environments that limit what spells you can use
-(ex thunderstorms only outside, fire that catches wood, etc.)
+The game:
+	Incremental boat game. Start on a dingy -> progress to a fleet w/ crew
+	
+	
+	

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bljctcprg26n1"]
+
+[ext_resource type="PackedScene" uid="uid://djcyoahuy7efg" path="res://AssetsInUse/Boats/big_rowboat.glb" id="1_qoj0j"]
+
+[sub_resource type="Animation" id="Animation_fpxun"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("big_rowboat/boat-row-large/paddles_007:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("big_rowboat/boat-row-large/paddles_007:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.714, 0.43589777, -0.3663268)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("big_rowboat/boat-row-large/paddles_014:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.714, 0.436, -0.366)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("big_rowboat/boat-row-large/paddles_014:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wi1h5"]
+resource_name = "Row"
+length = 2.4000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("big_rowboat/boat-row-large/paddles_007:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.5999999, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0.2617994), Vector3(-0.04801608, 0.73139244, -0.37572277), Vector3(0.8326218, -0.22291811, 0.06495244), Vector3(0, 0, 0.2617994)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("big_rowboat/boat-row-large/paddles_007:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.5999999, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.714, 0.46, -0.456), Vector3(-0.893, 0.336, -0.162), Vector3(-0.865, 0.242, -0.309), Vector3(-0.714, 0.46, -0.456)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("big_rowboat/boat-row-large/paddles_014:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.5999999, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.714, 0.46, -0.456), Vector3(0.893, 0.336, -0.162), Vector3(0.865, 0.242, -0.309), Vector3(0.714, 0.46, -0.456)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("big_rowboat/boat-row-large/paddles_014:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.2617994), Vector3(-0.04886922, -0.73129296, 0.37524578), Vector3(0.83252203, -0.22340214, -0.064577185), Vector3(0, 0, -0.2617994)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lqog8"]
+_data = {
+&"RESET": SubResource("Animation_fpxun"),
+&"Row": SubResource("Animation_wi1h5")
+}
+
+[node name="LargeRowBoat" type="Node3D" unique_id=504803908]
+
+[node name="big_rowboat" parent="." unique_id=1075423252 instance=ExtResource("1_qoj0j")]
+
+[node name="paddles_007" parent="big_rowboat/boat-row-large" parent_id_path=PackedInt32Array(1075423252, 15413981) index="0" unique_id=1566982069]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, -0.714, 0.43589777, -0.3663268)
+
+[node name="paddles_014" parent="big_rowboat/boat-row-large" parent_id_path=PackedInt32Array(1075423252, 15413981) index="1" unique_id=1924196250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.714, 0.436, -0.366)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=743532160]
+libraries/ = SubResource("AnimationLibrary_lqog8")
+
+[editable path="big_rowboat"]

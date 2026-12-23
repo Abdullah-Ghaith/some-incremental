@@ -1,24 +1,2 @@
-- get a functioning enemy that idles, aggros when a player hits them or when a player gets too close
-- add a basic gun (not hitscan) [model done] [add projectile shooting]
-- add a timer at the top for delves (thinking WOW countdown timer font)
-- gonna need ffiv damage zones
-
--sasuke kirin attack (dark red and black evil, ominous clouds)
-
--thinking a weird red/purple death mask/devil cube that you must press to start a run
-(show souls/souls-like flying around and into the cube), the cube's mouth
-actuates and opens and closes its jaws (think japanese mask)
-and we can allow the player to "up the ante" (upping the threat level)
-for more rewards. And they do it by pressing E multiple times,and each
-escalation comes with greater visuals
-
-- enemies should drop some soul shards (should also be 2D)(think blue -> orange -> red in density)
-(think almost small crash bandicoot crystal x mario galaxy things)
-
-- add damage numbers (and numbers with different looks per 
-the status effect that caused them. this is crucial. and a
-crit variant)
-
-- create cool vfx (duh)
-
-- add buildings (figure out progression)
+- add sick boost ramps using kenney
+- show cargo and things you cant access yet without the upgrades

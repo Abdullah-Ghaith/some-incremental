@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bqlyrng8vit3k"]
 
 [ext_resource type="PackedScene" uid="uid://bmj5dntcvtdyc" path="res://Objects/Player/player.tscn" id="1_r150o"]
-[ext_resource type="PackedScene" uid="uid://dc4h0i7w5owgy" path="res://Objects/Enemies/FlyingBug.tscn" id="2_idj7w"]
 [ext_resource type="PackedScene" uid="uid://bav1iqe70aoyr" path="res://Scenes/Terrain/Hills1/terrain.tscn" id="3_kln2b"]
 [ext_resource type="Shader" uid="uid://cn6glvrpwt4vx" path="res://Util/Common Shaders/ps1_dither.gdshader" id="4_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://7l1lmet1v18y" path="res://VFX/StylizedSmoke/Simple/vfx_RED_stylized_smoke_simple.tscn" id="5_pbw6q"]
+[ext_resource type="PackedScene" uid="uid://djcyoahuy7efg" path="res://AssetsInUse/Boats/big_rowboat.glb" id="5_v1gob"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r150o"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -35,9 +35,6 @@ shadow_enabled = true
 [node name="Player" parent="." unique_id=1626771980 instance=ExtResource("1_r150o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.420953, 31.730396)
 
-[node name="FlyingBug" parent="." unique_id=2017785191 instance=ExtResource("2_idj7w")]
-transform = Transform3D(5.8863635, -8.083845, 0.04656402, 8.08371, 5.8856, -0.11547026, 0.06593867, 0.105611004, 9.999225, -2.7849197, -8.94813, 12.28249)
-
 [node name="Terrain" parent="." unique_id=1150010361 instance=ExtResource("3_kln2b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.334156, 0)
 
@@ -57,5 +54,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.053568, 23.476147)
 
 [node name="StylizedSmokeParticles" parent="VFX_RED_StylizedSmoke_simple" index="0" unique_id=1420710125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.818409, -0.62607384, -3.0500813)
+
+[node name="big_rowboat" parent="." unique_id=1075423252 instance=ExtResource("5_v1gob")]
+transform = Transform3D(0.41692057, 0, -0.90894294, 0, 1, 0, 0.90894294, 0, 0.41692057, -15.237293, -12.649872, 19.939651)
 
 [editable path="VFX_RED_StylizedSmoke_simple"]
