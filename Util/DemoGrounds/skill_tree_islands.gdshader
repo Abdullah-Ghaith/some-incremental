@@ -13,7 +13,10 @@ group_uniforms islands;
 // Filled in by skill_tree_islands.gd: xy = centre, z = size,
 // w = height (0 = sunken reef, 1 = sandbar, 2 = green island).
 uniform vec4 islands[48];
+uniform float islet_chance_p = 0.6;
 uniform int island_count = 0;
+uniform float coast_rough : hint_range(0.0, 0.3) = 0.07;
+uniform float variety : hint_range(0.0, 1.5) = 1.0;
 uniform vec4 sand : source_color = vec4(0.906, 0.788, 0.545, 1.0);
 uniform vec4 sand_wet : source_color = vec4(0.710, 0.565, 0.384, 1.0);
 uniform vec4 grass : source_color = vec4(0.420, 0.612, 0.290, 1.0);
@@ -60,6 +63,37 @@ float fbm(vec2 p) {
 	return noise(p) * 0.6 + noise(p * 2.0 + 17.0) * 0.28 + noise(p * 4.0 + 31.0) * 0.12;
 }
 
+// Joins two shapes with a soft neck instead of a hard corner.
+float join(float a, float b, float softness) {
+	float h = clamp(0.5 + 0.5 * (b - a) / softness, 0.0, 1.0);
+	return mix(b, a, h) - softness * h * (1.0 - h);
+}
+
+// Land that sticks out past the round core. Different for every island.
+float add_extras(float e, vec2 off, float size, vec2 id) {
+	float start = rand(id) * TAU;
+	float islet_chance = rand(id + 7.0) * islet_chance_p;      // some islands get many, some none
+	float headland_chance = mix(0.25, 0.7, rand(id + 11.0));
+	for (int k = 0; k < 6; k++) {
+		vec2 roll = id + vec2(float(k) * 17.0, 3.0);
+		float a = start + (float(k) + rand(roll) * 0.9) * TAU / 6.0;
+		vec2 dir = vec2(cos(a), sin(a));
+		float big = rand(roll + 50.0);
+		float kind = rand(roll + 90.0);
+		if (kind < islet_chance) {
+			// Loose islet: mostly tiny, now and then a proper little island.
+			float radius = size * mix(0.07, 0.42, big * big) * variety;
+			float reach = size * mix(1.35, 1.9, rand(roll + 130.0)) + radius * 0.5;
+			e = min(e, length(off - dir * reach) - radius);
+		} else if (rand(roll + 170.0) < headland_chance) {
+			float radius = size * mix(0.2, 0.55, big) * variety;
+			float reach = size * mix(0.7, 1.15, rand(roll + 130.0));
+			e = join(e, length(off - dir * reach) - radius, size * 0.25);
+		}
+	}
+	return e;
+}
+
 void fragment() {
 	float t = floor(TIME * anim_fps) / anim_fps;
 	vec2 px = floor(UV * canvas_size);
@@ -69,7 +103,7 @@ void fragment() {
 
 	// 1. Pulses: a glow, and three ripple rings when a skill is maxed.
 	float glow = 0.0;
-	bool ring = false;
+	int ring = 0;   // how many shades the ring lightens the water
 	for (int i = 0; i < 8; i++) {
 		vec4 pu = pulses[i];
 		float d = length((px / canvas_size - pu.xy) * aspect * vec2(1.0, 1.5));
@@ -78,7 +112,7 @@ void fragment() {
 		for (int k = 0; k < 3; k++) {
 			float r = pu.w * 1.3 - float(k) * 0.09;
 			if (pu.w > 0.0 && r > 0.0 && abs(d - r) < 0.011 * (1.0 - pu.w * 0.4)) {
-				ring = true;
+				ring = max(ring, pu.w < 0.6 ? 2 : 1);   // fainter as it spreads
 			}
 		}
 	}
@@ -93,10 +127,18 @@ void fragment() {
 	// Distance to the nearest coast. Noise makes the outline ragged.
 	float coast = 10.0;
 	float rise = 0.0;
-	float rough = (fbm(uv * 11.0 + 5.0) - 0.5) * 0.1;
 	for (int i = 0; i < min(island_count, 48); i++) {
 		vec4 isl = islands[i];
-		float e = length((px / canvas_size - isl.xy) * aspect * vec2(1.0, 1.15)) + rough - isl.z;
+		vec2 off = (px / canvas_size - isl.xy) * aspect * vec2(1.0, 1.15);
+		float e = length(off) - isl.z;
+		if (e > 0.25) {
+			continue;   // too far away to matter
+		}
+		// Same bumps on opposite sides, so the island stays centred on its icon.
+		vec2 id = isl.xy * 40.0;
+		e += ((fbm(off * 11.0 + id) + fbm(id - off * 11.0)) * 0.5 - 0.5) * coast_rough;
+		e = add_extras(e, off, isl.z, floor(isl.xy * canvas_size));
+		e += (noise(off * 30.0 + id) - 0.5) * 0.02 * variety;   // small nicks in the coast
 		if (e < coast) {
 			coast = e;
 			rise = isl.w;
@@ -106,7 +148,7 @@ void fragment() {
 	float shelf = 1.0 - smoothstep(0.0, 0.11, coast);
 	level = mix(level, mix(2.6, 4.9, min(rise, 1.0)), shelf * shelf);
 	top_band += int(shelf * 2.0 * min(rise, 1.0));
-	
+
 	// 3. Cut it into flat bands. This is what makes it read as pixel art.
 	int band = clamp(int(floor(level)), 0, top_band);
 
@@ -117,8 +159,8 @@ void fragment() {
 	if (abs(r1 - r2) < 0.045 && noise(sea * 2.2 + vec2(t * 0.05, 90.0)) > 0.5) {
 		band += 1;
 	}
-	if (ring) {
-		band = max(band + 1, 4);
+	if (ring > 0) {
+		band = min(band + ring, 5);   // 5 keeps it below foam white
 	}
 
 	// 5. Sun glints: one short dash per grid cell that grows and shrinks.
