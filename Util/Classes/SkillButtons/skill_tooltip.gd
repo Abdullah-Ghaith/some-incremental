@@ -1,11 +1,11 @@
 class_name SkillTooltip
 extends PanelContainer
 ## Hover card for a SkillNode: icon, name, level, rich-text description, and
-## the player's gold vs the next rank's cost. SkillNode makes one shared copy
+## the player's shards vs the next rank's cost. SkillNode makes one shared copy
 ## on demand, so you never place this yourself. Style it by editing
 ## skill_tooltip.tscn (fonts, colours, panel, coin icon).
 
-## Gold line colour when the player can afford the next rank, and when not.
+## Cost line colour when the player can afford the next rank, and when not.
 @export var afford_color := Color(1, 1, 1)
 @export var cant_afford_color := Color(0.95, 0.3, 0.3)
 ## Text shown instead of the cost once the skill is maxed (empty = hide the line).
@@ -34,6 +34,7 @@ func _ready() -> void:
 	# The card must never take the mouse, or it steals the hover from the skill
 	# under it and flickers.
 	_ignore_mouse(self)
+	Wallet.shards_changed.connect(refresh.unbind(1))
 
 
 func show_for(skill: SkillNode) -> void:
@@ -50,15 +51,15 @@ func hide_for(skill: SkillNode) -> void:
 	_fade(0.0)
 
 
-## Re-read the skill (call after a buy or when gold changes).
+## Re-read the skill (call after a buy or when shards change).
 func refresh() -> void:
 	if not is_instance_valid(_target):
 		return
 	var s := _target
-	_name.text = s.skill_name if s.skill_name != "" else s.skill_id
+	_name.text = s.data.title
 	_level.text = "Lv. %d / %d" % [s.lvl, s.max_lvl]
-	_desc.text = ("[center]%s[/center]" % s.description) if center_description else s.description
-	_desc.visible = s.description != ""
+	_desc.text = ("[center]%s[/center]" % s.data.description) if center_description else s.data.description
+	_desc.visible = s.data.description != ""
 
 	if s.lvl >= s.max_lvl:
 		_coin.visible = false
@@ -66,8 +67,8 @@ func refresh() -> void:
 		_cost_label.modulate = afford_color
 		_cost_row.visible = maxed_text != ""
 	else:
-		var cost = s.next_cost()
-		var have = SkillNode.player_gold
+		var cost = Skills.next_cost(s.data)
+		var have = Wallet.shards
 		_coin.visible = _coin.texture != null
 		_cost_label.text = "%d / %d" % [have, cost]
 		_cost_label.modulate = afford_color if have >= cost else cant_afford_color

@@ -4,11 +4,13 @@
 [ext_resource type="Script" uid="uid://b6uebet82sfhk" path="res://Util/DemoGrounds/skill_tree_demo.gd" id="1_wfmth"]
 [ext_resource type="Shader" uid="uid://bh7lruv0t61yc" path="res://Util/DemoGrounds/skill_tree_islands.gdshader" id="2_wfmth"]
 [ext_resource type="Script" uid="uid://bpg2ujht8801l" path="res://Util/Classes/SkillButtons/skill_tree_bg.gd" id="5_dgp3i"]
-[ext_resource type="Texture2D" uid="uid://8d38333q0ics" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa12.png" id="5_esvn6"]
-[ext_resource type="Texture2D" uid="uid://bnft7vf3q52ww" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa1.png" id="5_wfmth"]
-[ext_resource type="Texture2D" uid="uid://b3sdu0dfgd3ie" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa20.png" id="6_msx1h"]
-[ext_resource type="Texture2D" uid="uid://f3nsix41eo5u" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa30.png" id="7_msx1h"]
+[ext_resource type="Resource" uid="uid://dfqydu3ur5lvy" path="res://Resources/Skills/max_speed.tres" id="5_i18ft"]
+[ext_resource type="Resource" uid="uid://cfjbmtvxr5f73" path="res://Resources/Skills/boost.tres" id="6_kwouw"]
+[ext_resource type="Script" uid="uid://c7iip4utgmx5x" path="res://Util/Classes/SkillButtons/skill_data.gd" id="6_wfmth"]
+[ext_resource type="Resource" uid="uid://dwawcgesn42sj" path="res://Resources/Skills/fireball.tres" id="7_8higu"]
+[ext_resource type="Resource" uid="uid://cclqwbcqcb0aa" path="res://Resources/Skills/drift_angle.tres" id="8_rycll"]
 [ext_resource type="Script" uid="uid://bjdtdio4l881y" path="res://Util/DemoGrounds/SkillTreeIslands.gd" id="9_6gdv0"]
+[ext_resource type="Texture2D" uid="uid://dosbxpmptbxgt" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa22.png" id="9_rwca6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_65g5c"]
 shader = ExtResource("2_wfmth")
@@ -35,7 +37,30 @@ shader_parameter/c4 = Color(0.16470589, 0.6156863, 0.6039216, 1)
 shader_parameter/c5 = Color(0.49803922, 0.84705883, 0.76862746, 1)
 shader_parameter/c6 = Color(0.95686275, 0.9137255, 0.75686276, 1)
 
-[node name="Control" type="Control" unique_id=867521207]
+[sub_resource type="Resource" id="Resource_k5tyf"]
+script = ExtResource("6_wfmth")
+id = "drift angle II"
+title = "drift angler"
+description = "0.6%+"
+icon = ExtResource("9_rwca6")
+stat = 1
+percent_per_rank = 1.0
+metadata/_custom_type_script = "uid://c7iip4utgmx5x"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nc7am"]
+load_path = "res://.godot/imported/fa36.png-c64647b5c79dc18fb4f717c57aeea235.ctex"
+
+[sub_resource type="Resource" id="Resource_xjg3e"]
+script = ExtResource("6_wfmth")
+id = "max_speed_ii"
+title = "max speed up"
+description = "0.15%+"
+icon = SubResource("CompressedTexture2D_nc7am")
+stat = 3
+percent_per_rank = 0.15
+metadata/_custom_type_script = "uid://c7iip4utgmx5x"
+
+[node name="SkillTreeRoot" type="Control" unique_id=867521207]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -58,7 +83,9 @@ stretch = true
 stretch_shrink = 4
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2097773386]
+handle_input_locally = false
 size = Vector2i(160, 90)
+render_target_update_mode = 4
 
 [node name="Background" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=1729196375 groups=["skill_tree_bg"]]
 material = SubResource("ShaderMaterial_65g5c")
@@ -73,25 +100,21 @@ script = ExtResource("5_dgp3i")
 [node name="Skillbutton" parent="." unique_id=1989160771 instance=ExtResource("1_65g5c")]
 modulate = Color(1, 1, 1, 1)
 layout_mode = 0
-offset_left = 754.0
-offset_top = 522.0
-offset_right = 818.0
-offset_bottom = 586.0
-icon_texture = ExtResource("5_wfmth")
-skill_name = "Schlerm Juice"
-description = "delicious"
+offset_left = 732.0
+offset_top = 513.0
+offset_right = 796.0
+offset_bottom = 577.0
+data = ExtResource("5_i18ft")
 arrival_pulse_strength = 0.55
 
 [node name="Skillbutton2" parent="Skillbutton" unique_id=1756275463 instance=ExtResource("1_65g5c")]
 modulate = Color(1, 1, 1, 1)
 layout_mode = 0
-offset_left = -195.0
-offset_top = -219.0
-offset_right = -131.0
-offset_bottom = -155.0
-icon_texture = ExtResource("5_esvn6")
-skill_name = "stars"
-description = "wow"
+offset_left = -193.0
+offset_top = -220.0
+offset_right = -129.0
+offset_bottom = -156.0
+data = ExtResource("6_kwouw")
 arrival_pulse_strength = 0.55
 
 [node name="Skillbutton" parent="Skillbutton" unique_id=405700249 instance=ExtResource("1_65g5c")]
@@ -101,9 +124,7 @@ offset_left = 238.0
 offset_top = -239.0
 offset_right = 302.0
 offset_bottom = -175.0
-icon_texture = ExtResource("6_msx1h")
-skill_name = "blobba"
-description = "more"
+data = ExtResource("7_8higu")
 arrival_pulse_strength = 0.55
 
 [node name="Skillbutton3" parent="Skillbutton/Skillbutton" unique_id=1641283223 instance=ExtResource("1_65g5c")]
@@ -113,9 +134,27 @@ offset_left = 268.0
 offset_top = 6.0
 offset_right = 332.0
 offset_bottom = 70.0
-icon_texture = ExtResource("7_msx1h")
-skill_name = "mountain"
-description = "yerp"
+data = ExtResource("8_rycll")
+arrival_pulse_strength = 0.55
+
+[node name="Skillbutton4" parent="Skillbutton/Skillbutton" unique_id=48524987 instance=ExtResource("1_65g5c")]
+modulate = Color(1, 1, 1, 1)
+layout_mode = 0
+offset_left = 273.0
+offset_top = 244.0
+offset_right = 337.0
+offset_bottom = 308.0
+data = SubResource("Resource_k5tyf")
+arrival_pulse_strength = 0.55
+
+[node name="Skillbutton5" parent="Skillbutton/Skillbutton/Skillbutton4" unique_id=1768199272 instance=ExtResource("1_65g5c")]
+modulate = Color(1, 1, 1, 1)
+layout_mode = 0
+offset_left = 182.0
+offset_top = 159.0
+offset_right = 246.0
+offset_bottom = 223.0
+data = SubResource("Resource_xjg3e")
 arrival_pulse_strength = 0.55
 
 [node name="Node" type="Node" parent="." unique_id=456658601 node_paths=PackedStringArray("background", "tree_root")]

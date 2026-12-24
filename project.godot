@@ -22,6 +22,7 @@ SignalBus="*uid://00lkyoebxs2p"
 Transition="*uid://d3ami0h434dfk"
 CombatBus="*uid://brvlephtm8wke"
 Wallet="*uid://cqck8jfh38jvc"
+Skills="*uid://cqjkfrcbtow7o"
 
 [display]
 

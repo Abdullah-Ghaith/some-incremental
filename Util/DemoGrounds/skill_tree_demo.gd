@@ -7,6 +7,9 @@ extends Control
 var _old_size : Vector2i
 
 
+func _ready() -> void:
+	Wallet.add(75)   # TODO TEMPORARY: test money
+
 func _enter_tree() -> void:
 	_old_size = get_window().content_scale_size
 	get_window().content_scale_size = view_size

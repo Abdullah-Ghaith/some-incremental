@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://cfjbmtvxr5f73"]
+
+[ext_resource type="Script" uid="uid://c7iip4utgmx5x" path="res://Util/Classes/SkillButtons/skill_data.gd" id="1_fxblj"]
+[ext_resource type="Texture2D" uid="uid://dbygxqbeiw23j" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa7.png" id="1_go60w"]
+
+[resource]
+script = ExtResource("1_fxblj")
+id = "boost I"
+title = "Boosty"
+description = "boost +1%"
+icon = ExtResource("1_go60w")
+stat = 2
+percent_per_rank = 1.0
+metadata/_custom_type_script = "uid://c7iip4utgmx5x"

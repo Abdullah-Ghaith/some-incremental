@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://dwawcgesn42sj"]
+
+[ext_resource type="Script" uid="uid://c7iip4utgmx5x" path="res://Util/Classes/SkillButtons/skill_data.gd" id="1_06ne4"]
+[ext_resource type="Texture2D" uid="uid://bnft7vf3q52ww" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa1.png" id="1_6wbbf"]
+
+[resource]
+script = ExtResource("1_06ne4")
+id = "fireball_unlock"
+title = "FIREBALL"
+description = "yeah it's a fireball"
+icon = ExtResource("1_6wbbf")
+metadata/_custom_type_script = "uid://c7iip4utgmx5x"

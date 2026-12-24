@@ -1,25 +1,15 @@
 @tool
 class_name SkillNode extends TextureButton
-## Runs in the editor only to show each skill's icon (see icon_texture);
+## Runs in the editor only to show each skill's icon (see data);
 ## everything else (chains, hover, presses) only runs in the game.
 
-@export var skill_id : String
-## The skill's icon. Shown on the Icon node, live in the editor too.
-@export var icon_texture : Texture2D:
+## What this button sells.
+@export var data : SkillData:
 	set(v):
-		icon_texture = v
+		data = v
 		_apply_icon()
 
 @export_category("Tooltip")
-## Title on the hover card (falls back to skill_id).
-@export var skill_name : String
-## Hover card text. BBCode works: [color=#ff445e]+1[/color], [b]bold[/b], [wave]...[/wave].
-@export_multiline var description : String
-## Ranks the skill has.
-@export var max_lvl := 3
-## Gold cost of each rank, in order. If the list is shorter than max_lvl,
-## the last cost repeats.
-@export var costs : Array[int] = [10]
 ## The hover card scene. Leave as is unless you make your own.
 @export var tooltip_scene : PackedScene = preload("skill_tooltip.tscn")
 
@@ -42,48 +32,27 @@ class_name SkillNode extends TextureButton
 
 @onready var icon: TextureRect = $Icon
 @onready var label: Label = $Icon/Label
-@onready var line_2d = $Line2D        # HeatedChain (untyped so the editor copy loads cleanly)
+@onready var line_2d : Line2D = $Line2D        
 @onready var frame: VoidFrame = $Icon/frame
 
-var lvl : int = 0:
-	set(value):
-		lvl = value
-		label.text = str(lvl) + "/" + str(max_lvl)
+## Shortcuts, so the rest of this script reads the same as before.
+var lvl : int:
+	get: return Skills.rank(data)
+var max_lvl : int:
+	get: return data.max_rank()
 
-## The player's gold, shown on the hover card. Set it with set_player_gold()
-## from wherever your gold lives, so an open card updates too.
-static var player_gold := 0
 static var _tooltip: SkillTooltip
 
 var _bounce_tween: Tween
 
 
-static func set_player_gold(amount: int) -> void:
-	player_gold = amount
-	if is_instance_valid(_tooltip):
-		_tooltip.refresh()
-
-
-## Gold needed for the next rank.
-func next_cost() -> int:
-	if costs.is_empty():
-		return 0
-	return costs[mini(lvl, costs.size() - 1)]
-
-
 func _ready():
-	# Older scenes set the icon in Texture Normal: move it to icon_texture.
-	# (Open and save the scene once in the editor to make this permanent.)
-	if texture_normal:
-		if icon_texture == null:
-			icon_texture = texture_normal
-		texture_normal = null
 	_apply_icon()
 
 	if Engine.is_editor_hint():
 		return    # in the editor, only the icon is shown
 
-	lvl = lvl   # writes "0/<max_lvl>" on the label
+	_update_label()
 
 	mouse_entered.connect(_on_hover.bind(true))
 	mouse_exited.connect(_on_hover.bind(false))
@@ -109,21 +78,21 @@ func _ready():
 	_update_frame()
 
 
-## Put icon_texture on the Icon node and let the frame re-measure it.
+## Put the skill's icon on the Icon node and let the frame re-measure it.
 func _apply_icon() -> void:
 	var ic := get_node_or_null("Icon") as TextureRect
-	if ic == null or icon_texture == null:
+	if ic == null or data == null:
 		return
-	ic.texture = icon_texture
+	ic.texture = data.icon
 	var fr := ic.get_node_or_null("frame")
 	if fr and fr.has_method("refit"):
 		fr.refit()
 
 func _on_pressed() -> void:
-	if lvl >= max_lvl:
-		return    # already maxed: no flash, no pulse, no bounce
+	if not Skills.buy(data):
+		return    # maxed or too expensive: nothing happens
 
-	lvl += 1
+	_update_label()
 	if is_instance_valid(_tooltip):
 		_tooltip.refresh()   # new level and cost on the open card
 	_update_frame()
@@ -239,6 +208,10 @@ func _child_skills() -> Array[SkillNode]:
 
 func _background() -> SkillTreeBackground:
 	return get_tree().get_first_node_in_group("skill_tree_bg") as SkillTreeBackground
+
+
+func _update_label() -> void:
+	label.text = "%d/%d" % [lvl, max_lvl]
 
 
 ## Frame state drives the look: 0 = locked (grey, can't be bought yet),

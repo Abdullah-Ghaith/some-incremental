@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://dfqydu3ur5lvy"]
+
+[ext_resource type="Texture2D" uid="uid://bx2vg102pjvov" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa36.png" id="1_k4gwy"]
+[ext_resource type="Script" uid="uid://c7iip4utgmx5x" path="res://Util/Classes/SkillButtons/skill_data.gd" id="1_pndfu"]
+
+[resource]
+script = ExtResource("1_pndfu")
+id = "max_speed_i"
+title = "max speed up"
+description = "0.15%+"
+icon = ExtResource("1_k4gwy")
+stat = 3
+percent_per_rank = 0.15
+metadata/_custom_type_script = "uid://c7iip4utgmx5x"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://cclqwbcqcb0aa"]
+
+[ext_resource type="Script" uid="uid://c7iip4utgmx5x" path="res://Util/Classes/SkillButtons/skill_data.gd" id="1_0vxsg"]
+[ext_resource type="Texture2D" uid="uid://cbqqpp12efnp3" path="res://AssetsInUse/AssetPacks/SkillIcons/16x16/fa33.png" id="1_uly63"]
+
+[resource]
+script = ExtResource("1_0vxsg")
+id = "drift angle I"
+title = "drift angler"
+description = "0.6%+"
+icon = ExtResource("1_uly63")
+stat = 1
+percent_per_rank = 1.0
+metadata/_custom_type_script = "uid://c7iip4utgmx5x"
